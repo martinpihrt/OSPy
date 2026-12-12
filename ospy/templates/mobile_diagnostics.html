@@ -11,15 +11,26 @@ $code:
     }
     devices_by_id = {device['id']: device for device in devices}
     usernames = sorted(set([device['username'] for device in devices] + [entry['username'] for entry in entries if entry['username']]))
-    copy_text = '\n'.join('{} | {} | {} | {} | {} | {}'.format(entry['created_display'], entry['severity'], entry['device_name'] or '-', entry['username'] or '-', entry['code'], entry['message']) for entry in entries)
+    severity_names = {
+        'info': _('Information'),
+        'warning': _('Warning'),
+        'error': _('Error'),
+    }
 
 <style>
     .mobile-diagnostics-table { width: 100%; border-collapse: collapse; }
     .mobile-diagnostics-table th, .mobile-diagnostics-table td { padding: 0.55em; vertical-align: top; text-align: left; }
     .mobile-diagnostics-error { background: #ffe5e5; color: #9b0000; }
     .mobile-diagnostics-warning { background: #fff3d9; color: #815400; }
-    .mobile-diagnostics-copy { width: 100%; min-height: 12em; margin-top: 1em; }
+    .mobile-diagnostics-toolbar { display: flex; flex-wrap: wrap; gap: 0.7em; align-items: end; }
+    .mobile-diagnostics-field { display: flex; flex-direction: column; gap: 0.25em; }
+    .mobile-diagnostics-field label { font-weight: bold; }
+    .mobile-diagnostics-toolbar .button { margin: 0; }
+    .mobile-diagnostics-copy-actions { margin-top: 0.8em; }
+    .mobile-diagnostics-copy-actions form { display: inline-block; margin-left: 0.4em; }
     @media (max-width: 800px) {
+        .mobile-diagnostics-toolbar { align-items: stretch; }
+        .mobile-diagnostics-field { width: 100%; }
         .mobile-diagnostics-table, .mobile-diagnostics-table tbody, .mobile-diagnostics-table tr, .mobile-diagnostics-table td { display: block; }
         .mobile-diagnostics-table th { display: none; }
         .mobile-diagnostics-table tr { margin-bottom: 1em; padding: 0.5em; border: 1px solid #999; }
@@ -28,10 +39,22 @@ $code:
 
 <script>
 function copyMobileDiagnostics() {
-    var source = document.getElementById('mobile-diagnostics-copy');
+    var rows = document.querySelectorAll('#mobile-diagnostics-records tr');
+    var text = Array.prototype.map.call(rows, function(row) {
+        return Array.prototype.map.call(row.querySelectorAll('th, td'), function(cell) {
+            return cell.textContent.trim();
+        }).join(' | ');
+    }).join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+        return;
+    }
+    var source = document.createElement('textarea');
+    source.value = text;
+    document.body.appendChild(source);
     source.select();
-    source.setSelectionRange(0, 999999);
     document.execCommand('copy');
+    document.body.removeChild(source);
 }
 </script>
 
@@ -44,28 +67,30 @@ function copyMobileDiagnostics() {
     <div class="category expanded">
         <h4>$_('Filter log')</h4>
         <form action="/mobile_diagnostics" method="get">
-            <div class="option">
-                <span class="label">$_('Device'):</span>
-                <select name="device_id">
+            <div class="mobile-diagnostics-toolbar">
+            <div class="mobile-diagnostics-field">
+                <label for="mobile-diagnostics-device">$_('Device')</label>
+                <select id="mobile-diagnostics-device" name="device_id">
                     <option value="">$_('All devices')</option>
                     $for device in devices:
                         <option value="${device['id']}"${' selected' if query.device_id == device['id'] else ''}>${device['name']} — ${device['username']}</option>
                 </select>
             </div>
-            <div class="option">
-                <span class="label">$_('User'):</span>
-                <select name="username">
+            <div class="mobile-diagnostics-field">
+                <label for="mobile-diagnostics-user">$_('User')</label>
+                <select id="mobile-diagnostics-user" name="username">
                     <option value="">$_('All users')</option>
                     $for username in usernames:
                         <option value="${username}"${' selected' if query.username == username else ''}>${username}</option>
                 </select>
             </div>
-            <div class="option">
-                <span class="label">$_('Search'):</span>
-                <input type="search" name="search" value="${query.search}" placeholder="$_('Code or message')">
+            <div class="mobile-diagnostics-field">
+                <label for="mobile-diagnostics-search">$_('Search')</label>
+                <input id="mobile-diagnostics-search" type="search" name="search" value="${query.search}" placeholder="$_('Code or message')">
             </div>
             <button type="submit" class="button submit">$_('Filter')</button>
             <a href="/mobile_diagnostics" class="button cancel">$_('Clear filter')</a>
+            </div>
         </form>
     </div>
 
@@ -74,12 +99,14 @@ function copyMobileDiagnostics() {
         <form action="/mobile_diagnostics" method="post">
             $:csrf_input()
             <input type="hidden" name="action" value="set_limit">
-            <div class="option">
-                <span class="label">$_('Maximum number of records'):</span>
-                <input type="number" name="history_limit" min="1" max="100000" value="${history_limit}">
+            <div class="mobile-diagnostics-toolbar">
+                <div class="mobile-diagnostics-field">
+                    <label for="mobile-diagnostics-history-limit">$_('Maximum number of records')</label>
+                    <input id="mobile-diagnostics-history-limit" type="number" name="history_limit" min="1" max="100000" value="${history_limit}">
+                </div>
+                <button type="submit" class="button submit">$_('Save')</button>
                 <span class="tooltip">$_('After this count, OSPy automatically removes the oldest records. The log is stored in the local Mobile API database and survives restarts.')</span>
             </div>
-            <button type="submit" class="button submit">$_('Save')</button>
         </form>
     </div>
 
@@ -88,11 +115,12 @@ function copyMobileDiagnostics() {
         $if not entries:
             <p>$_('No mobile application communication records match the selected filter.')</p>
         $else:
-            <table class="stationList mobile-diagnostics-table">
+            <table id="mobile-diagnostics-records" class="stationList mobile-diagnostics-table">
                 <tr>
                     <th>$_('Time')</th>
                     <th>$_('Device')</th>
                     <th>$_('User')</th>
+                    <th>$_('Severity')</th>
                     <th>$_('Event')</th>
                     <th>$_('Details')</th>
                 </tr>
@@ -101,17 +129,19 @@ function copyMobileDiagnostics() {
                         <td>${entry['created_display']}</td>
                         <td>${entry['device_name'] or devices_by_id.get(entry['device_id'], {}).get('name', '-') }</td>
                         <td>${entry['username'] or '-'}</td>
+                        <td>${severity_names.get(entry['severity'], entry['severity'])}</td>
                         <td><strong>${entry['code']}</strong></td>
-                        <td>${entry['message']}</td>
+                        <td>${entry['message_display']}</td>
                     </tr>
             </table>
-            <textarea id="mobile-diagnostics-copy" class="mobile-diagnostics-copy" readonly>${copy_text}</textarea>
-            <button type="button" class="button" onclick="copyMobileDiagnostics()">$_('Copy displayed records')</button>
-        <form action="/mobile_diagnostics" method="post">
-            $:csrf_input()
-            <input type="hidden" name="action" value="clear">
-            <button type="submit" class="button danger">$_('Clear communication log')</button>
-        </form>
+            <div class="mobile-diagnostics-copy-actions">
+                <button type="button" class="button" onclick="copyMobileDiagnostics()">$_('Copy displayed records')</button>
+                <form action="/mobile_diagnostics" method="post">
+                    $:csrf_input()
+                    <input type="hidden" name="action" value="clear">
+                    <button type="submit" class="button danger">$_('Clear communication log')</button>
+                </form>
+            </div>
     </div>
 
     <div id="controls">

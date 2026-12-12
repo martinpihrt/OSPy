@@ -609,12 +609,47 @@ class WebRouteIntegrationTests(unittest.TestCase):
         response = self.app.request("/mobile_diagnostics")
         self.assertEqual(response.status, "200 OK")
         self.assertIn(b'id="mobile-diagnostics"', response.data)
+        self.assertIn(b'class="mobile-diagnostics-toolbar"', response.data)
+        self.assertIn(b'#mobile-diagnostics-records tr', response.data)
         self.assertIn(b'name="history_limit"', response.data)
+        self.assertIn(
+            builtins._('Mobile application communication log').encode('utf-8'),
+            response.data,
+        )
+        self.assertIn(builtins._('Search').encode('utf-8'), response.data)
+        self.assertNotIn(b'id="mobile-diagnostics-copy"', response.data)
 
         self.session["category"] = "user"
         response = self.app.request("/mobile_diagnostics")
         self.assertEqual(response.status, "200 OK")
         self.assertNotIn(b'id="mobile-diagnostics"', response.data)
+
+    def test_mobile_diagnostics_records_show_localized_severity_and_message(self):
+        from api.v1.store import mobile_store
+
+        mobile_store.clear_mobile_diagnostics()
+        self.addCleanup(mobile_store.clear_mobile_diagnostics)
+        mobile_store.mobile_diagnostic(
+            'error', 'refresh_token_replayed',
+            'The refresh token was rejected because it had already been replaced or revoked.',
+            device_id='diagnostic-test', device_name='Test device', username='test-user',
+        )
+
+        response = self.app.request('/mobile_diagnostics')
+
+        self.assertEqual(response.status, '200 OK')
+        self.assertIn(b'id="mobile-diagnostics-records"', response.data)
+        self.assertIn(builtins._('Error').encode('utf-8'), response.data)
+        self.assertIn(
+            builtins._(
+                'The refresh token was rejected because it had already been replaced or revoked.'
+            ).encode('utf-8'),
+            response.data,
+        )
+        self.assertNotIn(
+            b'The refresh token was rejected because it had already been replaced or revoked.',
+            response.data,
+        )
 
     def test_mobile_diagnostics_post_requires_csrf_before_handler(self):
         with mock.patch.object(helpers, "print_report"):

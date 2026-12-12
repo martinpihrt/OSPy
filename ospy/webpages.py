@@ -198,6 +198,43 @@ def _format_mobile_datetime(value):
         return value
 
 
+def _format_mobile_diagnostic_message(code, message):
+    """Translate known redacted Mobile API diagnostic messages for display."""
+    messages = {
+        'device_paired': _('The mobile device was paired.'),
+        'device_reauthenticated': _(
+            'The mobile device signed in again; its previous token session was replaced.'
+        ),
+        'refresh_token_unknown': _(
+            'The refresh token was not found. It may belong to an earlier OSPy database or installation.'
+        ),
+        'refresh_device_revoked': _(
+            'The refresh token was rejected because the paired device was revoked.'
+        ),
+        'refresh_token_expired': _(
+            'The refresh token was rejected because it expired.'
+        ),
+        'refresh_token_replayed': _(
+            'The refresh token was rejected because it had already been replaced or revoked.'
+        ),
+        'refresh_token_recovered': _(
+            'A replaced refresh token was recovered once after an interrupted client update.'
+        ),
+        'refresh_token_rotated': _('The mobile refresh token was renewed.'),
+        'device_signed_out': _(
+            'The mobile device signed out and its refresh-token session was revoked.'
+        ),
+        'device_revoked': _(
+            'The paired mobile device was revoked; its tokens and push subscription were removed.'
+        ),
+        'push_delivered': _('The push relay accepted a notification for delivery.'),
+    }
+    if code == 'push_delivery_failed':
+        reason = str(message or '').partition(': ')[2] or str(message or '')
+        return _('Push relay delivery failed: {}').format(reason)
+    return messages.get(code, message)
+
+
 loggedin = signal('loggedin')
 def report_login():
     loggedin.send()
@@ -1488,6 +1525,9 @@ class mobile_diagnostics_page(ProtectedPage):
         )
         for entry in entries:
             entry['created_display'] = _format_mobile_datetime(entry['created'])
+            entry['message_display'] = _format_mobile_diagnostic_message(
+                entry['code'], entry['message']
+            )
         devices = mobile_store.devices()
         return self.core_render.mobile_diagnostics(
             entries, devices, mobile_store.mobile_diagnostic_limit(), query
