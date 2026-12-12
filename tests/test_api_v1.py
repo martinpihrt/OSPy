@@ -1150,6 +1150,40 @@ class MobileAPIV1Tests(unittest.TestCase):
             refresh(original["token"])
         self.assertEqual(getattr(context.exception, "code", ""), "invalid_refresh_token")
 
+    def test_mobile_diagnostic_history_records_refresh_replay_without_secrets(self):
+        from api.v1.security import refresh
+        from api.v1.store import mobile_store
+
+        unused_access, original = self._token(("read",), role="user")
+        refresh(original["token"])
+        refresh(original["token"])
+        with self.assertRaises(Exception):
+            refresh(original["token"])
+
+        entries = mobile_store.mobile_diagnostics(device_id="test-device")
+        self.assertEqual(entries[0]["code"], "refresh_token_replayed")
+        self.assertEqual(entries[0]["severity"], "error")
+        self.assertIn("refresh_token_recovered", [item["code"] for item in entries])
+        self.assertNotIn(original["token"], "\n".join(
+            "{} {}".format(item["code"], item["message"]) for item in entries
+        ))
+
+    def test_mobile_diagnostic_history_has_configurable_circular_limit(self):
+        from api.v1.store import mobile_store
+
+        mobile_store.set_mobile_diagnostic_limit(10)
+        for index in range(12):
+            mobile_store.mobile_diagnostic(
+                "info", "test_{}".format(index), "Test record"
+            )
+        entries = mobile_store.mobile_diagnostics()
+        self.assertEqual(mobile_store.mobile_diagnostic_limit(), 10)
+        self.assertEqual(len(entries), 10)
+        self.assertEqual(entries[0]["code"], "test_11")
+        self.assertEqual(entries[-1]["code"], "test_2")
+        mobile_store.clear_mobile_diagnostics()
+        self.assertEqual(mobile_store.mobile_diagnostics(), [])
+
     def test_access_token_remains_valid_after_normal_refresh_rotation(self):
         from api.v1.security import refresh, verify_access_token
 

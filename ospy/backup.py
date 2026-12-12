@@ -13,6 +13,7 @@ import time
 import uuid
 import zipfile
 from contextlib import contextmanager
+from pathlib import Path
 
 
 SCHEMA_VERSION = 2
@@ -29,6 +30,11 @@ class BackupError(ValueError):
 
 def _root(root=None):
     return os.path.abspath(root or os.getcwd())
+
+
+def _readonly_sqlite_uri(path):
+    """Return a portable SQLite read-only URI for an absolute filesystem path."""
+    return Path(os.path.abspath(path)).as_uri() + "?mode=ro"
 
 
 def _sha256_member(archive, info):
@@ -102,9 +108,7 @@ def _sqlite_backup_snapshot(source, destination):
     import sqlite3
     from ospy.settings_storage import sqlite_mirror_store
 
-    source_connection = sqlite3.connect(
-        "file:{}?mode=ro".format(os.path.abspath(source)), uri=True
-    )
+    source_connection = sqlite3.connect(_readonly_sqlite_uri(source), uri=True)
     target_connection = sqlite3.connect(destination)
     try:
         source_connection.backup(target_connection)
@@ -142,9 +146,7 @@ def _mobile_api_snapshot(root, sources, snapshot_root):
     import sqlite3
 
     snapshot_path = os.path.join(snapshot_root, "api_v1.sqlite3")
-    source_connection = sqlite3.connect(
-        "file:{}?mode=ro".format(os.path.abspath(source_path)), uri=True
-    )
+    source_connection = sqlite3.connect(_readonly_sqlite_uri(source_path), uri=True)
     target_connection = sqlite3.connect(snapshot_path)
     try:
         source_connection.execute("PRAGMA busy_timeout=10000")
@@ -511,9 +513,7 @@ def _validate_staged_mobile_api(staging, manifest):
         raise BackupError(_("The Mobile API database is missing from the staged backup."))
     connection = None
     try:
-        connection = sqlite3.connect(
-            "file:{}?mode=ro".format(os.path.abspath(path)), uri=True
-        )
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
         integrity = connection.execute("PRAGMA integrity_check").fetchone()
         if integrity != ("ok",):
             raise BackupError(_("The staged Mobile API database failed its integrity check."))

@@ -35,6 +35,10 @@ The production Digital Asset Links document must be served as JSON from `https:/
 
 The v1 API does not use the browser session cookie and does not accept a CSRF token as authentication. A browser origin is not granted CORS access by default. Native clients authenticate only with the Bearer token. Login uses the same brute-force protection and audit log as the web login. Passwords, 2FA codes and refresh tokens must never be placed in a URL.
 
+## Mobile communication diagnostics
+
+Administrators can open **Options → Mobile applications → Communication log** to inspect persistent, redacted server-side diagnostics. The local `api_v1.sqlite3` database records pairing, re-authentication, refresh-token rotation, one recovery retry, rejected refresh tokens, sign-out, device revocation and push-delivery results. The page filters by device and user, searches event text, marks warnings and errors, copies displayed records and can clear the history. Its configurable circular retention defaults to 1,000 records, so the oldest record is removed after the configured count. The log deliberately contains no access token, refresh token, password, 2FA code, FCM token, relay signing secret or request body.
+
 ## Immediate push notifications
 
 Periodic `/overview`, `/changes` and SSE synchronization remains the fallback while the application is open. Immediate background notification delivery uses this path:

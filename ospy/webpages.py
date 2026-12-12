@@ -1467,6 +1467,53 @@ class mobile_devices_page(ProtectedPage):
         raise web.seeother('/mobile_devices')
 
 
+class mobile_diagnostics_page(ProtectedPage):
+    """Show persistent, redacted Mobile API authentication diagnostics."""
+
+    @staticmethod
+    def _admin_only():
+        from ospy.server import session
+        return session.get('category') == 'admin'
+
+    def GET(self):
+        if not self._admin_only():
+            msg = _('You do not have access to this section, ask your system administrator for access.')
+            return self.core_render.notice('/', msg)
+
+        from api.v1.store import mobile_store
+
+        query = web.input(device_id='', username='', search='', status='')
+        entries = mobile_store.mobile_diagnostics(
+            query.device_id, query.username, query.search
+        )
+        for entry in entries:
+            entry['created_display'] = _format_mobile_datetime(entry['created'])
+        devices = mobile_store.devices()
+        return self.core_render.mobile_diagnostics(
+            entries, devices, mobile_store.mobile_diagnostic_limit(), query
+        )
+
+    def POST(self):
+        if not self._admin_only():
+            msg = _('You do not have access to this section, ask your system administrator for access.')
+            return self.core_render.notice('/', msg)
+
+        from api.v1.store import mobile_store
+
+        qdict = web.input()
+        action = qdict.get('action', '')
+        if action == 'clear':
+            mobile_store.clear_mobile_diagnostics()
+            raise web.seeother('/mobile_diagnostics?status=cleared')
+        if action == 'set_limit':
+            try:
+                mobile_store.set_mobile_diagnostic_limit(qdict.get('history_limit'))
+            except ValueError:
+                raise web.seeother('/mobile_diagnostics?status=invalid_limit')
+            raise web.seeother('/mobile_diagnostics?status=limit_saved')
+        raise web.seeother('/mobile_diagnostics')
+
+
 class user_page(ProtectedPage):
     """Open page to allow user modification. /user """
     def GET(self, index):

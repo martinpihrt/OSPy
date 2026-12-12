@@ -1,0 +1,120 @@
+$def with (entries, devices, history_limit, query)
+
+$var title: $_('Mobile application communication log')
+$var page: options
+
+$code:
+    messages = {
+        'cleared': _('Mobile application communication log was cleared.'),
+        'limit_saved': _('Mobile application communication log size was saved.'),
+        'invalid_limit': _('Enter a whole-number history size between 1 and 100000.'),
+    }
+    devices_by_id = {device['id']: device for device in devices}
+    usernames = sorted(set([device['username'] for device in devices] + [entry['username'] for entry in entries if entry['username']]))
+    copy_text = '\n'.join('{} | {} | {} | {} | {} | {}'.format(entry['created_display'], entry['severity'], entry['device_name'] or '-', entry['username'] or '-', entry['code'], entry['message']) for entry in entries)
+
+<style>
+    .mobile-diagnostics-table { width: 100%; border-collapse: collapse; }
+    .mobile-diagnostics-table th, .mobile-diagnostics-table td { padding: 0.55em; vertical-align: top; text-align: left; }
+    .mobile-diagnostics-error { background: #ffe5e5; color: #9b0000; }
+    .mobile-diagnostics-warning { background: #fff3d9; color: #815400; }
+    .mobile-diagnostics-copy { width: 100%; min-height: 12em; margin-top: 1em; }
+    @media (max-width: 800px) {
+        .mobile-diagnostics-table, .mobile-diagnostics-table tbody, .mobile-diagnostics-table tr, .mobile-diagnostics-table td { display: block; }
+        .mobile-diagnostics-table th { display: none; }
+        .mobile-diagnostics-table tr { margin-bottom: 1em; padding: 0.5em; border: 1px solid #999; }
+    }
+</style>
+
+<script>
+function copyMobileDiagnostics() {
+    var source = document.getElementById('mobile-diagnostics-copy');
+    source.select();
+    source.setSelectionRange(0, 999999);
+    document.execCommand('copy');
+}
+</script>
+
+<div id="mobile-diagnostics">
+    <div class="title">$_('Mobile application communication log')</div>
+
+    $if query.status in messages:
+        <div class="message">${messages[query.status]}</div>
+
+    <div class="category expanded">
+        <h4>$_('Filter log')</h4>
+        <form action="/mobile_diagnostics" method="get">
+            <div class="option">
+                <span class="label">$_('Device'):</span>
+                <select name="device_id">
+                    <option value="">$_('All devices')</option>
+                    $for device in devices:
+                        <option value="${device['id']}"${' selected' if query.device_id == device['id'] else ''}>${device['name']} — ${device['username']}</option>
+                </select>
+            </div>
+            <div class="option">
+                <span class="label">$_('User'):</span>
+                <select name="username">
+                    <option value="">$_('All users')</option>
+                    $for username in usernames:
+                        <option value="${username}"${' selected' if query.username == username else ''}>${username}</option>
+                </select>
+            </div>
+            <div class="option">
+                <span class="label">$_('Search'):</span>
+                <input type="search" name="search" value="${query.search}" placeholder="$_('Code or message')">
+            </div>
+            <button type="submit" class="button submit">$_('Filter')</button>
+            <a href="/mobile_diagnostics" class="button cancel">$_('Clear filter')</a>
+        </form>
+    </div>
+
+    <div class="category expanded">
+        <h4>$_('Stored history')</h4>
+        <form action="/mobile_diagnostics" method="post">
+            $:csrf_input()
+            <input type="hidden" name="action" value="set_limit">
+            <div class="option">
+                <span class="label">$_('Maximum number of records'):</span>
+                <input type="number" name="history_limit" min="1" max="100000" value="${history_limit}">
+                <span class="tooltip">$_('After this count, OSPy automatically removes the oldest records. The log is stored in the local Mobile API database and survives restarts.')</span>
+            </div>
+            <button type="submit" class="button submit">$_('Save')</button>
+        </form>
+    </div>
+
+    <div class="category expanded">
+        <h4>$_('Records') (${len(entries)})</h4>
+        $if not entries:
+            <p>$_('No mobile application communication records match the selected filter.')</p>
+        $else:
+            <table class="stationList mobile-diagnostics-table">
+                <tr>
+                    <th>$_('Time')</th>
+                    <th>$_('Device')</th>
+                    <th>$_('User')</th>
+                    <th>$_('Event')</th>
+                    <th>$_('Details')</th>
+                </tr>
+                $for entry in entries:
+                    <tr class="${'mobile-diagnostics-error' if entry['severity'] == 'error' else 'mobile-diagnostics-warning' if entry['severity'] == 'warning' else ''}">
+                        <td>${entry['created_display']}</td>
+                        <td>${entry['device_name'] or devices_by_id.get(entry['device_id'], {}).get('name', '-') }</td>
+                        <td>${entry['username'] or '-'}</td>
+                        <td><strong>${entry['code']}</strong></td>
+                        <td>${entry['message']}</td>
+                    </tr>
+            </table>
+            <textarea id="mobile-diagnostics-copy" class="mobile-diagnostics-copy" readonly>${copy_text}</textarea>
+            <button type="button" class="button" onclick="copyMobileDiagnostics()">$_('Copy displayed records')</button>
+        <form action="/mobile_diagnostics" method="post">
+            $:csrf_input()
+            <input type="hidden" name="action" value="clear">
+            <button type="submit" class="button danger">$_('Clear communication log')</button>
+        </form>
+    </div>
+
+    <div id="controls">
+        <a href="/mobile_devices" class="button cancel">$_('Back to mobile applications')</a>
+    </div>
+</div>

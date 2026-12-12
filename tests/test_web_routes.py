@@ -605,6 +605,25 @@ class WebRouteIntegrationTests(unittest.TestCase):
         self.assertEqual(response.status, "200 OK")
         self.assertNotIn(b'id="mobile-devices"', response.data)
 
+    def test_mobile_diagnostics_page_renders_for_admin_and_rejects_user(self):
+        response = self.app.request("/mobile_diagnostics")
+        self.assertEqual(response.status, "200 OK")
+        self.assertIn(b'id="mobile-diagnostics"', response.data)
+        self.assertIn(b'name="history_limit"', response.data)
+
+        self.session["category"] = "user"
+        response = self.app.request("/mobile_diagnostics")
+        self.assertEqual(response.status, "200 OK")
+        self.assertNotIn(b'id="mobile-diagnostics"', response.data)
+
+    def test_mobile_diagnostics_post_requires_csrf_before_handler(self):
+        with mock.patch.object(helpers, "print_report"):
+            response = self.app.request(
+                "/mobile_diagnostics", method="POST", data={"action": "clear"},
+            )
+
+        self.assertEqual(response.status, "403 Forbidden")
+
     def test_mobile_device_times_are_local_and_human_readable(self):
         with mock.patch.object(webpages.options, "lang", "cs_CZ"), \
                 mock.patch.object(webpages.options, "time_format", True):

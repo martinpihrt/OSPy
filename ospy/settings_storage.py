@@ -10,6 +10,12 @@ import os
 import pickle
 import hashlib
 import json
+from pathlib import Path
+
+
+def _readonly_sqlite_uri(path):
+    """Return a portable SQLite read-only URI for an absolute filesystem path."""
+    return Path(os.path.abspath(path)).as_uri() + '?mode=ro'
 
 
 class SettingsStore(object):
@@ -186,7 +192,7 @@ class SQLiteMirrorStore(object):
         """Read the mirror for verification and tests, never for OSPy startup."""
         import sqlite3
 
-        connection = sqlite3.connect('file:{}?mode=ro'.format(path), uri=True)
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
         try:
             return {
                 key: pickle.loads(bytes(value))
@@ -206,7 +212,7 @@ class SQLiteMirrorStore(object):
         connection = None
         try:
             import sqlite3
-            connection = sqlite3.connect('file:{}?mode=ro'.format(path), uri=True)
+            connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
             integrity = connection.execute('PRAGMA integrity_check').fetchone()
             if integrity != ('ok',):
                 raise RuntimeError('SQLite mirror integrity check failed: {}'.format(integrity))
@@ -274,7 +280,7 @@ class SQLiteMirrorStore(object):
             ).hexdigest()
             for key, value in expected_values.items()
         }
-        connection = sqlite3.connect('file:{}?mode=ro'.format(path), uri=True)
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
         try:
             stored = dict(connection.execute(
                 'SELECT key, checksum FROM settings'
@@ -309,7 +315,7 @@ class SQLiteMirrorStore(object):
             ).hexdigest()
             for key, value in expected_values.items()
         }
-        connection = sqlite3.connect('file:{}?mode=ro'.format(path), uri=True)
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
         try:
             rows = {
                 key: (bytes(value), checksum)
@@ -353,7 +359,7 @@ class SQLiteMirrorStore(object):
         """Independently verify and decode one schema 3 recovery snapshot."""
         import sqlite3
 
-        connection = sqlite3.connect('file:{}?mode=ro'.format(path), uri=True)
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
         try:
             connection.execute('BEGIN')
             integrity = connection.execute('PRAGMA integrity_check').fetchone()
