@@ -640,16 +640,13 @@ class WebRouteIntegrationTests(unittest.TestCase):
         self.assertEqual(response.status, '200 OK')
         self.assertIn(b'id="mobile-diagnostics-records"', response.data)
         self.assertIn(builtins._('Error').encode('utf-8'), response.data)
-        self.assertIn(
-            builtins._(
-                'The refresh token was rejected because it had already been replaced or revoked.'
-            ).encode('utf-8'),
-            response.data,
+        source_message = (
+            'The refresh token was rejected because it had already been replaced or revoked.'
         )
-        self.assertNotIn(
-            b'The refresh token was rejected because it had already been replaced or revoked.',
-            response.data,
-        )
+        displayed_message = builtins._(source_message).encode('utf-8')
+        self.assertIn(displayed_message, response.data)
+        if displayed_message != source_message.encode('utf-8'):
+            self.assertNotIn(source_message.encode('utf-8'), response.data)
 
     def test_mobile_diagnostics_post_requires_csrf_before_handler(self):
         with mock.patch.object(helpers, "print_report"):
