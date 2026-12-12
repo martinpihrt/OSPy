@@ -10,9 +10,14 @@ import threading
 import time
 import uuid
 
+import web
 
-SCHEMA_VERSION = 3
+
+SCHEMA_VERSION = 5
 DEFAULT_REFRESH_LIFETIME = 30 * 24 * 60 * 60
+DEFAULT_MOBILE_DIAGNOSTIC_LIMIT = 1000
+MIN_MOBILE_DIAGNOSTIC_LIMIT = 1
+MAX_MOBILE_DIAGNOSTIC_LIMIT = 100000
 # A mobile process can be terminated after OSPy has rotated a refresh token but
 # before Android has durably stored the replacement (for example during a
 # Google Play update). Permit exactly one retry of that just-replaced token.
@@ -181,8 +186,31 @@ class MobileStore(object):
                 );
                 CREATE INDEX IF NOT EXISTS push_subscriptions_enabled
                     ON push_subscriptions(enabled);
+                CREATE TABLE IF NOT EXISTS mobile_diagnostics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    device_id TEXT NOT NULL DEFAULT '',
+                    device_name TEXT NOT NULL DEFAULT '',
+                    username TEXT NOT NULL DEFAULT '',
+                    severity TEXT NOT NULL,
+                    code TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    request_id TEXT NOT NULL DEFAULT '',
+                    created REAL NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS mobile_diagnostics_created
+                    ON mobile_diagnostics(created DESC);
+                CREATE INDEX IF NOT EXISTS mobile_diagnostics_device
+                    ON mobile_diagnostics(device_id, created DESC);
+                CREATE INDEX IF NOT EXISTS mobile_diagnostics_username
+                    ON mobile_diagnostics(username, created DESC);
                 """
             )
+            connection.execute("BEGIN IMMEDIATE")
+            columns = connection.execute("PRAGMA table_info(mobile_diagnostics)")
+            if not any(row["name"] == "request_id" for row in columns):
+                connection.execute(
+                    "ALTER TABLE mobile_diagnostics ADD COLUMN request_id TEXT NOT NULL DEFAULT ''"
+                )
             connection.execute(
                 "INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', ?)",
                 (str(SCHEMA_VERSION),),
@@ -243,6 +271,117 @@ class MobileStore(object):
                     ),
                 ),
             )
+
+    def mobile_diagnostic_limit(self):
+        with self._lock, self._connect() as connection:
+            return self._mobile_diagnostic_limit_in_connection(connection)
+
+    def _mobile_diagnostic_limit_in_connection(self, connection):
+        row = connection.execute(
+            "SELECT value FROM meta WHERE key='mobile_diagnostic_limit'"
+        ).fetchone()
+        value = row["value"] if row is not None else DEFAULT_MOBILE_DIAGNOSTIC_LIMIT
+        if row is None:
+            connection.execute(
+                "INSERT INTO meta(key, value) VALUES('mobile_diagnostic_limit', ?)",
+                (str(value),),
+            )
+        try:
+            return max(MIN_MOBILE_DIAGNOSTIC_LIMIT, min(
+                MAX_MOBILE_DIAGNOSTIC_LIMIT, int(value)
+            ))
+        except (TypeError, ValueError):
+            return DEFAULT_MOBILE_DIAGNOSTIC_LIMIT
+
+    def set_mobile_diagnostic_limit(self, value):
+        try:
+            value = int(value)
+        except (TypeError, ValueError):
+            raise ValueError("Invalid mobile diagnostic history limit")
+        if not MIN_MOBILE_DIAGNOSTIC_LIMIT <= value <= MAX_MOBILE_DIAGNOSTIC_LIMIT:
+            raise ValueError("Invalid mobile diagnostic history limit")
+        self.set_meta("mobile_diagnostic_limit", value)
+        self._trim_mobile_diagnostics(value)
+
+    def _trim_mobile_diagnostics(self, limit, connection=None):
+        query = """
+            DELETE FROM mobile_diagnostics
+            WHERE id NOT IN (
+                SELECT id FROM mobile_diagnostics ORDER BY id DESC LIMIT ?
+            )
+        """
+        if connection is not None:
+            connection.execute(query, (int(limit),))
+            return
+        with self._lock, self._connect() as connection:
+            connection.execute(query, (int(limit),))
+
+    def _mobile_diagnostic_in_connection(
+            self, connection, severity, code, message, device_id="",
+            device_name="", username=""):
+        connection.execute(
+            """
+            INSERT INTO mobile_diagnostics(
+                device_id, device_name, username, severity, code, message, request_id, created
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                str(device_id or "")[:128], str(device_name or "")[:160],
+                str(username or "")[:160], str(severity or "info")[:16],
+                str(code or "")[:80], str(message or "")[:1000],
+                getattr(web.ctx, "api_v1_request_id", ""), time.time(),
+            ),
+        )
+        self._trim_mobile_diagnostics(
+            self._mobile_diagnostic_limit_in_connection(connection), connection
+        )
+
+    def mobile_diagnostic(self, severity, code, message, device_id="",
+                          device_name="", username=""):
+        """Persist a redacted mobile-client diagnostic record.
+
+        This table deliberately accepts only caller-selected descriptive fields.
+        Refresh, access and push secrets must never be passed to it.
+        """
+        with self._lock, self._connect() as connection:
+            self._mobile_diagnostic_in_connection(
+                connection, severity, code, message, device_id, device_name, username
+            )
+
+    def mobile_diagnostics(self, device_id="", username="", search=""):
+        clauses = []
+        values = []
+        if device_id:
+            clauses.append("device_id=?")
+            values.append(str(device_id))
+        if username:
+            clauses.append("username=?")
+            values.append(str(username))
+        if search:
+            fields = ("device_name", "username", "code", "message", "request_id")
+            clauses.append("(" + " OR ".join(field + " LIKE ? ESCAPE '!'" for field in fields) + ")")
+            search = "%{}%".format(str(search).replace("!", "!!").replace("%", "!%").replace("_", "!_"))
+            values.extend([search] * len(fields))
+        query = "SELECT * FROM mobile_diagnostics"
+        if clauses:
+            query += " WHERE " + " AND ".join(clauses)
+        query += " ORDER BY id DESC"
+        with self._lock, self._connect() as connection:
+            rows = connection.execute(query, values).fetchall()
+        return [
+            {
+                "id": row["id"], "device_id": row["device_id"],
+                "device_name": row["device_name"], "username": row["username"],
+                "severity": row["severity"], "code": row["code"],
+                "request_id": row["request_id"],
+                "message": row["message"], "created": _iso_timestamp(row["created"]),
+            }
+            for row in rows
+        ]
+
+    def clear_mobile_diagnostics(self):
+        with self._lock, self._connect() as connection:
+            connection.execute("DELETE FROM mobile_diagnostics")
 
     def instance_id(self):
         return self.meta("instance_id", lambda: str(uuid.uuid4()))
@@ -382,8 +521,9 @@ class MobileStore(object):
         scopes_json = json.dumps(sorted(set(scopes)), separators=(",", ":"))
         with self._lock, self._connect() as connection:
             existing = connection.execute(
-                "SELECT username FROM devices WHERE id=?", (device_id,)
+                "SELECT username, name, revoked FROM devices WHERE id=?", (device_id,)
             ).fetchone()
+            reauthenticated = existing is not None and existing["username"] == username
             if existing is not None and existing["username"] != username:
                 # A client-supplied identifier must never take over a device
                 # paired by another account.
@@ -405,6 +545,12 @@ class MobileStore(object):
                     device_id, username, role, str(device_name or "Android"),
                     str(app_version or ""), now, now,
                 ),
+            )
+            self._mobile_diagnostic_in_connection(
+                connection, "info", "device_reauthenticated" if reauthenticated else "device_paired",
+                "The mobile device signed in again; its previous token session was replaced."
+                if reauthenticated else "The mobile device was paired.",
+                device_id, str(device_name or "Android"), username,
             )
             connection.execute(
                 """
@@ -452,12 +598,33 @@ class MobileStore(object):
                 now - row["revoked"] <= REFRESH_RECOVERY_GRACE and
                 abs(row["last_used"] - row["revoked"]) < 0.001
             )
-            if (
-                row is None or row["device_revoked"] is not None or
-                row["expires"] <= now or
-                (row["revoked"] is not None and not recovery_retry) or
-                (row["replaced_by"] and not recovery_retry)
-            ):
+            if row is None:
+                self._mobile_diagnostic_in_connection(
+                    connection, "error", "refresh_token_unknown",
+                    "The refresh token was not found. It may belong to an earlier OSPy database or installation.",
+                )
+                return None
+            if row["device_revoked"] is not None:
+                self._mobile_diagnostic_in_connection(
+                    connection, "error", "refresh_device_revoked",
+                    "The refresh token was rejected because the paired device was revoked.",
+                    row["device_id"], row["name"], row["username"],
+                )
+                return None
+            if row["expires"] <= now:
+                self._mobile_diagnostic_in_connection(
+                    connection, "error", "refresh_token_expired",
+                    "The refresh token was rejected because it expired.",
+                    row["device_id"], row["name"], row["username"],
+                )
+                return None
+            if ((row["revoked"] is not None or row["replaced_by"]) and
+                    not recovery_retry):
+                self._mobile_diagnostic_in_connection(
+                    connection, "error", "refresh_token_replayed",
+                    "The refresh token was rejected because it had already been replaced or revoked.",
+                    row["device_id"], row["name"], row["username"],
+                )
                 return None
             replacement_id = str(uuid.uuid4())
             replacement_token = secrets.token_urlsafe(48)
@@ -491,6 +658,13 @@ class MobileStore(object):
                     "UPDATE refresh_tokens SET revoked=?, replaced_by=?, last_used=? WHERE id=?",
                     (now, replacement_id, now, row["id"]),
                 )
+            self._mobile_diagnostic_in_connection(
+                connection, "warning" if recovery_retry else "info",
+                "refresh_token_recovered" if recovery_retry else "refresh_token_rotated",
+                "A replaced refresh token was recovered once after an interrupted client update."
+                if recovery_retry else "The mobile refresh token was renewed.",
+                row["device_id"], row["name"], row["username"],
+            )
             return {
                 "id": replacement_id,
                 "token": replacement_token,
@@ -534,17 +708,28 @@ class MobileStore(object):
     def revoke_refresh_token(self, token_id):
         with self._lock, self._connect() as connection:
             row = connection.execute(
-                "SELECT device_id FROM refresh_tokens WHERE id=?", (token_id,)
+                """
+                SELECT r.device_id, d.name, d.username FROM refresh_tokens r
+                JOIN devices d ON d.id=r.device_id WHERE r.id=?
+                """, (token_id,)
             ).fetchone()
             if row is not None:
                 connection.execute(
                     "UPDATE refresh_tokens SET revoked=?, replaced_by=NULL WHERE device_id=?",
                     (time.time(), row["device_id"]),
                 )
+                self._mobile_diagnostic_in_connection(
+                    connection, "warning", "device_signed_out",
+                    "The mobile device signed out and its refresh-token session was revoked.",
+                    row["device_id"], row["name"], row["username"],
+                )
 
     def revoke_device(self, device_id):
         now = time.time()
         with self._lock, self._connect() as connection:
+            device = connection.execute(
+                "SELECT name, username FROM devices WHERE id=?", (device_id,)
+            ).fetchone()
             connection.execute(
                 "UPDATE devices SET revoked=? WHERE id=? AND revoked IS NULL",
                 (now, device_id),
@@ -561,6 +746,12 @@ class MobileStore(object):
             connection.execute(
                 "DELETE FROM push_subscriptions WHERE device_id=?", (device_id,)
             )
+            if device is not None:
+                self._mobile_diagnostic_in_connection(
+                    connection, "warning", "device_revoked",
+                    "The paired mobile device was revoked; its tokens and push subscription were removed.",
+                    device_id, device["name"], device["username"],
+                )
 
     def delete_revoked_device(self, device_id):
         """Permanently delete one already-revoked device and its token history."""
@@ -744,6 +935,9 @@ class MobileStore(object):
     def record_push_result(self, device_id, success, reason=""):
         now = time.time()
         with self._lock, self._connect() as connection:
+            device = connection.execute(
+                "SELECT name, username FROM devices WHERE id=?", (device_id,)
+            ).fetchone()
             if success:
                 connection.execute(
                     """
@@ -752,6 +946,12 @@ class MobileStore(object):
                     """,
                     (now, device_id),
                 )
+                if device is not None:
+                    self._mobile_diagnostic_in_connection(
+                        connection, "info", "push_delivered",
+                        "The push relay accepted a notification for delivery.",
+                        device_id, device["name"], device["username"],
+                    )
             else:
                 connection.execute(
                     """
@@ -760,6 +960,12 @@ class MobileStore(object):
                     """,
                     (now, str(reason or "")[:240], device_id),
                 )
+                if device is not None:
+                    self._mobile_diagnostic_in_connection(
+                        connection, "error", "push_delivery_failed",
+                        "Push relay delivery failed: {}".format(str(reason or "unknown error")[:240]),
+                        device_id, device["name"], device["username"],
+                    )
 
     def create_login_challenge(self, username, nonce, code_hash, expires):
         challenge_id = str(uuid.uuid4())

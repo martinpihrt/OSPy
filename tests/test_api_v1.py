@@ -1150,6 +1150,97 @@ class MobileAPIV1Tests(unittest.TestCase):
             refresh(original["token"])
         self.assertEqual(getattr(context.exception, "code", ""), "invalid_refresh_token")
 
+    def test_mobile_diagnostic_history_records_refresh_replay_without_secrets(self):
+        from api.v1.security import refresh
+        from api.v1.store import mobile_store
+
+        unused_access, original = self._token(("read",), role="user")
+        refresh(original["token"])
+        refresh(original["token"])
+        with self.assertRaises(Exception):
+            refresh(original["token"])
+
+        entries = mobile_store.mobile_diagnostics(device_id="test-device")
+        self.assertEqual(entries[0]["code"], "refresh_token_replayed")
+        self.assertEqual(entries[0]["severity"], "error")
+        self.assertIn("refresh_token_recovered", [item["code"] for item in entries])
+        self.assertNotIn(original["token"], "\n".join(
+            "{} {}".format(item["code"], item["message"]) for item in entries
+        ))
+
+    def test_refresh_request_id_matches_response_and_searchable_history(self):
+        from api.v1.store import mobile_store
+
+        _, original = self._token()
+        for request_id, status, event in (
+            ("a1b2c3d4-1234-4567-89ab-0123456789ab", "200 OK", "refresh_token_rotated"),
+            ("mobile_test:recovery", "200 OK", "refresh_token_recovered"),
+            ("mobile_test:rejected", "401 Unauthorized", "refresh_token_replayed"),
+        ):
+            response = self.app.request(
+                "/auth/refresh", method="POST",
+                headers={"Content-Type": "application/json", "X-Request-ID": request_id},
+                data=json.dumps({"refresh_token": original["token"]}),
+            )
+            self.assertEqual(response.status, status)
+            self.assertEqual(response.headers["X-Request-ID"], request_id)
+            envelope = self._json(response)
+            self.assertEqual((envelope.get("meta") or envelope["error"])["request_id"], request_id)
+            entries = mobile_store.mobile_diagnostics(search=request_id)
+            self.assertEqual([(entry["code"], entry["request_id"]) for entry in entries],
+                             [(event, request_id)])
+        self.assertEqual(mobile_store.mobile_diagnostics(search="mobile%test"), [])
+
+        for header in ("", "value with spaces", "x" * 101):
+            response = self.app.request(
+                "/auth/refresh", method="POST",
+                headers={"Content-Type": "application/json", "X-Request-ID": header},
+                data=json.dumps({"refresh_token": "unknown"}),
+            )
+            request_id = response.headers["X-Request-ID"]
+            self.assertRegex(request_id, r"^req-[0-9a-f]{32}$")
+            self.assertEqual(mobile_store.mobile_diagnostics(search=request_id)[0]["code"],
+                             "refresh_token_unknown")
+
+    def test_mobile_diagnostic_schema_migrates_existing_rows(self):
+        import sqlite3
+        from api.v1.store import MobileStore
+
+        store = MobileStore()
+        with sqlite3.connect(store.path) as connection:
+            connection.execute("""
+                CREATE TABLE mobile_diagnostics (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, device_id TEXT, device_name TEXT,
+                    username TEXT, severity TEXT, code TEXT, message TEXT, created REAL
+                )
+            """)
+            connection.execute("""
+                INSERT INTO mobile_diagnostics VALUES
+                    (1, '', '', '', 'info', 'legacy', 'Existing record', 100)
+            """)
+        connection.close()
+        self.assertEqual(store.mobile_diagnostics()[0]["request_id"], "")
+        store.mobile_diagnostic("info", "background", "Background record")
+        entries = MobileStore().mobile_diagnostics()
+        self.assertEqual([(entry["code"], entry["request_id"]) for entry in entries],
+                         [("background", ""), ("legacy", "")])
+
+    def test_mobile_diagnostic_history_has_configurable_circular_limit(self):
+        from api.v1.store import mobile_store
+
+        mobile_store.set_mobile_diagnostic_limit(10)
+        for index in range(12):
+            mobile_store.mobile_diagnostic(
+                "info", "test_{}".format(index), "Test record"
+            )
+        entries = mobile_store.mobile_diagnostics()
+        self.assertEqual(mobile_store.mobile_diagnostic_limit(), 10)
+        self.assertEqual(len(entries), 10)
+        self.assertEqual(entries[0]["code"], "test_11")
+        self.assertEqual(entries[-1]["code"], "test_2")
+        mobile_store.clear_mobile_diagnostics()
+        self.assertEqual(mobile_store.mobile_diagnostics(), [])
+
     def test_access_token_remains_valid_after_normal_refresh_rotation(self):
         from api.v1.security import refresh, verify_access_token
 

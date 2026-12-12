@@ -35,6 +35,10 @@ The production Digital Asset Links document must be served as JSON from `https:/
 
 The v1 API does not use the browser session cookie and does not accept a CSRF token as authentication. A browser origin is not granted CORS access by default. Native clients authenticate only with the Bearer token. Login uses the same brute-force protection and audit log as the web login. Passwords, 2FA codes and refresh tokens must never be placed in a URL.
 
+## Mobile communication diagnostics
+
+Administrators can open **Options → Mobile applications → Communication log** to inspect persistent, redacted server-side diagnostics. The local `api_v1.sqlite3` database records pairing, re-authentication, refresh-token rotation, one recovery retry, rejected refresh tokens, sign-out, device revocation and push-delivery results. Paste an `X-Request-ID` from the phone's communication log into the search field to find the corresponding API event. The ID is shown in the table and included when copying displayed records. Older entries and background events with no associated API request have an empty ID. The page also filters by device and user, searches event text, marks warnings and errors and can clear the history. Its configurable circular retention defaults to 1,000 records. The log contains no access token, refresh token, password, 2FA code, FCM token, relay signing secret or request body.
+
 ## Immediate push notifications
 
 Periodic `/overview`, `/changes` and SSE synchronization remains the fallback while the application is open. Immediate background notification delivery uses this path:
@@ -152,7 +156,7 @@ Dates use ISO 8601. Station, program and sensor identifiers are typed strings su
 
 Common statuses are `200`, `201`, `202`, `400`, `401`, `403`, `404`, `409`, `413`, `422`, `429`, `500` and `503`. Stable error codes include `missing_token`, `invalid_token`, `invalid_refresh_token`, `insufficient_scope`, `invalid_json`, `invalid_program`, `not_found`, `station_unavailable`, `empty_run_once`, `two_factor_required` and `update_plugin_unavailable`.
 
-`X-Request-ID` may be supplied by the client (maximum 100 characters) and is returned in the response header and error body. Include it when reporting a failed request. JSON bodies are limited to 1 MiB. Pagination limits are bounded by the server even if a larger value is requested.
+`X-Request-ID` may be supplied by the client as 1–100 ASCII letters, digits or characters from `._:-`. OSPy generates an ID when the header is missing or invalid and returns the effective ID in the response header and JSON envelope. Include it when reporting a failed request. JSON bodies are limited to 1 MiB. Pagination limits are bounded by the server even if a larger value is requested.
 
 ### Complete endpoint index
 
