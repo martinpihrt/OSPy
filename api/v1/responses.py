@@ -1,6 +1,7 @@
 """Consistent request parsing, JSON responses and API errors."""
 
 import json
+import re
 import traceback
 import uuid
 from functools import wraps
@@ -43,7 +44,9 @@ def request_id():
     if existing:
         return existing
     value = web.ctx.env.get("HTTP_X_REQUEST_ID", "") if hasattr(web.ctx, "env") else ""
-    value = value.strip()[:100] if value else "req-" + uuid.uuid4().hex
+    value = value.strip()
+    if not re.fullmatch(r"[A-Za-z0-9._:-]{1,100}", value):
+        value = "req-" + uuid.uuid4().hex
     web.ctx.api_v1_request_id = value
     return value
 

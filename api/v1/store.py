@@ -10,8 +10,10 @@ import threading
 import time
 import uuid
 
+import web
 
-SCHEMA_VERSION = 4
+
+SCHEMA_VERSION = 5
 DEFAULT_REFRESH_LIFETIME = 30 * 24 * 60 * 60
 DEFAULT_MOBILE_DIAGNOSTIC_LIMIT = 1000
 MIN_MOBILE_DIAGNOSTIC_LIMIT = 1
@@ -192,6 +194,7 @@ class MobileStore(object):
                     severity TEXT NOT NULL,
                     code TEXT NOT NULL,
                     message TEXT NOT NULL,
+                    request_id TEXT NOT NULL DEFAULT '',
                     created REAL NOT NULL
                 );
                 CREATE INDEX IF NOT EXISTS mobile_diagnostics_created
@@ -202,6 +205,12 @@ class MobileStore(object):
                     ON mobile_diagnostics(username, created DESC);
                 """
             )
+            connection.execute("BEGIN IMMEDIATE")
+            columns = connection.execute("PRAGMA table_info(mobile_diagnostics)")
+            if not any(row["name"] == "request_id" for row in columns):
+                connection.execute(
+                    "ALTER TABLE mobile_diagnostics ADD COLUMN request_id TEXT NOT NULL DEFAULT ''"
+                )
             connection.execute(
                 "INSERT OR REPLACE INTO meta(key, value) VALUES('schema_version', ?)",
                 (str(SCHEMA_VERSION),),
@@ -313,13 +322,14 @@ class MobileStore(object):
         connection.execute(
             """
             INSERT INTO mobile_diagnostics(
-                device_id, device_name, username, severity, code, message, created
-            ) VALUES(?, ?, ?, ?, ?, ?, ?)
+                device_id, device_name, username, severity, code, message, request_id, created
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 str(device_id or "")[:128], str(device_name or "")[:160],
                 str(username or "")[:160], str(severity or "info")[:16],
-                str(code or "")[:80], str(message or "")[:1000], time.time(),
+                str(code or "")[:80], str(message or "")[:1000],
+                getattr(web.ctx, "api_v1_request_id", ""), time.time(),
             ),
         )
         self._trim_mobile_diagnostics(
@@ -348,9 +358,10 @@ class MobileStore(object):
             clauses.append("username=?")
             values.append(str(username))
         if search:
-            clauses.append("(device_name LIKE ? OR username LIKE ? OR code LIKE ? OR message LIKE ?)")
-            search = "%{}%".format(str(search).replace("%", "\\%").replace("_", "\\_"))
-            values.extend((search, search, search, search))
+            fields = ("device_name", "username", "code", "message", "request_id")
+            clauses.append("(" + " OR ".join(field + " LIKE ? ESCAPE '!'" for field in fields) + ")")
+            search = "%{}%".format(str(search).replace("!", "!!").replace("%", "!%").replace("_", "!_"))
+            values.extend([search] * len(fields))
         query = "SELECT * FROM mobile_diagnostics"
         if clauses:
             query += " WHERE " + " AND ".join(clauses)
@@ -362,6 +373,7 @@ class MobileStore(object):
                 "id": row["id"], "device_id": row["device_id"],
                 "device_name": row["device_name"], "username": row["username"],
                 "severity": row["severity"], "code": row["code"],
+                "request_id": row["request_id"],
                 "message": row["message"], "created": _iso_timestamp(row["created"]),
             }
             for row in rows

@@ -16,6 +16,8 @@ In **Options → Mobile applications**, between **Users** and **Security**, an a
 
 The **Communication log** button opens persistent redacted diagnostics for pairing, re-authentication, refresh-token rotation or rejection, sign-out, device revocation and push delivery. Administrators can filter records by device and user, search and copy the displayed results, clear the history and set its circular retention size. The default is 1,000 records; no password, token, 2FA code, FCM token or signing secret is recorded.
 
+Paste the `X-Request-ID` from the phone's communication log into the search field to find a matching API event. The ID is shown in the table and included in copied records. Older entries and events without an API request have an empty ID.
+
 OSPy stores neither Firebase keys nor the phone's FCM token. The mobile application registers the FCM token directly with the relay; OSPy receives only an opaque subscription identifier and an installation-scoped signing secret. Signed events are sent through a separate bounded worker, so an unavailable Internet connection or relay cannot delay the scheduler or valves. Push is disabled by default and requires HTTPS. Periodic synchronization while the app is open remains the fallback. See the exact contract in [Mobile API v1](../../api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 The common OSPy footer contains a direct link to the official Android application in Google Play.

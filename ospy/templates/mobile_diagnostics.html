@@ -20,6 +20,7 @@ $code:
 <style>
     .mobile-diagnostics-table { width: 100%; border-collapse: collapse; }
     .mobile-diagnostics-table th, .mobile-diagnostics-table td { padding: 0.55em; vertical-align: top; text-align: left; }
+    .mobile-diagnostics-request-id { overflow-wrap: anywhere; }
     .mobile-diagnostics-error { background: #ffe5e5; color: #9b0000; }
     .mobile-diagnostics-warning { background: #fff3d9; color: #815400; }
     .mobile-diagnostics-toolbar { display: flex; flex-wrap: wrap; gap: 0.7em; align-items: end; }
@@ -86,7 +87,7 @@ function copyMobileDiagnostics() {
             </div>
             <div class="mobile-diagnostics-field">
                 <label for="mobile-diagnostics-search">$_('Search')</label>
-                <input id="mobile-diagnostics-search" type="search" name="search" value="${query.search}" placeholder="$_('Code or message')">
+                <input id="mobile-diagnostics-search" type="search" name="search" value="${query.search}" placeholder="$_('Code or message') / X-Request-ID">
             </div>
             <button type="submit" class="button submit">$_('Filter')</button>
             <a href="/mobile_diagnostics" class="button cancel">$_('Clear filter')</a>
@@ -122,6 +123,7 @@ function copyMobileDiagnostics() {
                     <th>$_('User')</th>
                     <th>$_('Severity')</th>
                     <th>$_('Event')</th>
+                    <th>X-Request-ID</th>
                     <th>$_('Details')</th>
                 </tr>
                 $for entry in entries:
@@ -131,6 +133,7 @@ function copyMobileDiagnostics() {
                         <td>${entry['username'] or '-'}</td>
                         <td>${severity_names.get(entry['severity'], entry['severity'])}</td>
                         <td><strong>${entry['code']}</strong></td>
+                        <td class="mobile-diagnostics-request-id">${entry['request_id'] or '-'}</td>
                         <td>${entry['message_display']}</td>
                     </tr>
             </table>

@@ -629,16 +629,22 @@ class WebRouteIntegrationTests(unittest.TestCase):
 
         mobile_store.clear_mobile_diagnostics()
         self.addCleanup(mobile_store.clear_mobile_diagnostics)
-        mobile_store.mobile_diagnostic(
-            'error', 'refresh_token_replayed',
-            'The refresh token was rejected because it had already been replaced or revoked.',
-            device_id='diagnostic-test', device_name='Test device', username='test-user',
-        )
+        with mock.patch('api.v1.store.web') as store_web:
+            store_web.ctx.api_v1_request_id = 'mobile_test-request'
+            mobile_store.mobile_diagnostic(
+                'error', 'refresh_token_replayed',
+                'The refresh token was rejected because it had already been replaced or revoked.',
+                device_id='diagnostic-test', device_name='Test device', username='test-user',
+            )
+        mobile_store.mobile_diagnostic('info', 'other_event', 'Unrelated event')
 
-        response = self.app.request('/mobile_diagnostics')
+        response = self.app.request('/mobile_diagnostics?search=mobile_test-request')
 
         self.assertEqual(response.status, '200 OK')
         self.assertIn(b'id="mobile-diagnostics-records"', response.data)
+        self.assertIn(b'<th>X-Request-ID</th>', response.data)
+        self.assertIn(b'>mobile_test-request</td>', response.data)
+        self.assertNotIn(b'>other_event</strong>', response.data)
         self.assertIn(builtins._('Error').encode('utf-8'), response.data)
         source_message = (
             'The refresh token was rejected because it had already been replaced or revoked.'
