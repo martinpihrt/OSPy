@@ -13,14 +13,14 @@ import uuid
 import web
 
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 DEFAULT_REFRESH_LIFETIME = 30 * 24 * 60 * 60
 DEFAULT_MOBILE_DIAGNOSTIC_LIMIT = 1000
 MIN_MOBILE_DIAGNOSTIC_LIMIT = 1
 MAX_MOBILE_DIAGNOSTIC_LIMIT = 100000
-# A mobile process can be terminated after OSPy has rotated a refresh token but
-# before Android has durably stored the replacement (for example during a
-# Google Play update). Permit exactly one retry of that just-replaced token.
+# Existing rotations created before the acknowledgement migration keep their
+# original short recovery window. New rotations remain recoverable until their
+# predecessor expires, but only until the replacement is actually used.
 REFRESH_RECOVERY_GRACE = 5 * 60
 DEFAULT_PUSH_RELAY_URL = (
     "https://ospy-push-relay-668635864569.europe-west1.run.app"
@@ -115,8 +115,11 @@ class MobileStore(object):
                     expires REAL NOT NULL,
                     last_used REAL NOT NULL,
                     revoked REAL,
-                    replaced_by TEXT
+                    replaced_by TEXT,
+                    recovery_state INTEGER NOT NULL DEFAULT 0
                 );
+                CREATE INDEX IF NOT EXISTS refresh_tokens_replaced_by
+                    ON refresh_tokens(replaced_by);
                 CREATE TABLE IF NOT EXISTS login_challenges (
                     id TEXT PRIMARY KEY,
                     username TEXT NOT NULL,
@@ -206,6 +209,11 @@ class MobileStore(object):
                 """
             )
             connection.execute("BEGIN IMMEDIATE")
+            token_columns = connection.execute("PRAGMA table_info(refresh_tokens)")
+            if not any(row["name"] == "recovery_state" for row in token_columns):
+                connection.execute(
+                    "ALTER TABLE refresh_tokens ADD COLUMN recovery_state INTEGER NOT NULL DEFAULT 0"
+                )
             columns = connection.execute("PRAGMA table_info(mobile_diagnostics)")
             if not any(row["name"] == "request_id" for row in columns):
                 connection.execute(
@@ -581,8 +589,9 @@ class MobileStore(object):
         }
 
     def rotate_refresh_token(self, token, lifetime=DEFAULT_REFRESH_LIFETIME):
-        now = time.time()
         with self._lock, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            now = time.time()
             row = connection.execute(
                 """
                 SELECT r.*, d.username, d.role, d.name, d.app_version, d.revoked AS device_revoked
@@ -592,12 +601,6 @@ class MobileStore(object):
                 """,
                 (_token_hash(token),),
             ).fetchone()
-            recovery_retry = bool(
-                row is not None and row["replaced_by"] and
-                row["revoked"] is not None and
-                now - row["revoked"] <= REFRESH_RECOVERY_GRACE and
-                abs(row["last_used"] - row["revoked"]) < 0.001
-            )
             if row is None:
                 self._mobile_diagnostic_in_connection(
                     connection, "error", "refresh_token_unknown",
@@ -618,6 +621,24 @@ class MobileStore(object):
                     row["device_id"], row["name"], row["username"],
                 )
                 return None
+            successor = None
+            if row["replaced_by"]:
+                successor = connection.execute(
+                    "SELECT id, device_id, revoked, replaced_by, expires "
+                    "FROM refresh_tokens WHERE id=?", (row["replaced_by"],)
+                ).fetchone()
+            recoverable_successor = bool(
+                successor is not None and successor["device_id"] == row["device_id"] and
+                successor["revoked"] is None and not successor["replaced_by"] and
+                successor["expires"] > now
+            )
+            recovery_retry = bool(
+                row["revoked"] is not None and recoverable_successor and
+                abs(row["last_used"] - row["revoked"]) < 0.001 and
+                (row["recovery_state"] == 1 or
+                 (row["recovery_state"] == 0 and
+                  now - row["revoked"] <= REFRESH_RECOVERY_GRACE))
+            )
             if ((row["revoked"] is not None or row["replaced_by"]) and
                     not recovery_retry):
                 self._mobile_diagnostic_in_connection(
@@ -643,10 +664,14 @@ class MobileStore(object):
                 ),
             )
             if recovery_retry:
-                # Mark the recovery attempt as consumed without extending the
-                # original grace window. A second replay is rejected.
+                # The abandoned replacement must not leave a second active
+                # branch after recovery. Consume the retry only once.
                 connection.execute(
-                    "UPDATE refresh_tokens SET replaced_by=?, last_used=? WHERE id=?",
+                    "UPDATE refresh_tokens SET revoked=?, replaced_by=NULL WHERE id=?",
+                    (now, successor["id"]),
+                )
+                connection.execute(
+                    "UPDATE refresh_tokens SET replaced_by=?, last_used=?, recovery_state=2 WHERE id=?",
                     (
                         replacement_id,
                         max(now, row["revoked"] + 1.0),
@@ -655,7 +680,7 @@ class MobileStore(object):
                 )
             else:
                 connection.execute(
-                    "UPDATE refresh_tokens SET revoked=?, replaced_by=?, last_used=? WHERE id=?",
+                    "UPDATE refresh_tokens SET revoked=?, replaced_by=?, last_used=?, recovery_state=1 WHERE id=?",
                     (now, replacement_id, now, row["id"]),
                 )
             self._mobile_diagnostic_in_connection(
@@ -676,8 +701,9 @@ class MobileStore(object):
             }
 
     def active_token_session(self, token_id, device_id):
-        now = time.time()
         with self._lock, self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            now = time.time()
             row = connection.execute(
                 """
                 SELECT r.id, r.scopes, r.expires, r.revoked, r.replaced_by,
@@ -696,6 +722,12 @@ class MobileStore(object):
                 return None
             connection.execute(
                 "UPDATE devices SET last_seen=? WHERE id=?", (now, device_id)
+            )
+            # A request bearing the replacement session proves the phone has
+            # received it. Its predecessor must then stop being recoverable.
+            connection.execute(
+                "UPDATE refresh_tokens SET recovery_state=2 "
+                "WHERE replaced_by=? AND recovery_state=1", (token_id,)
             )
             return {
                 "username": row["username"],
