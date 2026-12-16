@@ -1270,24 +1270,146 @@ class MobileAPIV1Tests(unittest.TestCase):
             verify_access_token(access)
         self.assertEqual(getattr(context.exception, "code", ""), "invalid_token")
 
-    def test_refresh_token_recovery_retry_expires_with_grace_window(self):
-        from api.v1.store import (
-            DEFAULT_REFRESH_LIFETIME, REFRESH_RECOVERY_GRACE, mobile_store,
-        )
+    def test_refresh_recovery_survives_overnight_and_server_restart(self):
+        from api.v1.store import DEFAULT_REFRESH_LIFETIME, MobileStore, mobile_store
+
         original = mobile_store.issue_refresh_token(
             "mobile-test", "user", ("read",), "grace-device", "Phone"
         )
         issued = original["expires"] - DEFAULT_REFRESH_LIFETIME
         with mock.patch("api.v1.store.time.time", return_value=issued + 1):
-            self.assertIsNotNone(
-                mobile_store.rotate_refresh_token(original["token"])
+            abandoned = mobile_store.rotate_refresh_token(original["token"])
+        with mock.patch("api.v1.store.time.time", return_value=issued + 12 * 60 * 60):
+            recovered = MobileStore().rotate_refresh_token(original["token"])
+            self.assertIsNotNone(recovered)
+            self.assertNotEqual(recovered["token"], abandoned["token"])
+            self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+            self.assertIsNone(mobile_store.rotate_refresh_token(abandoned["token"]))
+            self.assertIsNotNone(mobile_store.rotate_refresh_token(recovered["token"]))
+
+    def test_acknowledged_replacement_cannot_recover_its_predecessor(self):
+        from api.v1.security import issue_access_token, verify_access_token
+        from api.v1.store import mobile_store
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "ack-device", "Phone"
+        )
+        replacement = mobile_store.rotate_refresh_token(original["token"])
+        access = issue_access_token(
+            "mobile-test", "user", ("read",), replacement["device_id"], replacement["id"]
+        )
+        verify_access_token(access)
+        self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+        self.assertIsNotNone(mobile_store.rotate_refresh_token(replacement["token"]))
+
+    def test_inflight_previous_access_does_not_acknowledge_new_replacement(self):
+        from api.v1.security import issue_access_token, verify_access_token
+        from api.v1.store import mobile_store
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "inflight-device", "Phone"
+        )
+        access = issue_access_token(
+            "mobile-test", "user", ("read",), original["device_id"], original["id"]
+        )
+        mobile_store.rotate_refresh_token(original["token"])
+        verify_access_token(access)
+        self.assertIsNotNone(mobile_store.rotate_refresh_token(original["token"]))
+
+    def test_refresh_recovery_cannot_bypass_expiry_or_revocation(self):
+        from api.v1.store import DEFAULT_REFRESH_LIFETIME, mobile_store
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "expiry-device", "Phone"
+        )
+        issued = original["expires"] - DEFAULT_REFRESH_LIFETIME
+        with mock.patch("api.v1.store.time.time", return_value=issued + 1):
+            mobile_store.rotate_refresh_token(original["token"])
+        with mock.patch("api.v1.store.time.time", return_value=original["expires"] + 1):
+            self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "revoked-device", "Phone"
+        )
+        mobile_store.rotate_refresh_token(original["token"])
+        mobile_store.revoke_device("revoked-device")
+        self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "logout-device", "Phone"
+        )
+        replacement = mobile_store.rotate_refresh_token(original["token"])
+        mobile_store.revoke_refresh_token(replacement["id"])
+        self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+
+    def test_legacy_recovery_keeps_five_minute_limit(self):
+        from api.v1.store import REFRESH_RECOVERY_GRACE, mobile_store
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "legacy-device", "Phone"
+        )
+        with mock.patch("api.v1.store.time.time", return_value=1000):
+            mobile_store.rotate_refresh_token(original["token"])
+        with mobile_store._connect() as connection:
+            connection.execute(
+                "UPDATE refresh_tokens SET recovery_state=0 WHERE id=?", (original["id"],)
             )
-        with mock.patch(
-                "api.v1.store.time.time",
-                return_value=issued + REFRESH_RECOVERY_GRACE + 2):
-            self.assertIsNone(
-                mobile_store.rotate_refresh_token(original["token"])
-            )
+        with mock.patch("api.v1.store.time.time", return_value=1001 + REFRESH_RECOVERY_GRACE):
+            self.assertIsNone(mobile_store.rotate_refresh_token(original["token"]))
+
+    def test_existing_refresh_table_is_migrated_without_losing_sessions(self):
+        import sqlite3
+        from api.v1.store import MobileStore
+
+        store = MobileStore()
+        with sqlite3.connect(store.path) as connection:
+            connection.execute("""
+                CREATE TABLE devices (
+                    id TEXT PRIMARY KEY, username TEXT NOT NULL, role TEXT NOT NULL,
+                    name TEXT NOT NULL, app_version TEXT NOT NULL DEFAULT '',
+                    created REAL NOT NULL, last_seen REAL NOT NULL, revoked REAL
+                )
+            """)
+            connection.execute("""
+                CREATE TABLE refresh_tokens (
+                    id TEXT PRIMARY KEY, device_id TEXT NOT NULL, token_hash TEXT NOT NULL UNIQUE,
+                    scopes TEXT NOT NULL, created REAL NOT NULL, expires REAL NOT NULL,
+                    last_used REAL NOT NULL, revoked REAL, replaced_by TEXT
+                )
+            """)
+            connection.execute("INSERT INTO devices VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
+                               ("legacy", "mobile-test", "user", "Phone", "", 1, 1))
+            connection.execute("INSERT INTO refresh_tokens VALUES (?, ?, ?, ?, ?, ?, ?, NULL, NULL)",
+                               ("legacy-token", "legacy", "hash", '["read"]', 1, 9999999999, 1))
+        connection.close()
+        with store._connect() as connection:
+            row = connection.execute(
+                "SELECT recovery_state, token_hash FROM refresh_tokens WHERE id='legacy-token'"
+            ).fetchone()
+            self.assertEqual((row["recovery_state"], row["token_hash"]), (0, "hash"))
+
+    def test_simultaneous_recovery_has_only_one_winner(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        from api.v1.store import MobileStore, mobile_store
+
+        original = mobile_store.issue_refresh_token(
+            "mobile-test", "user", ("read",), "concurrent-device", "Phone"
+        )
+        mobile_store.rotate_refresh_token(original["token"])
+        stores = [MobileStore(), MobileStore()]
+        for store in stores:
+            with store._connect():
+                pass
+        barrier = Barrier(2)
+
+        def recover(store):
+            barrier.wait(timeout=5)
+            return store.rotate_refresh_token(original["token"])
+
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            results = list(executor.map(recover, stores))
+        self.assertEqual(sum(result is not None for result in results), 1)
 
     def test_pairing_same_device_revokes_previous_session(self):
         from api.v1.security import issue_access_token, verify_access_token

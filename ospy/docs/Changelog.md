@@ -4,6 +4,11 @@ OSPy Changelog
 Older changelog entries are archived in [Changelog old to 2026-07-02.md](https://github.com/martinpihrt/OSPy/blob/master/ospy/docs/Changelog_old_to_2026-07-02.md).<br/>
 OSPy mobile application for remote monitoring and control of OSPy irrigation systems [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile).<br/>
 
+December 16 2026
+----------------
+(Martin Pihrt)<br>
+Mobile API refresh recovery now survives a longer network outage when the replacement response was lost. One retry remains available until the original refresh token expires, but only while the replacement has not been used or rotated. Verification of an authenticated request with the replacement closes that allowance; logout, re-pairing and device revocation still prevent recovery. The database migration preserves existing sessions and retains the former five-minute policy for rotations made before the upgrade.
+
 December 12 2026
 ----------------
 (Martin Pihrt)<br>
