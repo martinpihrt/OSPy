@@ -4,6 +4,11 @@ OSPy Changelog
 Older changelog entries are archived in [Changelog old to 2026-07-02.md](https://github.com/martinpihrt/OSPy/blob/master/ospy/docs/Changelog_old_to_2026-07-02.md).<br/>
 OSPy mobile application for remote monitoring and control of OSPy irrigation systems [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile).<br/>
 
+December 24 2026
+----------------
+(Martin Pihrt) - MCP integration<br/>
+Added an opt-in safety-aware Run-Once mode for the optional MCP Server plugin. The native scheduler carries the request's manual/automatic flag so configured scheduler and rain blocks remain effective. Existing callers retain legacy manual behavior. Added per-station cancellation and synchronized Run-Once snapshots, regression tests and a detailed MCP user guide. System backups now include an integrity-checked online SQLite snapshot of MCP clients, permissions and audit under ospy/data/mcp, with validation before restoration.
+
 December 16 2026
 ----------------
 (Martin Pihrt)<br>

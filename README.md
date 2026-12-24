@@ -12,6 +12,8 @@ OSPy is a free Raspberry Pi based Python 3 program for controlling irrigation sy
 ## For first installation and other visit 
 [Clean installation](https://github.com/martinpihrt/OSPy/tree/master/ospy/docs/Clean_installation.md)
 
+The optional **MCP Server** plug-in provides authenticated AI-client diagnostics, bounded irrigation control and explicit plug-in tool registration on a separate Streamable HTTP listener. Safety-aware Run-Once requests preserve scheduler and rain blocks while existing manual clients retain their original behavior. See [MCP Server integration](ospy/docs/MCP_Server.md).
+
 ## Mobile App [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile)
 
 Paired phones and immediate push notifications are managed in **Options → Mobile applications**. Push delivery is disabled by default; the editable relay field is prefilled with the official OSPy relay URL. OSPy sends signed, installation-scoped events asynchronously to the HTTPS relay, which delivers them through Firebase Cloud Messaging. Firebase credentials and FCM device tokens are never stored in OSPy. See the [Mobile API v1 push notification reference](api/docs/Mobile_API_v1.md#immediate-push-notifications).
