@@ -8,23 +8,17 @@ December 24 2026
 ----------------
 (Martin Pihrt) - Optional MCP OAuth integration<br/>
 Added fixed public discovery and consent routes for the optional MCP plugin and a local return to explicit consent after the existing administrator login. The plugin owns OAuth credentials and authorization. Updated the MCP guide and all seven PO/MO language catalogs with the shared POT.
-
-(Martin Pihrt) - MCP test ownership<br/>
+- MCP test ownership<br/>
 Moved the complete MCP plugin integration suite into OSPy-plugins, including help navigation and footer tests. Plugin CI runs the cases in an isolated process against the selected OSPy checkout. OSPy retains tests of its own scheduler, Run-Once and backup implementation.
-
-(Martin Pihrt) - MCP Home status<br/>
+- MCP Home status<br/>
 Documented MCP Server 1.0.3 footer visibility and the standard settings-link button. Added integration tests for footer updates, removal, unrelated plugin preservation, listener continuity and saved visibility across the normal plugin lifecycle.
-
-(Martin Pihrt) - Language catalogs and MCP documentation<br/>
+- Language catalogs and MCP documentation<br/>
 Refreshed the shared template and completed all seven language catalogs, compiled their MO files and corrected six older Slovak formatting-field errors. Added packaged catalog coverage/format validation and MCP Server to every localized Web Interface Guide extension list. Missing translations use user-approved machine translation with selected Czech/Slovak wording reviewed manually.
-
-(Martin Pihrt) - Python service environment<br/>
-The installer now creates or reuses a verified Python 3.11.2+ virtual environment with access to distribution libraries. Added a runtime-only migration menu for existing native systemd installations, preserving the checkout, settings, login and tunnels. Existing units and unrelated drop-ins are retained; failed startup restores the prior service configuration and running/stopped state. Added executable Bash regression tests for preparation, migration, repeated runs, conflicts, startup failures and recovery.
-
-(Martin Pihrt) - MCP administrator page<br/>
+- Python service environment<br/>
+The installer now creates or reuses a verified Python 3.11.2+ virtual environment with access to distribution libraries. Added a runtime-only migration menu for existing native systemd installations, preserving the checkout, settings, login and tunnels. Existing units and unrelated drop-ins are retained. Failed startup restores the prior service configuration and running/stopped state. Added executable Bash regression tests for preparation, migration, repeated runs, conflicts, startup failures and recovery.
+- MCP administrator page<br/>
 Updated the operator guide for the MCP Server 1.0.1 interface and live dependency installation. Added actual nested web-route tests for correct redirects after client/token actions and settings, CSRF-protected background installation and sanitized status responses.
-
-(Martin Pihrt) - MCP integration<br/>
+- MCP integration<br/>
 Added an opt-in safety-aware Run-Once mode for the optional MCP Server plugin. The native scheduler carries the request's manual/automatic flag so configured scheduler and rain blocks remain effective. Existing callers retain legacy manual behavior. Added per-station cancellation and synchronized Run-Once snapshots, regression tests and a detailed MCP user guide. System backups now include an integrity-checked online SQLite snapshot of MCP clients, permissions and audit under ospy/data/mcp, with validation before restoration.
 
 December 16 2026
