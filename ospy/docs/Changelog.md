@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 24 2026
 ----------------
+(Martin Pihrt) - MCP test ownership<br/>
+Moved the complete MCP plugin integration suite into OSPy-plugins, including help navigation and footer tests. Plugin CI runs the cases in an isolated process against the selected OSPy checkout. OSPy retains tests of its own scheduler, Run-Once and backup implementation.
+
 (Martin Pihrt) - MCP Home status<br/>
 Documented MCP Server 1.0.3 footer visibility and the standard settings-link button. Added integration tests for footer updates, removal, unrelated plugin preservation, listener continuity and saved visibility across the normal plugin lifecycle.
 
