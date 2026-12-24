@@ -23,6 +23,16 @@ class HelpDocumentationTests(unittest.TestCase):
         self.assertIn('window.location.hash', script)
         self.assertIn("'/help?pdf='", script)
 
+    def test_all_interface_guides_list_mcp_and_explain_runtime_migration(self):
+        guides = sorted((ROOT / 'ospy/docs').glob('Web Interface Guide - *.md'))
+        self.assertEqual(len(guides), 7)
+        self.assertTrue((ROOT / 'ospy/docs/MCP_Server.md').is_file())
+        for guide in guides:
+            with self.subTest(guide=guide.name):
+                content = guide.read_text(encoding='utf-8')
+                self.assertIn('* [MCP Server](MCP_Server.md)', content)
+                self.assertIn('Prepare or repair the existing OSPy virtual environment', content)
+
     def test_automated_test_guide_is_listed_in_help(self):
         expected = Path("tests") / "README.md"
         documents = [

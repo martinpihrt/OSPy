@@ -1,7 +1,7 @@
 OSPy Clean installation
 ====
 
-The supported clean-installation path is Raspberry Pi OS or Debian 12 and Python 3.11 or newer. The installer always downloads the stable OSPy `master` branch. Unless passwordless LAN access is deliberately selected, the login page displays a generated administrator password until it is changed in Options.
+The supported clean-installation path is Raspberry Pi OS or Debian 12 and Python 3.11.2 or newer. New installations default to the stable OSPy `master` branch; the channel menu also offers `beta`. Unless passwordless LAN access is deliberately selected, the login page displays a generated administrator password until it is changed in Options.
 
 USING THE INSTALLATION SCRIPT
 ===========
@@ -20,7 +20,29 @@ Run it as root:
 sudo bash ospy_setup.sh
 ```
 
-The installer is interactive and uses `whiptail`. First choose whether to install/manage OSPy or uninstall an existing OSPy installation. Installation asks which optional operating-system components should be installed, then asks for the OSPy installation directory, and finally asks how OSPy should be reachable over the network. When Local network only is selected, it also offers a deliberate passwordless mode for a trusted, isolated LAN.
+The installer is interactive and uses `whiptail`. It offers installation, removal, and **Prepare or repair the existing OSPy virtual environment** for a configured native systemd service. The runtime-only option does not run login, channel, optional hardware or remote-access setup. First choose whether to install/manage OSPy or uninstall an existing OSPy installation. Installation asks which optional operating-system components should be installed, then asks for the OSPy installation directory, and finally asks how OSPy should be reachable over the network. When Local network only is selected, it also offers a deliberate passwordless mode for a trusted, isolated LAN.
+
+PYTHON VIRTUAL ENVIRONMENT AND EXISTING INSTALLATIONS
+===========
+
+The installer installs `python3-venv`, creates or reuses `<OSPy-directory>/.venv` with `--system-site-packages`, and verifies Python 3.11.2 or newer, pip, the core libraries (`cmarkgfm`, `holidays`, Pillow, QRCode and Requests) and an in-memory SQLite integrity check. Distribution packages remain visible, including installed hardware libraries. Existing packages in `.venv` are retained; the installer does not install every plugin dependency. An individual plugin may install its own requirements into the interpreter already running OSPy. The installer never overrides Debian's externally managed Python protection.
+
+For an existing native `ospy.service`, download and run the current installer, then choose **Prepare or repair the existing OSPy virtual environment**. The target comes from the service's actual `WorkingDirectory`, for example `/home/pi/OSPy`, rather than the user running sudo. Confirm the displayed directory and restart. This option installs the required distribution packages, verifies the environment and changes only the runtime configuration. It does not update the Git checkout, change the branch, alter login settings or reconfigure Cloudflare/Tailscale. Run it outside irrigation because switching the service requires a restart. No OSPy settings, program or plugin data are deleted.
+
+The service uses `<OSPy-directory>/.venv/bin/python -u <OSPy-directory>/run.py`. Existing unit files and unrelated drop-ins are retained. The installer manages only `/etc/systemd/system/ospy.service.d/90-ospy-python.conf`, with an empty `ExecStart=` followed by the new command. A manually created `20-python-venv.conf` can remain. Repeating the operation reuses the same environment and managed drop-in. A service belonging to another directory or configured with a custom non-root user is rejected for manual review; paths requiring systemd escaping also require manual review.
+
+Before restarting, the installer checks that the effective systemd command selects the intended Python. It then requires an active service and unchanged main PID for ten seconds. A failed restart, stopped process or restart loop restores the previous managed drop-in and original running/stopped state. A failed new installation removes only the newly created unit and managed drop-in. Other drop-ins and application data are retained. Recovery errors are reported and the private recovery copy is retained for manual repair. Runtime libraries installed during preparation remain; this recovery covers service configuration rather than application data or hardware state.
+
+After successful migration, return to MCP Server (or another plugin), install any missing plugin dependencies and restart OSPy as instructed. Verify the web interface, sensors and physical outputs separately: a stable service process alone does not establish hardware behavior.
+
+To inspect the configured interpreter:
+
+```sh
+systemctl show ospy.service --no-pager -p ExecStart -p WorkingDirectory
+sudo /home/pi/OSPy/.venv/bin/python -m pip --version
+```
+
+Adjust the last path to the service directory. Downloading the installer from a branch selects that script's code; the installation-channel menu selects the branch for a new checkout. To test installer changes from another branch, replace `master` in the download URL with that branch.
 
 PASSWORDLESS LAN ACCESS
 ===========
@@ -510,9 +532,9 @@ The installer creates a native systemd service from the versioned:
 service/ospy.service
 ```
 
-template, reloads systemd, enables and starts OSPy, then verifies that the service is active.
+template for a new service and adds the managed virtual-environment drop-in. It reloads systemd, enables new services, starts OSPy and verifies that the service remains active with a stable main PID for ten seconds. Existing units and their enablement configuration are preserved.
 
-If OSPy startup fails, recent service output is printed and the installation returns an error.
+If OSPy startup fails, recent service output is printed, the prior service configuration and running/stopped state are restored, and the installation returns an error. The runtime migration section explains recovery limits and manual inspection.
 
 Useful commands:
 

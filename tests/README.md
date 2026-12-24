@@ -9,6 +9,9 @@ python3 -m unittest discover -s tests -v
 
 The suite checks:
 
+* executable isolated Bash scenarios for fresh virtual-environment preparation, existing service migration, repeat runs, custom configuration, restart loops and recovery without real apt/service changes;
+* packaged PO/MO coverage across all seven languages, no fuzzy current messages and preserved formatting fields;
+* MCP entries and runtime migration guidance in every localized Web Interface Guide;
 * clean-installer Bash syntax, stable-branch checkout, preservation of existing installations, trusted Debian dependency sources, use of the versioned systemd template, service start verification and bounded restart behavior;
 * installer remote-access selection and safety for **Local network only**, **Cloudflare Tunnel**, **Cloudflare Quick Tunnel**, **Tailscale Serve** and **Tailscale Funnel**, including automatic local HTTP/HTTPS origin detection, Quick Tunnel `--no-tls-verify` for local HTTPS, private/public mode distinction, managed public-hostname validation, Cloudflare token handling, official tunnel installation sources, systemd startup, and protection of existing Cloudflare/Tailscale configuration;
 * remote-access documentation consistency between `ospy_setup.sh` and `ospy/docs/Clean_installation.md`, including HTTPS termination, domain requirements, temporary Quick Tunnel behavior, Cloudflare Access guidance, Tailscale Serve/Funnel commands and the remote-mode selection guide;

@@ -1,12 +1,12 @@
-The clean-installation script is the preferred way to install the service. It reads `ospy.service`, replaces `{{OSPY_DIR}}` and `{{PYTHON}}` with verified absolute paths, installs the rendered file, reloads systemd and verifies that OSPy starts.
+The clean-installation script is the preferred way to install the service. It prepares `<OSPy-directory>/.venv` with access to distribution Python packages, validates the environment, and manages `ospy.service.d/90-ospy-python.conf`. Its **Prepare or repair the existing OSPy virtual environment** option converts an existing native service without replacing the base unit or unrelated drop-ins. Failed startup restores the previous runtime configuration and running/stopped state; successful startup requires a stable main PID for ten seconds. It reads `ospy.service`, replaces `{{OSPY_DIR}}` and `{{PYTHON}}` with verified absolute paths, installs the rendered file, reloads systemd and verifies that OSPy starts.
 
 For a manual installation, render both placeholders before copying the file. Do not copy the unmodified template into `/etc/systemd/system`, because systemd cannot resolve the placeholder paths.
 
-Example for OSPy installed in `/opt/OSPy`:
+Example for OSPy installed in `/opt/OSPy`, after the installer has prepared and verified `/opt/OSPy/.venv`:
 
 ```bash
 sed -e 's|{{OSPY_DIR}}|/opt/OSPy|g' \
-    -e 's|{{PYTHON}}|/usr/bin/python3|g' \
+    -e 's|{{PYTHON}}|/opt/OSPy/.venv/bin/python|g' \
     /opt/OSPy/service/ospy.service | sudo tee /etc/systemd/system/ospy.service >/dev/null
 sudo systemctl daemon-reload
 ```

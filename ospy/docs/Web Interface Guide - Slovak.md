@@ -296,6 +296,8 @@ wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
 
+Inštalátor vytvorí alebo znovu použije `.venv` a spustí OSPy jeho Pythonom. Pre existujúcu natívnu službu vyberte **Prepare or repair the existing OSPy virtual environment**. Nastavenia, pluginy, vetva Git, prihlásenie a tunely zostanú zachované; pri neúspešnom štarte sa obnoví predchádzajúca konfigurácia služby. Vyžaduje sa Python 3.11.2 alebo novší. Pozrite [prevod prostredia](Clean_installation.md#python-virtual-environment-and-existing-installations).
+
 Ponuka oddeľuje základné požiadavky od voliteľných balíkov MQTT a multimédií. Vyberte `/opt` alebo domovský adresár používateľa, ktorý spustil skript. Inštalátor nikdy nevymaže, neresetuje ani automaticky neaktualizuje existujúcu Git inštaláciu. Službu vytvorí z verzovanej šablóny systemd, spustí ju a overí jej stav; pri chybe zobrazí posledné záznamy služby. Reštart sa odporúča iba po zmene I²C alebo skupín. Úspešná inštalácia je dostupná na porte 8080. Podrobný bezpečný postup, ručná aktualizácia a lokálna obnova účtu sú v dokumente Pomocníka **Clean installation**.
 
 ----
@@ -1442,6 +1444,8 @@ Statické súbory sú dostupné pod `/plugins/plugin_name/static/...`. Súbory s
 * Network Ping Monitor (monitoring dostupnosti 3 zariadení v sieti).
 * Weather Dashboard (zobrazenie hodnôt z ostatných rozšírení v štýle ručičkových budíkov) verzia 2.0
 * Termostat
+* [MCP Server](MCP_Server.md) — Overený prístup MCP pre Codex a kompatibilných AI klientov: diagnostika, časovo obmedzené ovládanie zavlažovania a konfigurácia podľa samostatných oprávnení klientov. Plugin ponúka správu klientov a tokenov, priebežný výpis inštalácie závislostí a výslovnú registráciu nástrojov ostatných pluginov.
+
 ----
 
 # Odhlásiť sa

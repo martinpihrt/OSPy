@@ -67,7 +67,7 @@ class CleanInstallationTests(unittest.TestCase):
 
     def test_installer_uses_and_validates_the_versioned_service_template(self):
         self.assertIn('service_template="$ospy_dir/service/ospy.service"', self.installer)
-        self.assertIn('s|{{OSPY_DIR}}|$ospy_dir|g', self.installer)
+        self.assertIn('s|{{OSPY_DIR}}|$target|g', self.installer)
         self.assertIn('s|{{PYTHON}}|$python_path|g', self.installer)
         self.assertIn("systemctl daemon-reload", self.installer)
         self.assertIn("systemctl restart ospy.service", self.installer)

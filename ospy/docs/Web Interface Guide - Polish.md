@@ -296,6 +296,8 @@ wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
 
+Instalator tworzy lub ponownie wykorzystuje `.venv` i uruchamia OSPy za pomocą jego Pythona. Dla istniejącej usługi natywnej wybierz **Prepare or repair the existing OSPy virtual environment**. Ustawienia, wtyczki, gałąź Git, logowanie i tunele zostają zachowane; po nieudanym uruchomieniu przywracana jest poprzednia konfiguracja usługi. Wymagany jest Python 3.11.2 lub nowszy. Zobacz [migrację środowiska](Clean_installation.md#python-virtual-environment-and-existing-installations).
+
 Menu oddziela wymagania podstawowe od opcjonalnych pakietów MQTT i multimedialnych. Wybierz `/opt` albo katalog domowy użytkownika uruchamiającego skrypt. Instalator nigdy nie usuwa, nie resetuje ani automatycznie nie aktualizuje istniejącego repozytorium Git. Tworzy usługę z wersjonowanego szablonu systemd, uruchamia ją i sprawdza jej stan; w razie błędu pokazuje ostatnie komunikaty usługi. Ponowne uruchomienie jest zalecane tylko po zmianie I²C lub grup. Poprawna instalacja jest dostępna na porcie 8080. Szczegółowa bezpieczna procedura, ręczna aktualizacja i lokalne odzyskiwanie konta znajdują się w dokumencie Pomocy **Clean installation**.
 
 ----
@@ -1434,6 +1436,7 @@ Dla TOTP uruchom raz `python setup.py install`, jeśli brakuje obsługi QR. Zesk
 Weryfikacja e-mail jest dostępna tylko wtedy, gdy **E-mail Notifications SSL** jest zainstalowany, uruchomiony oraz ma skonfigurowany serwer SMTP, konto, hasło i odbiorcę. Podczas włączania OSPy natychmiast wysyła kod potwierdzający. Kody logowania są ważne pięć minut i nigdy nie trafiają do kolejki ponownych wysyłek wtyczki.
 
 Po włączeniu zapisz bezpiecznie wyświetlone jednorazowe kody zapasowe. Każdy może raz zastąpić drugi składnik, po czym zostaje usunięty; kody nie są ponownie wyświetlane. Zmiana lub wyłączenie 2FA unieważnia wszystkie zapamiętane logowania przeglądarek. W przypadku utraty telefonu lub braku e-maila użyj kodu zapasowego; bez niego trzeba przywrócić kopię konfiguracji albo lokalnie zresetować 2FA na urządzeniu OSPy.
+* [MCP Server](MCP_Server.md) — Uwierzytelniony dostęp MCP dla Codex i zgodnych klientów AI: diagnostyka, sterowanie nawadnianiem z ograniczeniem czasu oraz konfiguracja według osobnych uprawnień klientów. Wtyczka udostępnia zarządzanie klientami i tokenami, bieżący wynik instalacji zależności oraz jawną rejestrację narzędzi innych wtyczek.
 
 ----
 

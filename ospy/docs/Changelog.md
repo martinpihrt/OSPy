@@ -6,6 +6,12 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 24 2026
 ----------------
+(Martin Pihrt) - Language catalogs and MCP documentation<br/>
+Refreshed the shared template and completed all seven language catalogs, compiled their MO files and corrected six older Slovak formatting-field errors. Added packaged catalog coverage/format validation and MCP Server to every localized Web Interface Guide extension list. Missing translations use user-approved machine translation with selected Czech/Slovak wording reviewed manually.
+
+(Martin Pihrt) - Python service environment<br/>
+The installer now creates or reuses a verified Python 3.11.2+ virtual environment with access to distribution libraries. Added a runtime-only migration menu for existing native systemd installations, preserving the checkout, settings, login and tunnels. Existing units and unrelated drop-ins are retained; failed startup restores the prior service configuration and running/stopped state. Added executable Bash regression tests for preparation, migration, repeated runs, conflicts, startup failures and recovery.
+
 (Martin Pihrt) - MCP administrator page<br/>
 Updated the operator guide for the MCP Server 1.0.1 interface and live dependency installation. Added actual nested web-route tests for correct redirects after client/token actions and settings, CSRF-protected background installation and sanitized status responses.
 

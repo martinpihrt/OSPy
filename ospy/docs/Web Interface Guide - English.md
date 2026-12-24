@@ -297,6 +297,8 @@ wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
 
+The installer creates or reuses `.venv` and runs OSPy with its Python. For an existing native service, choose **Prepare or repair the existing OSPy virtual environment**. This preserves settings, plugins, the Git branch, login and tunnels; a failed startup restores the previous service configuration. Python 3.11.2 or newer is required. See [runtime migration](Clean_installation.md#python-virtual-environment-and-existing-installations).
+
 The menu separates core requirements from optional MQTT and multimedia packages. Choose `/opt` or the invoking user's home directory. The installer never deletes, resets or automatically updates an existing Git checkout. It builds the service from the versioned systemd template, starts it and verifies its state; recent service output is shown when startup fails. A reboot is recommended only for I2C or group changes. Open a successful installation on port 8080. The **Clean installation** Help document contains the detailed safe procedure, manual update and local account recovery instructions.
 
 ----
@@ -1443,6 +1445,8 @@ Static files are available below `/plugins/plugin_name/static/...`. Script files
 * Network Ping Monitor (monitoring the availability of 3 devices in the network).
 * Weather Dashboard (display values from other extensions in the style of clock hands) version 2.0
 * Thermostat
+* [MCP Server](MCP_Server.md) — Authenticated MCP access for Codex and compatible AI clients: diagnostics, bounded irrigation control and configuration according to separate client permissions. The plugin offers client/token administration, live dependency-installation output and explicit tool registration for other plugins.
+
 ----
 
 # Logging out

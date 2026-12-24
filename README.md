@@ -9,6 +9,10 @@ OSPy
 ###### **O**pen **S**prinkler **Py**thon
 OSPy is a free Raspberry Pi based Python 3 program for controlling irrigation systems (sprinkler, drip, IoT, etc). This is my fork from [Rimco/OSPy](https://github.com/Rimco/OSPy) and [Dan-in-CA/SIP](https://github.com/Dan-in-CA/SIP) with My modifications.  
 
+The packaged language catalogs cover all current core and official plugin messages in English, Czech, Slovak, German, Polish, Russian and Serbian.
+
+The installer prepares a reusable `.venv` for OSPy, keeps access to distribution Python libraries and verifies the runtime before changing the service. Existing native systemd installations can use **Prepare or repair the existing OSPy virtual environment** to migrate without changing their checkout, settings, login or tunnels; failed startup restores the previous service configuration.
+
 ## For first installation and other visit 
 [Clean installation](https://github.com/martinpihrt/OSPy/tree/master/ospy/docs/Clean_installation.md)
 
