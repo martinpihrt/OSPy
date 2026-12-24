@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 24 2026
 ----------------
+(Martin Pihrt) - MCP Home status<br/>
+Documented MCP Server 1.0.3 footer visibility and the standard settings-link button. Added integration tests for footer updates, removal, unrelated plugin preservation, listener continuity and saved visibility across the normal plugin lifecycle.
+
 (Martin Pihrt) - Language catalogs and MCP documentation<br/>
 Refreshed the shared template and completed all seven language catalogs, compiled their MO files and corrected six older Slovak formatting-field errors. Added packaged catalog coverage/format validation and MCP Server to every localized Web Interface Guide extension list. Missing translations use user-approved machine translation with selected Czech/Slovak wording reviewed manually.
 

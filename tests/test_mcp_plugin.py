@@ -49,6 +49,7 @@ class MCPPluginIntegrationTests(unittest.TestCase):
     def setUp(self):
         self.m.stop()
         self.m.plugin_options['enabled'] = False
+        self.m.plugin_options['use_footer'] = True
 
     def test_native_reads_and_versions(self):
         tools = self.m.tools()
@@ -180,6 +181,97 @@ class MCPPluginIntegrationTests(unittest.TestCase):
             self.assertEqual(command[1:4], ['-m', 'pip', 'install'])
             self.assertEqual(tuple(command[-len(self.m.REQUIREMENTS):]), self.m.REQUIREMENTS)
             self.assertNotIn('shell', popen.call_args.kwargs)
+
+    def test_footer_status_has_standard_settings_button_and_no_duplicates(self):
+        import json
+        from ospy import webpages
+        with patch.object(webpages, 'pluginFtr', []), patch.object(options, 'show_plugin_data', True):
+            self.m.plugin_options['use_footer'] = True
+            self.m.report('running')
+            self.m.report('installed')
+            entries = [e for e in webpages.pluginFtr if e.get('plugin') == 'mcp_server']
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]['button'], 'mcp_server/settings')
+            self.assertEqual(entries[0]['val'], self.m.state_text('installed'))
+            import web
+            web.ctx.headers = []
+            api = webpages.api_plugin_data.__new__(webpages.api_plugin_data)
+            data = json.loads(api.GET())
+            self.assertEqual(data['fdata'][0]['button'], 'mcp_server/settings')
+
+    def test_footer_hidden_state_survives_reports_and_disabled_start(self):
+        from ospy import webpages
+        other = {'plugin': 'another_monitor', 'label': 'Other', 'val': 'OK'}
+        with patch.object(webpages, 'pluginFtr', [other]):
+            self.m.plugin_options['use_footer'] = True
+            self.m.report('running')
+            self.assertEqual(len(webpages.pluginFtr), 2)
+            self.m.plugin_options['use_footer'] = False
+            self.m.start()
+            self.assertEqual(webpages.pluginFtr, [other])
+            self.m.report('installed')
+            self.assertEqual(webpages.pluginFtr, [other])
+            self.m.plugin_options['use_footer'] = True
+            self.m.start()
+            entries = [e for e in webpages.pluginFtr if e.get('plugin') == 'mcp_server']
+            self.assertEqual(len(entries), 1)
+            self.assertEqual(entries[0]['val'], self.m.state_text('installed'))
+
+    def test_footer_only_save_keeps_listener_and_updates_home_immediately(self):
+        from urllib.parse import urlencode
+        from ospy import webpages
+        from types import SimpleNamespace
+        worker = SimpleNamespace()
+        original_enabled = self.m.plugin_options['enabled']
+        try:
+            self.m.plugin_options['enabled'] = True
+            self.m.plugin_options['use_footer'] = True
+            with patch.object(webpages, 'pluginFtr', []), patch.object(self.m, '_worker', worker), \
+                    patch.object(self.m, 'stop') as stop, patch.object(self.m, 'start') as start:
+                self.m.report('running')
+                with self.route_app() as (app, session):
+                    for visible in (False, True, False):
+                        settings = dict(self.m.plugin_options, action='save', csrf='route-csrf', enabled='on')
+                        if visible:
+                            settings['use_footer'] = 'on'
+                        else:
+                            settings.pop('use_footer', None)
+                        response = app.request('/plugins/mcp_server/settings', method='POST', data=urlencode(settings))
+                        self.assert_settings_redirect(response)
+                        self.assertEqual(self.m.plugin_options['use_footer'], visible)
+                        self.assertEqual(bool(webpages.pluginFtr), visible)
+                        self.assertIs(self.m._worker, worker)
+                        self.assertEqual(self.m._state, 'running')
+                        self.assertEqual(options[self.m.plugin_options._plugin]['use_footer'], visible)
+                stop.assert_not_called()
+                start.assert_not_called()
+        finally:
+            self.m.plugin_options['enabled'] = original_enabled
+
+    def test_footer_visibility_persists_through_standard_plugin_restart(self):
+        from urllib.parse import urlencode
+        from ospy import webpages
+        with patch.object(webpages, 'pluginFtr', []):
+            self.m.plugin_options['use_footer'] = True
+            with self.route_app() as (app, session):
+                settings = dict(self.m.plugin_options, action='save', csrf='route-csrf')
+                settings.pop('enabled', None)
+                settings.pop('use_footer', None)
+                self.assert_settings_redirect(app.request('/plugins/mcp_server/settings',
+                    method='POST', data=urlencode(settings)))
+                rendered = app.request('/plugins/mcp_server/settings').data.decode('utf-8')
+                self.assertIn('name="use_footer"', rendered)
+                self.assertIn('id="mcpUseFooter"', rendered)
+                self.assertNotIn('name="use_footer" aria-label="' + _('Show in footer') + '" checked', rendered)
+            self.assertFalse(self.m.plugin_options['use_footer'])
+            self.assertTrue(self.m.plugin_options._defaults['use_footer'])
+            plugins.stop_plugin('mcp_server')
+            self.assertFalse(webpages.pluginFtr)
+            self.assertTrue(plugins.start_plugin('mcp_server'))
+            self.__class__.m = plugins.get('mcp_server')
+            self.assertFalse(self.m.plugin_options['use_footer'])
+            self.assertFalse(webpages.pluginFtr)
+
 
     @contextmanager
     def route_app(self):
