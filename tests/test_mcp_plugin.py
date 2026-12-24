@@ -1,5 +1,5 @@
 """OSPy lifecycle, UI and model integration for the optional MCP plugin."""
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import importlib.util
 import os
 from pathlib import Path
@@ -59,7 +59,7 @@ class MCPPluginIntegrationTests(unittest.TestCase):
                 self.assertIsInstance(result, (dict, list))
         system = tools.execute('ospy__system', {}, lambda p: True)
         self.assertTrue(system['safe_run_once'])
-        self.assertEqual(system['plugin'], '1.0.0')
+        self.assertEqual(system['plugin'], self.m.VERSION)
 
     def test_credentials_live_under_the_configured_core_data_directory(self):
         expected = Path(TEST_DATA_DIR) / 'mcp/mcp.sqlite3'
@@ -172,14 +172,112 @@ class MCPPluginIntegrationTests(unittest.TestCase):
         from unittest.mock import Mock
         process = Mock(returncode=0)
         process.poll.return_value = 0
-        with patch.object(self.m.subprocess, 'Popen', return_value=process) as popen, patch.object(self.m, 'missing_dependencies', return_value=[]):
+        with patch.object(self.m.dependencies.subprocess, 'Popen', return_value=process) as popen, patch.object(self.m, 'missing_dependencies', return_value=[]):
             self.m.install_dependencies()
             self.m._installer.join(2)
             self.assertFalse(self.m._installer.is_alive())
             command = popen.call_args.args[0]
             self.assertEqual(command[1:4], ['-m', 'pip', 'install'])
-            self.assertEqual(tuple(command[4:]), self.m.REQUIREMENTS)
+            self.assertEqual(tuple(command[-len(self.m.REQUIREMENTS):]), self.m.REQUIREMENTS)
             self.assertNotIn('shell', popen.call_args.kwargs)
+
+    @contextmanager
+    def route_app(self):
+        import web
+        from ospy.helpers import template_globals
+        from tests.test_web_routes import FakeSession
+        session = FakeSession(validated=True, pages=[], category='admin',
+                              visitor='MCP test administrator', ip='192.0.2.10', csrf_token='route-csrf')
+        renderer = web.template.render(str(self.root / 'mcp_server/templates'),
+                                       globals=template_globals(), cache=False)
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(server, 'session', session))
+            for page in (self.m.settings_page, self.m.status_json, self.m.install_json, self.m.help_page):
+                stack.enter_context(patch.object(page, 'plugin_render', renderer, create=True))
+            app = web.application(('/plugins', plugins.get_app()), {})
+            yield app, session
+
+    def assert_settings_redirect(self, response):
+        from urllib.parse import urlsplit
+        self.assertEqual(response.status, '303 See Other')
+        self.assertEqual(urlsplit(response.headers['Location']).path, '/plugins/mcp_server/settings')
+
+    def test_client_actions_redirect_to_the_mounted_settings_page_once(self):
+        from urllib.parse import urlencode
+        url = '/plugins/mcp_server/settings'
+        name = 'Mounted redirect regression client'
+        identifier = None
+        try:
+            with self.route_app() as (app, session):
+                response = app.request(url, method='POST', data=urlencode({
+                    'action': 'create', 'name': name, 'read': 'on', 'csrf': 'route-csrf'}))
+                self.assert_settings_redirect(response)
+                identifier = next(c['id'] for c in self.m.store().clients() if c['name'] == name)
+                rendered = app.request(url)
+                self.assertEqual(rendered.status, '200 OK')
+                self.assertIn(name.encode(), rendered.data)
+                self.assertNotIn(b'Plugin version:', rendered.data)
+                self.assertNotIn(b'OSPy:', rendered.data)
+                for action in ('permissions', 'rotate', 'revoke', 'delete'):
+                    with self.subTest(action=action):
+                        response = app.request(url, method='POST', data=urlencode({
+                            'action': action, 'client': identifier, 'read': 'on', 'csrf': 'route-csrf'}))
+                        self.assert_settings_redirect(response)
+                identifier = None
+        finally:
+            if identifier is not None:
+                self.m.store().update(identifier, 'delete')
+
+    def test_save_and_non_javascript_install_stay_on_settings(self):
+        from urllib.parse import urlencode
+        with self.route_app() as (app, session):
+            settings = dict(self.m.plugin_options, action='save', csrf='route-csrf')
+            settings.pop('enabled', None)
+            self.assert_settings_redirect(app.request('/plugins/mcp_server/settings',
+                method='POST', data=urlencode(settings)))
+            with patch.object(self.m, 'install_dependencies') as install:
+                response = app.request('/plugins/mcp_server/settings', method='POST',
+                    data='action=install&csrf=route-csrf')
+                self.assert_settings_redirect(response)
+                install.assert_called_once()
+
+    def test_ajax_install_returns_progress_without_redirect_and_requires_csrf(self):
+        import json
+        with self.route_app() as (app, session), patch.object(self.m, 'install_dependencies') as install:
+            response = app.request('/plugins/mcp_server/install.json', method='POST',
+                                   data='action=install&csrf=route-csrf')
+            self.assertEqual(response.status, '202 Accepted')
+            self.assertNotIn('Location', response.headers)
+            self.assertIn('installation', json.loads(response.data))
+            install.assert_called_once()
+            install.reset_mock()
+            response = app.request('/plugins/mcp_server/install.json', method='POST',
+                                   data='action=install&csrf=wrong')
+            self.assertEqual(response.status, '403 Forbidden')
+            install.assert_not_called()
+
+    def test_status_progress_redacts_client_tokens_and_index_credentials(self):
+        import json
+        identifier = self.m.store().create('Progress redaction test')
+        client = next(c for c in self.m.store().clients(True) if c['id'] == identifier)
+        previous = self.m._installer
+        try:
+            installer = self.m.DependencyInstaller(self.m.runtime, self.m.REQUIREMENTS,
+                lambda: [], lambda state: None, redact=self.m.sanitize)
+            installer._append('https://index-user:index-password@example.org/simple?token=index-secret ' + client['token'])
+            self.m._installer = installer
+            with self.route_app() as (app, session):
+                response = app.request('/plugins/mcp_server/status.json')
+            self.assertEqual(response.status, '200 OK')
+            payload = response.data.decode('utf-8')
+            self.assertIn('installation', json.loads(payload))
+            for secret in ('index-password', 'index-secret', client['token']):
+                self.assertNotIn(secret, payload)
+            self.assertEqual(response.headers['Cache-Control'], 'no-store')
+        finally:
+            self.m._installer = previous
+            self.m.store().update(identifier, 'delete')
+
 
 
 if __name__ == '__main__':

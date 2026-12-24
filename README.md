@@ -12,7 +12,7 @@ OSPy is a free Raspberry Pi based Python 3 program for controlling irrigation sy
 ## For first installation and other visit 
 [Clean installation](https://github.com/martinpihrt/OSPy/tree/master/ospy/docs/Clean_installation.md)
 
-The optional **MCP Server** plug-in provides authenticated AI-client diagnostics, bounded irrigation control and explicit plug-in tool registration on a separate Streamable HTTP listener. Safety-aware Run-Once requests preserve scheduler and rain blocks while existing manual clients retain their original behavior. See [MCP Server integration](ospy/docs/MCP_Server.md).
+The optional **MCP Server** plug-in provides authenticated AI-client diagnostics, bounded irrigation control and explicit plug-in tool registration on a separate Streamable HTTP listener. Its administrator page offers switches, status cards, client/token management and live dependency installation output. Safety-aware Run-Once requests preserve scheduler and rain blocks while existing manual clients retain their original behavior. See [MCP Server integration](ospy/docs/MCP_Server.md).
 
 ## Mobile App [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile)
 

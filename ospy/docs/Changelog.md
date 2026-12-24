@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 24 2026
 ----------------
+(Martin Pihrt) - MCP administrator page<br/>
+Updated the operator guide for the MCP Server 1.0.1 interface and live dependency installation. Added actual nested web-route tests for correct redirects after client/token actions and settings, CSRF-protected background installation and sanitized status responses.
+
 (Martin Pihrt) - MCP integration<br/>
 Added an opt-in safety-aware Run-Once mode for the optional MCP Server plugin. The native scheduler carries the request's manual/automatic flag so configured scheduler and rain blocks remain effective. Existing callers retain legacy manual behavior. Added per-station cancellation and synchronized Run-Once snapshots, regression tests and a detailed MCP user guide. System backups now include an integrity-checked online SQLite snapshot of MCP clients, permissions and audit under ospy/data/mcp, with validation before restoration.
 

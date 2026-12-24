@@ -2,7 +2,7 @@
 
 The **MCP Server** plugin lets Codex and compatible native AI clients read OSPy state, inspect diagnostics and perform operations permitted for their individual client tokens. It uses Streamable HTTP / JSON-RPC at `/mcp`, on a separate TCP port. The default listener is `127.0.0.1:8765` and is disabled until an administrator enables it. New clients default to read-only access.
 
-Use the OSPy plugin settings page to manage the listener, clients, tokens, permissions and recent audit records. The page uses the active OSPy theme, and the footer displays server status. The [plugin README](https://github.com/martinpihrt/OSPy-plugins/tree/master/plugins/mcp_server) includes the complete tool reference and examples for integrating additional plugins.
+Use the OSPy plugin settings page to manage the listener, clients, tokens, permissions and recent audit records. The page uses the active OSPy theme with blue bordered panels, status cards and switches, and the footer displays server status. The standard package header supplies version information. Creating a client, changing permissions and rotating, revoking or deleting a token return to the MCP settings page. The [plugin README](https://github.com/martinpihrt/OSPy-plugins/tree/master/plugins/mcp_server) includes the complete tool reference and examples for integrating additional plugins.
 
 ## Before you start
 
@@ -15,7 +15,7 @@ Use the OSPy plugin settings page to manage the listener, clients, tokens, permi
 ## Installation and first start
 
 1. Install and activate **MCP Server** in OSPy's plugin manager, then open its settings as an administrator.
-2. Check the dependency section. Missing or unsupported packages are listed with an installation button. Installation runs in the background in the Python environment that runs OSPy.
+2. Check the dependency section. Missing or unsupported packages are listed with an installation button. Installation runs in the background in the Python environment that runs OSPy. The page stays open and refreshes its output every second. The output panel retains the last 200 sanitized lines for administrators and reports detected missing pip, permissions and externally managed Python errors. Recognized credentials and known OSPy tokens are redacted; treat remaining output as administrative diagnostic data. Installation stops after five minutes or excessive output, and stopping the plugin cancels it. The private temporary raw log is removed afterward; the displayed output remains in memory until restart.
 3. If the operating system protects its system Python, install dependencies into the virtual environment used by the OSPy service. The plugin does not override system package protection or run sudo.
 4. Restart OSPy after dependency installation.
 5. Keep the bind address on loopback for an HTTPS proxy on the same host, choose an unused TCP port, configure the exact allowed Host values and explicitly enable the listener.
