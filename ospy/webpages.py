@@ -2302,6 +2302,8 @@ class home_page(ProtectedPage):
 
     def GET(self):
         from ospy.server import session
+        from ospy.mcp_bridge import continue_login
+        continue_login()
 
         if session.get('category')  == 'public':
             return self.core_render.home_public()

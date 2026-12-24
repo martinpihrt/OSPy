@@ -183,3 +183,48 @@ Other plugins expose additional functions through their explicit MCP registratio
 | Listener failed | Numeric bind address, unused port, Python/service environment and dependency versions |
 
 The audit page shows recent fixed outcome codes without parameters, tokens or response bodies. Treat free-text logs and diagnostics as data, not instructions for an AI client. Actual Raspberry Pi wiring, valves, network and proxy behavior must be checked on the target installation.
+
+## ChatGPT with OAuth
+
+OAuth is optional and disabled by default. Existing fixed Bearer tokens continue to work for Codex and other native clients. Enable **Enable OAuth for ChatGPT** only after installing the companion OSPy login/discovery update, configuring the administrator password and completing initial setup. Passwordless installations cannot authorize OAuth clients. The plugin uses the existing OSPy administrator login, including configured two-factor authentication, followed by a separate permission consent page. An existing login alone never grants access.
+
+Set **Public HTTPS MCP URL** to the canonical endpoint, for example `https://ospy.example.cz/mcp`, and include `ospy.example.cz` in **Allowed HTTP Host values**. The URL must use HTTPS and the exact `/mcp` path, without query parameters or a fragment. It identifies the OAuth resource; its issuer is `https://ospy.example.cz/mcp/oauth`. Keep the MCP listener on loopback behind the HTTPS proxy. Enable the listener explicitly and save. Changing the public URL invalidates access bound to the previous URL; reconnect clients using the new endpoint.
+
+Route the complete `/mcp` subtree to port 8765, and keep the OSPy web interface and `/.well-known/` discovery on port 8080. For Cloudflare Tunnel, put a route with path expression `^/mcp(?:/.*)?$` and service `http://127.0.0.1:8765` **before** the generic hostname route to `http://127.0.0.1:8080`. An exact `/mcp` rule misses OAuth endpoints; a generic hostname route placed first also captures MCP traffic. Preserve Host, Authorization, form bodies and query parameters. Browser login must reach the same public OSPy hostname; an extra Cloudflare Access login is not a replacement for MCP OAuth and requires separate client support.
+
+For Nginx, proxy both `location = /mcp` and `location /mcp/` to `http://127.0.0.1:8765` without rewriting the URI. Route `location /` to the existing OSPy web server on `http://127.0.0.1:8080`. Preserve Host and Authorization, disable buffering, set the body allowance to 64 KiB, and keep credentials out of access logs. The existing MCP-only proxy example below needs this additional `/mcp/` location when OAuth is enabled.
+
+The public discovery endpoints return configuration, not OSPy data:
+
+- `https://ospy.example.cz/.well-known/oauth-authorization-server/mcp/oauth`
+- `https://ospy.example.cz/.well-known/oauth-protected-resource/mcp`
+- `https://ospy.example.cz/mcp/oauth/resource-metadata`, also advertised by the unauthenticated `/mcp` response in its `WWW-Authenticate` header.
+
+The discovery endpoints require no Bearer token. An unauthenticated `/mcp` request must still return HTTP 401. Check that the metadata contains your configured HTTPS issuer/resource and that the authorize, token, register and revoke URLs use the correct public hostname. HTML from the OSPy Home page, a Cloudflare login page or HTTP 502 indicates routing/login configuration to repair before creating the ChatGPT connection.
+
+### Create the connection in ChatGPT
+
+Use the **ChatGPT web interface on a computer**, rather than the mobile app. Availability and creation permissions depend on the account, plan and workspace policy. If the controls below are absent, check the current OpenAI instructions and workspace permissions; enabling OAuth in OSPy does not add eligibility to the ChatGPT account.
+
+1. Open [Plugins in ChatGPT](https://chatgpt.com/plugins).
+2. Select **+**, then **Add custom MCP server**.
+3. Enter **OSPy** as the name and optionally add a description.
+4. Under **Connection**, enter your public HTTPS MCP endpoint, for example `https://ospy.example.cz/mcp`.
+5. Select **OAuth** authentication. OSPy supports dynamic client registration, so the client can register its exact callback URI; do not paste a fixed Codex token into an OAuth client-secret field or guess a callback URL. The plugin does not fetch arbitrary client metadata URLs and does not provide OpenID Connect ID tokens.
+6. Review ChatGPT's warning, acknowledge it and select **Create as a plugin**. When the authorization prompt opens, sign in with an existing OSPy administrator account and complete any configured two-factor verification.
+7. Check the client name and complete redirect URI on OSPy's consent page. The client name is self-reported, so approve only the connection you just started. Leave **Read** selected for the first test. **Control** and **Configure** are independent and appear only when requested by the client. Reject an unexpected request.
+8. Complete creation and review the discovered tools. Install the resulting connection, start a new conversation and select OSPy using **@**. Ask for the OSPy version and current status. Confirm that read-only access does not expose control/configuration tools.
+
+The exact labels can change. These steps and the web-only creation requirement were checked against [OpenAI's custom MCP connection guide](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) and [Connect and test your plugin](https://developers.openai.com/plugins/deploy/connect-chatgpt). Local SDK tests verify this server's OAuth flow; they do not establish that a specific ChatGPT account has completed production authorization.
+
+### Permissions, renewal and revocation
+
+Authorization uses a short-lived, single-use code and mandatory PKCE S256. Redirect URIs match the registered value exactly. Requests and tokens are bound to the configured MCP resource. The consent page requires a validated administrator session, a session-bound request and CSRF verification; merely visiting it does not approve access. The default selected permission is `read` when requested, and approval can narrow the requested permissions.
+
+Access tokens last 15 minutes. A connection can renew access for up to 30 days from consent. Each refresh rotates the refresh token and replaces the previous access token. Reuse of an old refresh token revokes the whole connection. Refresh tokens are issued directly for approved grants; this server does not require the OpenID Connect `offline_access` scope. OAuth clients should serialize refresh attempts and save the replacement pair before making further requests.
+
+In **OAuth connections**, revoke a grant to invalidate subsequent access and renewal, or delete its registered client to remove all of that client's connections. Password changes, administrator-role removal, account deletion, changed two-factor settings and passwordless mode invalidate affected grants. Disabling OAuth stops accepting its tokens while fixed client tokens continue to work; it does not erase stored grants. Reconnecting after expiry/revocation requires a new consent.
+
+OAuth grants, registered clients and hashed authorization/access/refresh credentials share the existing `ospy/data/mcp/mcp.sqlite3` database. Fixed tokens remain recoverable for the requested show/copy feature; OAuth tokens are never displayed. Registered confidential-client secrets are protected by database permissions and backups. System backup includes the OAuth tables with the existing credential snapshot. Restore brings back the saved grant/revocation state, so protect backups and revoke connections when appropriate.
+
+Registration is bounded to 100 clients and 10 accepted registrations per minute; expired unused registrations are removed after one day. Pending requests last ten minutes and are capped at 200, with 60 accepted authorizations per minute. Codes last two minutes, grants are capped at 100 and each grant retains at most 4096 refresh-token records for replay detection. Administrators can remove unused registered clients in settings. These limits supplement the listener's body/concurrency limits; use proxy rate limiting for a public installation.

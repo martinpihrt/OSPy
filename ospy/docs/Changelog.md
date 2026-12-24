@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 24 2026
 ----------------
+(Martin Pihrt) - Optional MCP OAuth integration<br/>
+Added fixed public discovery and consent routes for the optional MCP plugin and a local return to explicit consent after the existing administrator login. The plugin owns OAuth credentials and authorization. Updated the MCP guide and all seven PO/MO language catalogs with the shared POT.
+
 (Martin Pihrt) - MCP test ownership<br/>
 Moved the complete MCP plugin integration suite into OSPy-plugins, including help navigation and footer tests. Plugin CI runs the cases in an isolated process against the selected OSPy checkout. OSPy retains tests of its own scheduler, Run-Once and backup implementation.
 

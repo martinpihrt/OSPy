@@ -1,6 +1,7 @@
 from pathlib import Path
 import unittest
 
+from tests.test_support import TEST_DATA_DIR  # noqa: F401 - isolate before OSPy imports
 from ospy.helpers import get_help_files
 
 
