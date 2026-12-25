@@ -272,6 +272,16 @@ class WebRouteIntegrationTests(unittest.TestCase):
         self.assertIn(b'userBadgeRole0', response.data)
         self.assertNotIn(b'Unknown', response.data)
 
+    def test_mcp_help_article_and_pdf_render_without_template_evaluation(self):
+        index = next(index for index, entry in enumerate(webpages.get_help_files())
+                     if len(entry) > 2 and entry[2].replace('\\', '/').endswith('/MCP_Server.md'))
+        for query in ('id', 'pdf'):
+            with self.subTest(query=query):
+                response = self.app.request('/help?{}={}'.format(query, index))
+                self.assertEqual(response.status, '200 OK')
+                self.assertIn(b'connecting AI clients', response.data)
+                self.assertIn(b'$http_authorization', response.data)
+
     def test_help_pdf_renders_only_the_selected_article(self):
         with mock.patch.object(
                 webpages, 'get_help_file',

@@ -4,6 +4,14 @@ OSPy Changelog
 Older changelog entries are archived in [Changelog old to 2026-07-02.md](https://github.com/martinpihrt/OSPy/blob/master/ospy/docs/Changelog_old_to_2026-07-02.md).<br/>
 OSPy mobile application for remote monitoring and control of OSPy irrigation systems [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile).<br/>
 
+December 25 2026
+----------------
+- MCP help and integrated command reference<br/>
+Render Markdown as document content without evaluating shell variables or regex dollar signs as web.py template code. The MCP help article and PDF now load correctly. Documented all 67 plugin read commands and 18 core commands with permissions and arguments.
+
+- CI regression checks<br/>
+Aligned the required Python matrix test and test documentation with the existing Python 3.11/3.15 workflow.
+
 December 24 2026
 ----------------
 (Martin Pihrt) - Optional MCP OAuth integration<br/>

@@ -228,3 +228,110 @@ In **OAuth connections**, revoke a grant to invalidate subsequent access and ren
 OAuth grants, registered clients and hashed authorization/access/refresh credentials share the existing `ospy/data/mcp/mcp.sqlite3` database. Fixed tokens remain recoverable for the requested show/copy feature; OAuth tokens are never displayed. Registered confidential-client secrets are protected by database permissions and backups. System backup includes the OAuth tables with the existing credential snapshot. Restore brings back the saved grant/revocation state, so protect backups and revoke connections when appropriate.
 
 Registration is bounded to 100 clients and 10 accepted registrations per minute; expired unused registrations are removed after one day. Pending requests last ten minutes and are capped at 200, with 60 accepted authorizations per minute. Codes last two minutes, grants are capped at 100 and each grant retains at most 4096 refresh-token records for replay detection. Administrators can remove unused registered clients in settings. These limits supplement the listener's body/concurrency limits; use proxy rate limiting for a public installation.
+
+## Complete integrated tool reference
+
+The matching plugin set integrates 66 official plugins with 67 plugin-owned read tools, in addition to the 18 core tools below. Install the matching MCP Server 1.1.4 or newer and updated plugins together. Only active plugins register their tools; a disabled or uninstalled plugin does not appear in client discovery. A running plugin with monitoring disabled still reports that disabled state. After upgrading, restart the affected plugins/OSPy and refresh the client tool list.
+
+All plugin-owned commands below require `read`, accept only empty JSON arguments `{}`, and read already available state. They do not measure hardware on demand, start network requests, run commands, send messages, play audio, install packages or change configuration. Read-only access includes device readings and displayed operational text, so grant it only to trusted clients. Credentials, mail/SMS/chat contents, CLI text, camera URLs and binary images are excluded.
+
+Cached measurement responses identify enabled/worker state, units, sample time, age and validity. A missing, future, stale, failed or stopped sample is not presented as a current zero: `data`/`value` is null, while `last_values`/`last_value` may retain the prior sample for diagnosis. Shelly devices, electricity meters, DS probes and current-loop tanks have individual availability. The helper limits collections to 256 entries, text to 256 characters and nesting to 10 levels; normal configured channel counts fit these limits. Non-sensor plugins expose operating state rather than invented measurements. Cumulative Water Consumption Counter values are estimated; Water Meter totals are measured.
+
+The DS command uses channel numbers 1 through 6 (`DS1` through `DS6`); the combined status retains zero-based IDs `ds-0` through `ds-5`. All six probes are listed, including disabled/unavailable ones, so absence of a measurement remains distinguishable from a zero-degree sample.
+
+| Plugin | Integrated command | Returned information |
+| --- | --- | --- |
+| Air Temperature and Humidity Monitor | `air_temp_humi__status` | DHT temperature/humidity and all six DS18B20 temperatures, channel labels, units and sample validity. |
+| Automation Rules | `automation_rules__status` | Per-rule enabled/active states from the last evaluation, running cycles, test mode and action/error counters. |
+| Button Control | `button_control__status` | Button polling availability, last successful I2C poll and cached LED output bitmap. |
+| CHMI | `chmi__status` | Cached rain detection, red/green/blue intensity and last radar timestamp. |
+| CLI Control | `cli_control__status` | Enabled state and last command execution time; no commands or command output are exposed. |
+| Current Loop Tanks Monitor | `current_loop_tanks_monitor__status` | All four tank levels, percentages, volumes, ADC voltages and channel errors. |
+| Database Connector | `database_connector__status` | Connector availability, buffering state, queued command/byte counts and configured queue size limits. |
+| Door Opening | `door_opening__status` | Selected output, opening duration and whether an opening is currently in progress. |
+| E-mail Notifications | `email_notifications__status` | Mail worker availability and last delivery/error timestamps; no addresses, queued messages or SMTP credentials. |
+| E-mail Notifications SSL | `email_notifications_ssl__status` | Mail worker availability, connected signals and last delivery/error timestamps; no messages or credentials. |
+| E-mail Reader | `email_reader__status` | Reader availability, polling interval, last mailbox check and message count; no mail contents or commands. |
+| Energy Meter | `energy_meter__status` | All electricity meters: per-phase power, import/export energy, tariff cost and availability. |
+| IP Cam | `ip_cam__status` | Per-camera configured state, last download, HTTP status, response time, resolution, image size and success/error counts; no URLs, credentials or images. |
+| IP Scanner | `ip_scanner__status` | Cached local network and discovered device IP/MAC/name/port inventory; does not launch a scan. |
+| Irrigation Safety | `irrigation_safety__status` | Protection mode, flow, pressure, tank level, active stations, expected flow range, bypass and incident states. |
+| Label Maker | `labelmaker__status` | Last successful generation and code type, dependency-install state; no label contents or generated files. |
+| LCD Display | `lcd_display__status` | Both cached LCD lines, blocked-update state, last write and I2C error timestamps. |
+| Linux System Updater | `linux_system_updater__status` | Cached package-update phase, last/next check, last update and reboot-required flag; no execution or package output. |
+| MCP Server | `mcp_server__status` | Listener state, OAuth-enabled flag and IDs of plugins with registered MCP tools; no clients, credentials or audit contents. |
+| Modbus Stations | `modbus_stations__status` | Configured output-board count/baud rate, communication worker and last successful transaction/error timestamps. |
+| Monthly Water Level | `monthly_water_level__status` | All twelve configured monthly water percentages and the most recently applied month/percentage. |
+| MQTT | `mqtt__status` | Cached broker connection flag, station states and last connection/publish/error timestamps; no broker credentials or payloads. |
+| Home Assistant | `mqtt_home_assistant__status` | Cached Home Assistant MQTT connection and discovery/publish timestamps; no credentials. |
+| Network Ping Monitor | `network_ping_monitor__status` | All three cached reachability flags, RTTs in milliseconds, server labels/IPs and last-change times; no new pings. |
+| OSPy package Backup | `ospy_backup__status` | Backup-running state, last successful backup size and timestamp, and last failure timestamp; no archive contents or paths. |
+| Photovoltaic Boiler | `photovoltaic_boiler__status` | Cached boiler temperature in Celsius, regulation-enabled state, selected output and current regulation state. |
+| Ping Monitor | `ping_monitor__status` | All three cached server reachability flags and last polling/error timestamps; no new pings or restart. |
+| Pool Heating | `pool_heating__status` | Pool and solar temperatures in Celsius, regulation state and safety-shutdown flag. |
+| Pressure Monitor | `pressure_monitor__status` | Cached pressure-switch contact state, last sample and last safety shutdown; this is a contact, not an analog pressure measurement. |
+| Pressurizer | `pressurizer__status` | Cached pressurizer relay state and last check/activation/error timestamps. |
+| Proto | `proto__status` | Example plugin worker availability and cached cycle counter. |
+| Pulse Output Test | `pulse__status` | Selected pulse-test output, configured duration and whether a test is running; does not start a test. |
+| Real Time and NTP time | `real_time__status` | Last cached NTP/RTC readings and synchronization/error timestamps; does not query NTP or set the clock. |
+| Relay Test | `relay__status` | Cached relay output and whether the relay test is running; does not activate the relay. |
+| Direct 16 Relay Outputs | `relay_16__status` | Configured relay count/polarity, station activation states, active relay count and hardware-ready flag; no GPIO reads/writes. |
+| Remote FTP Control | `remote_ftp_control__status` | Cached FTP connection and last transfer/error timestamps; no FTP location, credentials or remote commands. |
+| Remote Notifications | `remote_notifications__status` | Worker availability and last send/check/error timestamps; no destination credentials or response body. |
+| RS485 Communication | `rs485_communication__status` | Cached active port, serial transaction/byte counters, queue depths/completions/failures and last test/communication result. |
+| Shelly Cloud Integration | `shelly_cloud_integrator__status` | All Shelly devices, temperatures including addon DS probes, humidity, power, energy, voltage, battery, inputs and outputs. |
+| Signaling Examples | `signaling_examples__status` | Last observed signal name and count of connected signal handlers. |
+| SMS Modem | `sms_adj__status` | Cached modem connectivity, signal strength percentage and last polling/error timestamps; no SMS text, numbers or commands. |
+| Speed Monitor | `speed_monitor__status` | Last cached ping in milliseconds and upload/download in Mbit/s, test-running state and sample validity; does not start a speed test. |
+| Astro Sunrise and Sunset | `sunrise_and_sunset__status` | Cached sunrise/sunset, last calculation and number of scheduled programs. |
+| System Debug Information | `system_debug__status` | Technical-debug logging enabled flag; no log-file contents. |
+| System Information | `system_info__status` | System name, release, machine architecture and Python version; no I2C scan or OS commands. |
+| System Update | `system_update__status` | Cached update channel, current/target revision, available-update flag, last check/update/rollback; does not contact GitHub or update. |
+| System Watchdog | `system_watchdog__status` | Cached watchdog package/service state and last service-check/error timestamps; does not change the service. |
+| Water Tank Monitor | `tank_monitor__status` | Cached ultrasonic tank level, fill percentage, volume, distance and recorded minimum/maximum levels. |
+| Telegram Bot | `telegram_bot__status` | Cached bot connection, polling and message timestamps; no bot tokens, chats or message contents. |
+| Temperature Switch | `temperature_switch__status` | All cached DS probe temperatures in Celsius, source availability and last read/error timestamps. |
+| Thermostat | `thermostat__status` | All zone temperatures and states, program mapping and heating-water temperature/condition. |
+| UPS Monitor | `ups_adj__status` | Mains state, shutdown countdown and monitoring/freshness state. |
+| Usage Statistics | `usage_statistics__status` | Last public-statistics download state, timestamp and record count; no installation identifiers or network request. |
+| Venetian Blind | `venetian_blind__status` | Per-blind cached reachable/position/movement states and wind/temperature automation status; no blind URLs or control. |
+| Voice Notification | `voice_notification__status` | Worker/playback timestamps, configured volume and stopped state; does not play audio or expose queued announcements. |
+| Voice Station | `voice_station__status` | Playback process state, last station/playback event and configured volume; does not play audio or expose queued announcements. |
+| Voltage and Temperature Monitor | `volt_temp_da__status` | All four ADC voltages/LM35 temperatures and raw values, plus configured DAC output. |
+| Water Consumption Counter | `water_consumption_counter__status` | Both master-station accumulated volumes in liters, last reset and recent master runtime; values are estimates, not physical meter readings. |
+| Water Meter | `water_meter__status` | Flow in L/s and L/min, minute/hour/total liters, raw pulses, measurement time and error/validity state; no I2C polling. |
+| Weather-based Rain Delay | `weather_based_rain_delay__status` | Last rain detection/check, selected weather source and enabled state; no weather request or rain-delay change. |
+| Weather-based Water Level | `weather_based_water_level__status` | Last water-adjustment percentage, method, rain/water balance, daily calculation rows and missing/stale-data flags. |
+| Weather-based Water Level Netatmo | `weather_based_water_level_netatmo__status` | Cached weather/Netatmo rain totals in mm, days used and water-adjustment percentage; no Netatmo credentials or request. |
+| Weather Dashboard | `weather_dashboard__status` | Configured gauges with cached source snapshots and native OSPy sensor values. |
+| Weather Stations | `weather_stations__status` | Configured channels with cached source snapshots and native OSPy sensor values. |
+| Webcam Monitor | `webcam__status` | Configured webcam resolution/flips, enabled state and cached fswebcam availability; no capture or image data. |
+| Wind Speed Monitor | `wind_monitor__status` | Wind speed, units, maxima, source, pulse/Beaufort readings and sample validity. |
+| Air Temperature and Humidity Monitor | `air_temp_humi__ds18b20` | DS1 through DS6 only: channel number, probe label, Celsius value/last value, enabled flag, sample timestamp, age and validity. |
+
+Examples: `air_temp_humi__ds18b20 {}`, `shelly_cloud_integrator__status {}`, `current_loop_tanks_monitor__status {}`, `thermostat__status {}` and `water_meter__status {}`. If a command is absent, use `ospy__plugins {}` to check whether its owning plugin is installed and running. A cached value can remain unavailable until the plugin has completed its normal first sampling cycle.
+
+### Core commands
+
+| Command | Permission | Arguments | Purpose |
+| --- | --- | --- | --- |
+| `ospy__status` | `read` | {} | Read irrigation state and safety blocks. |
+| `ospy__stations` | `read` | {} | Read stations. Indices are zero-based. |
+| `ospy__programs` | `read` | {} | Read programs and their native editor definitions. |
+| `ospy__schedule` | `read` | `hours`, `limit` | Read a bounded predicted schedule, including blocked requests. |
+| `ospy__sensors` | `read` | {} | Read sensor values using the OSPy sensor serializer. |
+| `ospy__settings` | `read` | {} | Read supported non-secret OSPy settings. |
+| `ospy__plugins` | `read` | {} | Read installed plugin versions and running state. |
+| `ospy__plugin_snapshot` | `read` | `plugin` | Read health and optional provider data of a running plugin. |
+| `ospy__system` | `read` | {} | Read OSPy, MCP plugin and Python versions. |
+| `ospy__diagnostics` | `read` | {} | Read core component health. |
+| `ospy__logs` | `read` | `kind`, `limit` | Read recent run or event records; credentials are redacted. |
+| `ospy__station_start` | `control` | `station`, `seconds` | Queue bounded irrigation respecting safety blocks. Does not enable the scheduler. |
+| `ospy__station_stop` | `control` | `station` | Stop a station and cancel its Run-Once request. |
+| `ospy__stop_all` | `control` | {} | Stop all irrigation and DISABLE the scheduler until explicitly enabled. |
+| `ospy__program_enabled` | `control` | `program`, `enabled` | Enable or disable a program; disabling stops its current intervals. |
+| `ospy__program_update` | `configure` | `program`, `changes` | Validate and persist a program edit. Read programs first for native definitions. |
+| `ospy__settings_update` | `configure` | `changes` | Change only explicitly supported non-secret OSPy settings. |
+| `ospy__backup_create` | `configure` | {} | Create a local OSPy configuration backup; never returns archive contents or credentials. |
+
+Station and program indices are zero-based. `schedule` accepts optional `hours` (1–48, default 24) and `limit`; `logs` accepts optional `kind` (`runs` or `events`, default `runs`) and `limit`. Limits are enforced by the advertised MCP JSON schemas. `plugin_snapshot` requires the plugin ID string. `station_start` requires `station` and `seconds` and also respects the administrator duration limit and OSPy safety conditions. Program/settings edits use the schemas advertised by discovery and should follow a fresh read of their native definitions. The newly integrated plugin commands add no control/configuration capabilities.
