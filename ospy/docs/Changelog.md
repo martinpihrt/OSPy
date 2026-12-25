@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 25 2026
 ----------------
+(Martin Pihrt) - MCP OAuth registration capabilities (beta)<br/>
+Document MCP Server 1.1.8 automatic registration capabilities separately from administrator-approved token permissions. Keep Read selected by default, preserve explicit read-only requests and existing grants, and explain client-side cached scopes. Add the help sentence to all seven packaged catalogs.
+
 (Martin Pihrt) - Real Wizard screenshots and missing MCP translations (beta)<br/>
 Add eleven unchanged owner-provided WEDOS, Cloudflare and MCP installation screenshots with localized captions, full-size views and locale overrides. Keep examples collapsed for existing configuration. Explain route order, actual form fields, TLS defaults and recovery from externally managed Python. Add four missing OAuth permission/reauthorization messages to all seven catalogs; audit all 172 translated MCP source messages. The user confirmed navigation through all four guides on a live Raspberry Pi and completed runtime migration and dependency installation on another unit; live MCP/OAuth configuration on that unit is not yet verified.
 
