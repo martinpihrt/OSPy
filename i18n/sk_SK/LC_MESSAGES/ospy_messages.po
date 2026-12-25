@@ -44949,6 +44949,42 @@ msgstr ""
 " cez nasadenú HTTPS proxy; dostupnosť účtu a súhlas v prevádzke nemožno "
 "potvrdiť miestnymi testami."
 
+#: plugins/mcp_server/templates/mcp_server_help.html:73
+msgid ""
+"ospy__sensors returns JSON objects using the mobile API serializer: id, "
+"name, last_response_datetime and display.reading with value, unit and "
+"status. display.connected identifies connectivity; cached values do not "
+"prove a current measurement."
+msgstr ""
+"ospy__sensors vracia objekty JSON cez serializér mobilného API: id, name, "
+"last_response_datetime a display.reading s value, unit a status. "
+"display.connected určuje dostupnosť spojenia; uložené hodnoty nedokladajú "
+"aktuálne meranie."
+
+#: plugins/air_temp_humi/templates/air_temp_humi_help.html:42
+msgid ""
+"Read cached temperatures and humidity with air_temp_humi__status. Each "
+"channel includes its name, unit, sample time and validity. Stale, disabled "
+"or unavailable channels return null current values. MCP never polls hardware"
+" or changes regulation."
+msgstr ""
+"Uložené teploty a vlhkosť prečítate pomocou air_temp_humi__status. Každý "
+"kanál obsahuje názov, jednotku, čas vzorky a platnosť. Zastarané, vypnuté "
+"alebo nedostupné kanály vracajú aktuálne hodnoty null. MCP sa nedopytuje na "
+"hardvér ani nemení reguláciu."
+
+#: plugins/wind_monitor/templates/wind_monitor_help.html:34
+msgid ""
+"Read cached wind measurements with wind_monitor__status. The response "
+"includes m/s, km/h, maximum, source, timestamp and validity. Samples older "
+"than 30 seconds or failed measurements return null current speeds. MCP never"
+" accesses I2C or RS485."
+msgstr ""
+"Uložené merania vetra prečítate pomocou wind_monitor__status. Odpoveď "
+"obsahuje m/s, km/h, maximum, zdroj, čas a platnosť. Vzorky staršie ako 30 "
+"sekúnd alebo chybné merania vracajú aktuálne rýchlosti null. MCP "
+"nepristupuje k I2C ani RS485."
+
 #~ msgid "{} temperature is not available."
 #~ msgstr "{} teplota nie je dostupná."
 

@@ -45414,6 +45414,42 @@ msgstr ""
 "развёрнутый HTTPS-прокси; доступность аккаунта и согласие в рабочей среде "
 "нельзя подтвердить локальными тестами."
 
+#: plugins/mcp_server/templates/mcp_server_help.html:73
+msgid ""
+"ospy__sensors returns JSON objects using the mobile API serializer: id, "
+"name, last_response_datetime and display.reading with value, unit and "
+"status. display.connected identifies connectivity; cached values do not "
+"prove a current measurement."
+msgstr ""
+"ospy__sensors возвращает объекты JSON через сериализатор мобильного API: id,"
+" name, last_response_datetime и display.reading с value, unit и status. "
+"display.connected определяет наличие связи; сохранённые значения не "
+"подтверждают текущее измерение."
+
+#: plugins/air_temp_humi/templates/air_temp_humi_help.html:42
+msgid ""
+"Read cached temperatures and humidity with air_temp_humi__status. Each "
+"channel includes its name, unit, sample time and validity. Stale, disabled "
+"or unavailable channels return null current values. MCP never polls hardware"
+" or changes regulation."
+msgstr ""
+"Читайте сохранённые температуру и влажность через air_temp_humi__status. "
+"Каждый канал содержит имя, единицу, время образца и достоверность. "
+"Устаревшие, выключенные или недоступные каналы возвращают null для текущего "
+"значения. MCP не опрашивает оборудование и не меняет регулирование."
+
+#: plugins/wind_monitor/templates/wind_monitor_help.html:34
+msgid ""
+"Read cached wind measurements with wind_monitor__status. The response "
+"includes m/s, km/h, maximum, source, timestamp and validity. Samples older "
+"than 30 seconds or failed measurements return null current speeds. MCP never"
+" accesses I2C or RS485."
+msgstr ""
+"Читайте сохранённые измерения ветра через wind_monitor__status. Ответ "
+"содержит m/s, km/h, максимум, источник, время и достоверность. Для образцов "
+"старше 30 секунд или ошибочных измерений текущая скорость равна null. MCP не"
+" обращается к I2C или RS485."
+
 #~ msgid "{} temperature is not available."
 #~ msgstr "{} температура недоступна."
 

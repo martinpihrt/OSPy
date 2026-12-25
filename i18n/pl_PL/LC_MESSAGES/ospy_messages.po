@@ -45445,6 +45445,42 @@ msgstr ""
 "przez wdrożony serwer proxy HTTPS; lokalne testy nie potwierdzają "
 "dostępności konta ani zgody w środowisku produkcyjnym."
 
+#: plugins/mcp_server/templates/mcp_server_help.html:73
+msgid ""
+"ospy__sensors returns JSON objects using the mobile API serializer: id, "
+"name, last_response_datetime and display.reading with value, unit and "
+"status. display.connected identifies connectivity; cached values do not "
+"prove a current measurement."
+msgstr ""
+"ospy__sensors zwraca obiekty JSON przez serializator mobilnego API: id, "
+"name, last_response_datetime i display.reading z value, unit i status. "
+"display.connected określa łączność; zapisane wartości nie potwierdzają "
+"aktualnego pomiaru."
+
+#: plugins/air_temp_humi/templates/air_temp_humi_help.html:42
+msgid ""
+"Read cached temperatures and humidity with air_temp_humi__status. Each "
+"channel includes its name, unit, sample time and validity. Stale, disabled "
+"or unavailable channels return null current values. MCP never polls hardware"
+" or changes regulation."
+msgstr ""
+"Odczytaj zapisane temperatury i wilgotność przez air_temp_humi__status. "
+"Każdy kanał zawiera nazwę, jednostkę, czas próbki i ważność. Nieaktualne, "
+"wyłączone lub niedostępne kanały zwracają null jako bieżącą wartość. MCP nie"
+" odpytuje sprzętu ani nie zmienia regulacji."
+
+#: plugins/wind_monitor/templates/wind_monitor_help.html:34
+msgid ""
+"Read cached wind measurements with wind_monitor__status. The response "
+"includes m/s, km/h, maximum, source, timestamp and validity. Samples older "
+"than 30 seconds or failed measurements return null current speeds. MCP never"
+" accesses I2C or RS485."
+msgstr ""
+"Odczytaj zapisane pomiary wiatru przez wind_monitor__status. Odpowiedź "
+"zawiera m/s, km/h, maksimum, źródło, czas i ważność. Próbki starsze niż 30 "
+"sekund lub błędne pomiary zwracają null jako bieżącą prędkość. MCP nie "
+"korzysta z I2C ani RS485."
+
 #~ msgid "{} temperature is not available."
 #~ msgstr "{} temperatura nie jest dostępna."
 
