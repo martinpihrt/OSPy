@@ -47241,3 +47241,178 @@ msgstr "Dokončiť kontrolu"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Sprievodcovia nastavením krok za krokom"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Domény → vyberte doménu → Zmeňte servery DNS. Tabuľka zobrazuje "
+"aktuálne nameservery. Použite pár, ktorý k vašej doméne priradil Cloudflare;"
+" ponechať existujúci správny pár. Vybraná predvolená možnosť WEDOS pod "
+"tabuľkou predstavuje výber formulára, nie aktuálnu konfiguráciu."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: vyberte doménu → DNS → Nastavenia → Cloudflare Nameservery. "
+"Porovnajte obe priradené mená so svojím registrátorom. Nameservery sa medzi "
+"doménami líšia. DNSSEC musí byť koordinované s registrátorom; nekopírujte "
+"jeho stav z tohto príkladu."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Záznamy: príklad OSPy názov hostiteľa ukazuje na existujúci"
+" tunel. Uchovávajte nesúvisiace webové a poštové záznamy. Samotný záznam DNS"
+" nepotvrdzuje, že konektor alebo OSPy je dosiahnuteľný."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Siete → Tunely. Otvorte existujúci tunel OSPy a skontrolujte "
+"jeho stav. Zdravý potvrdzuje pripojenie konektora k Cloudflare; oddelene "
+"skontrolujte miestnu službu OSPy. Namiesto vytvárania duplikátu znova "
+"použite existujúci tunel."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Tunel → Trasy: umiestnite špecifickú cestu MCP pred všeobecnú webovú cestu "
+"OSPy. Zverejnené aplikácie sú spárované zhora nadol. V tomto príklade MCP "
+"používa port 8765 a web používa port 8080; použite vami nakonfigurované "
+"porty."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"Formulár smerovania MCP: použite svoju subdoménu a doménu OSPy, úplnú cestu "
+"MCP zo sprievodcu pripojením a adresu poslucháča MCP. Adresa služby spätnej "
+"slučky funguje pri cloudflared a MCP beží na rovnakom počítači."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy formulár webovej trasy: použite rovnaký názov hostiteľa, ponechajte "
+"cestu prázdnu a zadajte adresu webovej služby. Príklad sivej cesty je "
+"zástupný symbol. Táto zachytená inštalácia má prispôsobenie TLS; pôvod HTTP "
+"nepotrebuje deaktivované overenie certifikátu. Ponechajte overenie povolené "
+"pre pôvody HTTPS."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP pred nastavením: poslucháč je zakázaný, neexistujú žiadni klienti a "
+"chýbajú závislosti. Nainštalujte závislosti do prostredia Python so systémom"
+" OSPy pred povolením načúvača alebo konfiguráciou prístupu klienta."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Príklad chyby inštalácie: externe spravované prostredie znamená, že OSPy "
+"používa operačný systém Python. V inštalačnom programe OSPy vyberte možnosť "
+"Pripraviť alebo opraviť existujúce virtuálne prostredie OSPy, overte, či "
+"služba používa svoj virtuálny Python, a potom zopakujte inštaláciu "
+"závislosti doplnkov. Táto snímka obrazovky zobrazuje zlyhanie, nie dokončenú"
+" inštaláciu."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Snímky obrazovky zo skutočnej inštalácie"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Tieto snímky obrazovky sú príklady. Použite svoju vlastnú doménu, priradené "
+"nameservery a nakonfigurované porty."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Otvoriť obrázok v plnej veľkosti"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Po príprave virtuálneho prostredia to skúste znova: inštalačný protokol "
+"teraz používa spustiteľný súbor Python v adresári OSPy .venv. Nechajte túto "
+"stránku otvorenú, kým sa inštalácia nedokončí."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Závislosti úspešne nainštalované. Správy o balíkoch mimo prostredia "
+"znamenajú, že distribučné balíky zostali zachované. Pred použitím MCP "
+"reštartujte vonkajšie zavlažovanie OSPy, potom obnovte stránku a "
+"skontrolujte stav závislosti."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Uloženie zmenených oprávnení zneplatní existujúce prístupové aj obnovovacie "
+"tokeny. Aplikáciu znova pripojte a opäť schváľte prístup; registrovaného "
+"klienta OAuth neodstraňujte."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Vyžaduje sa nové schválenie prístupu:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Skontrolujte a výslovne schváľte aktualizované oprávnenia. Pôvodné tokeny "
+"OAuth sú zneplatnené."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Tento klient nepožiadal o všetky vybrané oprávnenia. Pripojte ho znova s "
+"aktualizovanými oprávneniami. Chýbajú:"

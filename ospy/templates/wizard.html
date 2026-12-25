@@ -78,11 +78,19 @@ $var page: wizard
                         $for instruction in current['instructions']:
                             <li>$instruction</li>
                     </ol>
-                $if current['image']:
-                    <figure class="wizardScreenshot">
-                        <img src="$current['image']" alt="$current['title']" loading="lazy">
-                        <figcaption>$current['title']</figcaption>
-                    </figure>
+                $if current['examples']:
+                    <details class="wizardExamples"${'' if current['existing'] else ' open'}>
+                        <summary>$_('Screenshots from a real installation')</summary>
+                        <p class="wizardMuted">$_('These screenshots are examples. Use your own domain, assigned nameservers and configured ports.')</p>
+                        $for example in current['examples']:
+                            <figure class="wizardScreenshot">
+                                <a href="$example['src']" target="_blank" rel="noopener noreferrer" title="$_('Open full-size image')">
+                                    <img src="$example['src']" alt="$example['caption']" loading="lazy">
+                                </a>
+                                <figcaption>$example['caption']</figcaption>
+                                <a class="wizardFullImage" href="$example['src']" target="_blank" rel="noopener noreferrer">$_('Open full-size image') ↗</a>
+                            </figure>
+                    </details>
                 <div class="wizardCheck"><h4>$_('What to check')</h4><p>$current['check']</p></div>
                 <a class="button" href="$current['link']" target="_blank" rel="noopener noreferrer">$current['label'] ↗</a>
                 $if not current['existing']:

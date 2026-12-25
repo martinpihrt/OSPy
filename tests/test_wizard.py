@@ -191,3 +191,45 @@ class WizardRoutesTests(unittest.TestCase):
         response = self.app.request('/wizard?guide=access&step=domain')
         self.assertNotIn(b'<script>alert(1)</script>', response.data)
         self.assertIn(b'&lt;script&gt;', response.data)
+
+class WizardGalleryTests(unittest.TestCase):
+    def test_registered_originals_are_packaged_for_every_language(self):
+        from ospy import wizard_screenshots
+        for language in wizard_screenshots.LANGUAGES:
+            for step, names in wizard_screenshots.STEP_IMAGES.items():
+                images = wizard_screenshots.gallery(step, language)
+                self.assertEqual(len(names), len(images), (language, step))
+                for image in images:
+                    path = ROOT / image['src'].lstrip('/')
+                    self.assertTrue(path.is_file())
+                    self.assertTrue(path.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'))
+                    self.assertNotIn('@', path.name)
+                    self.assertTrue(image['caption'])
+
+    def test_unknown_gallery_paths_are_rejected_before_filesystem_access(self):
+        from ospy import wizard_screenshots
+        with mock.patch.object(wizard_screenshots.Path, 'is_file') as probe:
+            self.assertEqual([], wizard_screenshots.gallery('../../secret', 'cs_CZ'))
+            self.assertEqual([], wizard_screenshots.gallery('domain', '../../secret'))
+        probe.assert_not_called()
+
+    def test_locale_override_default_language_and_missing_assets(self):
+        from ospy import wizard_screenshots
+        with mock.patch.object(wizard_screenshots.Path, 'is_file', return_value=True):
+            self.assertTrue(all('/cs_CZ/' in x['src'] for x in wizard_screenshots.gallery('domain', 'cs_CZ')))
+        with mock.patch.object(wizard_screenshots.Path, 'is_file', return_value=False):
+            self.assertEqual([], wizard_screenshots.gallery('domain', 'cs_CZ'))
+        self.assertEqual(wizard_screenshots.gallery('domain', 'en_US'), wizard_screenshots.gallery('domain', 'default'))
+
+    def test_existing_configuration_keeps_reference_examples_collapsed(self):
+        template = web.template.render(str(ROOT / 'ospy/templates'), globals=template_globals(), cache=False).wizard
+        state = empty_state()
+        state['domain_configured'] = True
+        model = wizard.view_model({}, 'access', 'domain', state=state, lang='cs_CZ')
+        with mock.patch.object(server, 'session', FakeSession(csrf_token='gallery-test')):
+            rendered = str(template(model))
+        self.assertIn('<details class="wizardExamples">', rendered)
+        self.assertNotIn('<details class="wizardExamples" open>', rendered)
+        self.assertIn('/static/images/wizard/shared/wedos-nameservers.png', rendered)
+        self.assertIn('target="_blank"', rendered)
+        self.assertNotIn('src=""', rendered)

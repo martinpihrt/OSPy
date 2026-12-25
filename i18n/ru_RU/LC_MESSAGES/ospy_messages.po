@@ -46953,3 +46953,179 @@ msgstr "Завершить проверку"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Пошаговые инструкции по настройке"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Домены → выберите домен → Изменить серверы DNS. В таблице показаны "
+"текущие серверы имен. Используйте пару, назначенную вашему домену "
+"Cloudflare; сохраните существующую правильную пару. Выбранная опция по "
+"умолчанию WEDOS под таблицей является выбором формы, а не текущей "
+"конфигурацией."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: выберите домен → DNS → Настройки → Cloudflare Серверы имен. "
+"Сравните оба присвоенных имени с вашим регистратором. Серверы имен "
+"различаются в зависимости от домена. DNSSEC необходимо согласовать с "
+"регистратором; не копируйте его состояние из этого примера."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Записи: пример OSPy имени хоста указывает на существующий "
+"туннель. Сохраняйте несвязанные записи в Интернете и почте. Запись DNS сама "
+"по себе не подтверждает, что разъем или OSPy доступен."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Сеть → Туннели. Откройте существующий туннель OSPy и проверьте "
+"его статус. Исправность подтверждает соединение разъема с Cloudflare; "
+"проверьте местный сервис OSPy отдельно. Повторно используйте существующий "
+"туннель вместо создания дубликата."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Туннель → Маршруты: поместите конкретный путь MCP перед общим веб-маршрутом "
+"OSPy. Опубликованные приложения сопоставляются сверху вниз. В этом примере "
+"MCP использует порт 8765, а Интернет использует порт 8080; используйте "
+"настроенные порты."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"Форма маршрута MCP: используйте субдомен и домен OSPy, полный путь MCP из "
+"руководства по подключению и адрес прослушивателя MCP. Адрес службы обратной"
+" связи работает, когда CloudFlared и MCP работают на одном компьютере."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy Форма веб-маршрута: используйте то же имя хоста, оставьте Путь пустым и"
+" введите адрес веб-службы. Пример серого пути — это заполнитель. Эта "
+"захваченная установка имеет настройку TLS; источнику HTTP не требуется "
+"отключенная проверка сертификата. Оставьте проверку включенной для "
+"источников HTTPS."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP перед настройкой: прослушиватель отключен, клиенты не существуют и "
+"зависимости отсутствуют. Установите зависимости в среду Python под "
+"управлением OSPy перед включением прослушивателя или настройкой клиентского "
+"доступа."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Пример ошибки установки: среда, управляемая извне, означает, что OSPy "
+"использует операционную систему Python. В установщике OSPy выберите "
+"«Подготовить или восстановить существующую виртуальную среду OSPy», "
+"убедитесь, что служба использует свой виртуальный Python, затем повторите "
+"установку зависимостей плагина. На этом снимке экрана показан сбой, а не "
+"завершенная установка."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Скриншоты реальной установки"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Эти скриншоты являются примерами. Используйте свой собственный домен, "
+"назначенные серверы имен и настроенные порты."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Открыть полноразмерное изображение"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Повторите попытку после подготовки виртуальной среды: журнал установки "
+"теперь использует исполняемый файл Python в каталоге OSPy .venv. Держите эту"
+" страницу открытой до завершения установки."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Зависимости успешно установлены. Сообщения о пакетах вне среды означают, что"
+" пакеты распространения сохранились. Перезапустите OSPy вне орошения перед "
+"использованием MCP, затем обновите страницу и проверьте статус зависимости."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Сохранение изменённых разрешений отзывает существующие токены доступа и "
+"обновления. Подключите приложение заново и снова подтвердите доступ; не "
+"удаляйте зарегистрированный клиент OAuth."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Требуется повторная авторизация:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Проверьте и явно подтвердите обновлённые разрешения. Прежние токены OAuth "
+"отозваны."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Этот клиент запросил не все выбранные разрешения. Подключите его заново с "
+"обновлёнными разрешениями. Отсутствуют:"

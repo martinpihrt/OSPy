@@ -47650,3 +47650,187 @@ msgstr "Prüfung abschließen"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Schritt-für-Schritt-Anleitungen zur Einrichtung"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Domänen → Domäne auswählen → DNS-Server ändern. Die Tabelle zeigt die"
+" aktuellen Nameserver. Verwenden Sie das Paar, das Ihrer Domain von "
+"Cloudflare zugewiesen wurde. Behalten Sie ein vorhandenes korrektes Paar "
+"bei. Die ausgewählte Standardoption WEDOS unterhalb der Tabelle ist eine "
+"Formularauswahl, nicht die aktuelle Konfiguration."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: Wählen Sie die Domäne aus → DNS → Einstellungen → Cloudflare "
+"Nameserver. Vergleichen Sie beide vergebenen Namen mit Ihrem Standesbeamten."
+" Nameserver unterscheiden sich je nach Domain. DNSSEC muss mit dem "
+"Standesbeamten abgestimmt werden; Kopieren Sie den Status nicht aus diesem "
+"Beispiel."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Datensätze: Das Beispiel OSPy Hostname zeigt auf einen "
+"vorhandenen Tunnel. Bewahren Sie unabhängige Web- und E-Mail-Aufzeichnungen "
+"auf. Ein DNS-Eintrag allein bestätigt nicht, dass der Connector oder OSPy "
+"erreichbar ist."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Netzwerk → Tunnel. Öffnen Sie den vorhandenen OSPy-Tunnel und "
+"überprüfen Sie seinen Status. Healthy bestätigt die Steckerverbindung mit "
+"Cloudflare; Überprüfen Sie den lokalen OSPy-Dienst separat. Verwenden Sie "
+"einen vorhandenen Tunnel wieder, anstatt ein Duplikat zu erstellen."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Tunnel → Routen: Platzieren Sie den spezifischen Pfad MCP vor der "
+"allgemeinen Webroute OSPy. Veröffentlichte Bewerbungen werden von oben nach "
+"unten abgeglichen. In diesem Beispiel verwendet MCP Port 8765 und das Web "
+"verwendet Port 8080; Verwenden Sie Ihre konfigurierten Ports."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"MCP-Routenform: Verwenden Sie Ihre OSPy-Subdomain und -Domain, den "
+"vollständigen MCP-Pfad aus dem Verbindungsleitfaden und die MCP-Listener-"
+"Adresse. Die Loopback-Dienstadresse funktioniert, wenn Cloudflared und MCP "
+"auf demselben Computer ausgeführt werden."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy Web-Route-Formular: Verwenden Sie denselben Hostnamen, lassen Sie "
+"„Pfad“ leer und geben Sie die Web-Service-Adresse ein. Das Beispiel für den "
+"grauen Pfad ist ein Platzhalter. Diese erfasste Installation verfügt über "
+"eine TLS-Anpassung; Für einen HTTP-Ursprung ist keine deaktivierte "
+"Zertifikatsüberprüfung erforderlich. Lassen Sie die Verifizierung für HTTPS-"
+"Ursprünge aktiviert."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP vor dem Setup: Der Listener ist deaktiviert, es sind keine Clients "
+"vorhanden und Abhängigkeiten fehlen. Installieren Sie die Abhängigkeiten in "
+"der Python-Umgebung, in der Sie OSPy ausführen, bevor Sie den Listener "
+"aktivieren oder den Clientzugriff konfigurieren."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Beispiel für einen Installationsfehler: Extern verwaltete Umgebung bedeutet,"
+" dass OSPy das Betriebssystem Python verwendet. Wählen Sie im OSPy-"
+"Installationsprogramm „Vorhandene virtuelle Umgebung OSPy vorbereiten oder "
+"reparieren“ aus, überprüfen Sie, ob der Dienst sein virtuelles Python "
+"verwendet, und versuchen Sie dann die Installation der Plugin-Abhängigkeit "
+"erneut. Dieser Screenshot zeigt einen Fehler, keine abgeschlossene "
+"Installation."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Screenshots einer echten Installation"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Diese Screenshots sind Beispiele. Nutzen Sie Ihre eigene Domain, zugewiesene"
+" Nameserver und konfigurierte Ports."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Bild in voller Größe öffnen"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Versuchen Sie es erneut, nachdem Sie die virtuelle Umgebung vorbereitet "
+"haben: Das Installationsprotokoll verwendet jetzt die ausführbare Python-"
+"Datei im Verzeichnis OSPy .venv. Lassen Sie diese Seite geöffnet, bis die "
+"Installation abgeschlossen ist."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Abhängigkeiten erfolgreich installiert. Meldungen über Pakete außerhalb der "
+"Umgebung bedeuten, dass Distributionspakete beibehalten wurden. Starten Sie "
+"OSPy außerhalb der Bewässerung neu, bevor Sie MCP verwenden. Aktualisieren "
+"Sie dann die Seite und überprüfen Sie den Abhängigkeitsstatus."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Beim Speichern geänderter Berechtigungen werden die bisherigen Zugriffs- und"
+" Aktualisierungstoken widerrufen. Verbinden Sie die Anwendung erneut und "
+"genehmigen Sie den Zugriff wieder; löschen Sie den registrierten OAuth-"
+"Client nicht."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Erneute Autorisierung erforderlich:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Prüfen und genehmigen Sie die aktualisierten Berechtigungen ausdrücklich. "
+"Die bisherigen OAuth-Token sind widerrufen."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Dieser Client hat nicht alle ausgewählten Berechtigungen angefordert. "
+"Verbinden Sie ihn mit den aktualisierten Berechtigungen erneut. Es fehlen:"

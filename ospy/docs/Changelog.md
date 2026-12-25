@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 25 2026
 ----------------
+(Martin Pihrt) - Real Wizard screenshots and missing MCP translations (beta)<br/>
+Add eleven unchanged owner-provided WEDOS, Cloudflare and MCP installation screenshots with localized captions, full-size views and locale overrides. Keep examples collapsed for existing configuration. Explain route order, actual form fields, TLS defaults and recovery from externally managed Python. Add four missing OAuth permission/reauthorization messages to all seven catalogs; audit all 172 translated MCP source messages. The user confirmed navigation through all four guides on a live Raspberry Pi and completed runtime migration and dependency installation on another unit; live MCP/OAuth configuration on that unit is not yet verified.
+
 (Martin Pihrt) - Guided setup Wizard (beta)<br/>
 Add the administrator Wizard button before Feedback, using a distinct color in all three themes. Four session-based guides connect security, domain/DNS and Cloudflare Tunnel, ChatGPT OAuth, Codex tokens and Shelly configuration with review steps. Detect existing local settings without loading disabled plugins, reading credentials or changing controller settings; user confirmations of external setup remain distinct from automatic detection. Add all seven language catalogs, responsive navigation and locale-specific slots for real screenshots to be captured with the user later.
 

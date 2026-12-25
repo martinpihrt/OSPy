@@ -45343,3 +45343,177 @@ msgstr "Finish review"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Step-by-step setup guides"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Screenshots from a real installation"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Open full-size image"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Reauthorization required:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"

@@ -46532,3 +46532,177 @@ msgstr "Заврши проверу"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Водичи за подешавање корак по корак"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Домени → изаберите домен → Промени DNS сервере. Табела приказује "
+"тренутне сервере имена. Користите пар који је вашем домену доделио "
+"Cloudflare; задржати постојећи исправан пар. Изабрана подразумевана опција "
+"WEDOS испод табеле је избор обрасца, а не тренутна конфигурација."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: изаберите домен → DNS → Подешавања → Cloudflare Сервери имена. "
+"Упоредите оба додељена имена са својим матичарем. Сервери имена се разликују"
+" између домена. DNSSEC мора бити усклађен са матичарем; немојте копирати "
+"његово стање из овог примера."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Записи: пример OSPy име хоста указује на постојећи тунел. "
+"Чувајте неповезане веб и поштанске записе. Сам запис DNS не потврђује да је "
+"конектор или OSPy доступан."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Умрежавање → Тунели. Отворите постојећи тунел OSPy и проверите "
+"његов статус. Хеалтхи потврђује везу конектора на Cloudflare; посебно "
+"проверите локалну услугу OSPy. Поново користите постојећи тунел уместо да "
+"правите дупликат."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Тунел → Руте: поставите специфичну MCP путању пре опште OSPy веб руте. "
+"Објављене апликације се подударају од врха до дна. У овом примеру MCP "
+"користи порт 8765, а веб користи порт 8080; користите своје конфигурисане "
+"портове."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"Образац руте MCP: користите свој OSPy поддомен и домен, комплетну путању MCP"
+" из водича за повезивање и MCP адресу слушаоца. Адреса услуге повратне петље"
+" функционише када је Цлоудфларед и MCP покренут на истом рачунару."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy образац за веб руту: користите исто име хоста, оставите путању празним "
+"и унесите адресу веб услуге. Пример сиве путање је чувар места. Ова снимљена"
+" инсталација има ТЛС прилагођавање; за порекло HTTP није потребна "
+"онемогућена провера сертификата. Оставите верификацију омогућеном за HTTPS "
+"порекло."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP пре подешавања: слушалац је онемогућен, не постоје клијенти и недостају "
+"зависности. Инсталирајте зависности у Питхон окружење које ради OSPy пре "
+"него што омогућите слушаоцу или конфигуришете приступ клијенту."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Пример грешке при инсталацији: окружење којим се управља екстерно значи да "
+"OSPy користи оперативни систем Питхон. У инсталационом програму OSPy "
+"изаберите Припреми или поправи постојеће виртуелно окружење OSPy, проверите "
+"да ли услуга користи виртуелни Питхон, а затим поново покушајте да "
+"инсталирате зависност додатака. Овај снимак екрана приказује грешку, а не "
+"завршену инсталацију."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Снимци екрана са праве инсталације"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Ови снимци екрана су примери. Користите сопствени домен, додељене сервере "
+"имена и конфигурисане портове."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Отворите слику у пуној величини"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Покушајте поново након припреме виртуелног окружења: евиденција инсталације "
+"сада користи Питхон извршну датотеку унутар OSPy .венв директоријума. "
+"Оставите ову страницу отвореном док се инсталација не заврши."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Зависности су успешно инсталиране. Поруке о пакетима изван окружења значе да"
+" су дистрибутивни пакети задржани. Поново покрените OSPy изван наводњавања "
+"пре употребе MCP, а затим освежите страницу и проверите статус зависности."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Чување измењених дозвола опозива постојеће токене за приступ и освежавање. "
+"Поново повежите апликацију и одобрите приступ; немојте брисати регистрованог"
+" OAuth клијента."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Потребна је поновна ауторизација:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Проверите и изричито одобрите ажуриране дозволе. Претходни OAuth токени су "
+"опозвани."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Овај клијент није затражио све изабране дозволе. Поново га повежите са "
+"ажурираним дозволама. Недостаје:"

@@ -191,6 +191,7 @@ def screenshot(step, lang):
 
 
 def view_model(session, guide='', step='', state=None, lang='en_US'):
+    from ospy.wizard_screenshots import gallery
     guides, definitions = content()
     state = read_state() if state is None else state
     progress = progress_for(session)
@@ -209,6 +210,9 @@ def view_model(session, guide='', step='', state=None, lang='en_US'):
         item['reported'] = progress.get(guide, {}).get(key) == 'existing'
         # A recorded review does not conceal setup instructions on a later visit.
         item['image'] = screenshot(key, lang)
+        item['examples'] = gallery(key, lang)
+        if item['image']:
+            item['examples'].insert(0, {'src': item['image'], 'caption': item['title']})
         if key == 'mcp' and not state['mcp_loaded']:
             item.update(link='/plugins_manage', label=_('Manage plug-ins'))
         if key.startswith('shelly-') and not state['shelly_loaded']:

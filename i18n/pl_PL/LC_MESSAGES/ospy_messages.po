@@ -46987,3 +46987,179 @@ msgstr "Zakończ sprawdzanie"
 #: ospy/templates/base.html:386
 msgid "Step-by-step setup guides"
 msgstr "Instrukcje konfiguracji krok po kroku"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Domeny → wybierz domenę → Zmień serwery DNS. Tabela pokazuje bieżące "
+"serwery nazw. Użyj pary przypisanej do Twojej domeny przez Cloudflare; "
+"zachowaj istniejącą prawidłową parę. Wybrana domyślna opcja WEDOS pod tabelą"
+" jest wyborem formularza, a nie bieżącą konfiguracją."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: wybierz domenę → DNS → Ustawienia → Cloudflare Serwery nazw. "
+"Porównaj obie przypisane nazwy z rejestratorem. Serwery nazw różnią się w "
+"zależności od domeny. DNSSEC należy uzgodnić z rejestratorem; nie kopiuj "
+"jego stanu z tego przykładu."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Rekordy: przykładowa nazwa hosta OSPy wskazuje na "
+"istniejący tunel. Przechowuj niepowiązane zapisy internetowe i pocztowe. Sam"
+" rekord DNS nie potwierdza, że ​​złącze lub OSPy jest osiągalne."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Sieć → Tunele. Otwórz istniejący tunel OSPy i sprawdź jego "
+"status. Zdrowy potwierdza połączenie złącza z Cloudflare; sprawdź osobno "
+"lokalną usługę OSPy. Wykorzystaj ponownie istniejący tunel zamiast tworzyć "
+"duplikat."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Tunel → Trasy: umieść konkretną ścieżkę MCP przed ogólną trasą internetową "
+"OSPy. Opublikowane aplikacje są dopasowywane od góry do dołu. W tym "
+"przykładzie MCP używa portu 8765, a sieć używa portu 8080; użyj "
+"skonfigurowanych portów."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"Formularz trasy MCP: użyj subdomeny i domeny OSPy, pełnej ścieżki MCP z "
+"przewodnika połączeń i adresu słuchacza MCP. Adres usługi pętli zwrotnej "
+"działa, gdy usługa CloudFlared i MCP działają na tym samym komputerze."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy formularz trasy internetowej: użyj tej samej nazwy hosta, pozostaw "
+"pustą ścieżkę i wprowadź adres usługi internetowej. Przykład szarej ścieżki "
+"jest symbolem zastępczym. Ta przechwycona instalacja ma dostosowanie TLS; "
+"źródło HTTP nie wymaga wyłączonej weryfikacji certyfikatu. Pozostaw "
+"weryfikację włączoną dla źródeł HTTPS."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP przed konfiguracją: słuchacz jest wyłączony, nie ma klientów i brakuje "
+"zależności. Zainstaluj zależności w środowisku Pythona z uruchomionym OSPy "
+"przed włączeniem odbiornika lub skonfigurowaniem dostępu klienta."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Przykład błędu instalacji: środowisko zarządzane zewnętrznie oznacza, że "
+"OSPy używa systemu operacyjnego Python. W instalatorze OSPy wybierz "
+"Przygotuj lub napraw istniejące środowisko wirtualne OSPy, sprawdź, czy "
+"usługa korzysta z wirtualnego Pythona, a następnie ponów próbę instalacji "
+"zależności wtyczki. Ten zrzut ekranu pokazuje awarię, a nie ukończoną "
+"instalację."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Zrzuty ekranu z prawdziwej instalacji"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Te zrzuty ekranu są przykładowe. Korzystaj z własnej domeny, przypisanych "
+"serwerów nazw i skonfigurowanych portów."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Otwórz obraz w pełnym rozmiarze"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Spróbuj ponownie po przygotowaniu środowiska wirtualnego: dziennik "
+"instalacji korzysta teraz z pliku wykonywalnego Pythona znajdującego się w "
+"katalogu OSPy .venv. Pozostaw tę stronę otwartą aż do zakończenia "
+"instalacji."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Zależności zostały pomyślnie zainstalowane. Komunikaty o pakietach spoza "
+"środowiska oznaczają, że pakiety dystrybucyjne zostały zachowane. Uruchom "
+"ponownie OSPy nawadnianie zewnętrzne przed użyciem MCP, następnie odśwież "
+"stronę i sprawdź stan zależności."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Zapisanie zmienionych uprawnień unieważnia dotychczasowe tokeny dostępu i "
+"odświeżania. Połącz aplikację ponownie i zatwierdź dostęp; nie usuwaj "
+"zarejestrowanego klienta OAuth."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Wymagana ponowna autoryzacja:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Sprawdź i wyraźnie zatwierdź zaktualizowane uprawnienia. Poprzednie tokeny "
+"OAuth zostały unieważnione."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Ten klient nie zażądał wszystkich wybranych uprawnień. Połącz go ponownie z "
+"aktualnymi uprawnieniami. Brakuje:"
