@@ -5394,6 +5394,43 @@ class stations_page(ProtectedPage):
         )
         raise web.seeother('/')
 
+class wizard_page(ProtectedPage):
+    """Review existing configuration and track guide progress for this session."""
+
+    @staticmethod
+    def _authorize():
+        from ospy.server import session
+        if session.get('category') != 'admin':
+            raise web.forbidden(_('You do not have access to this section, ask your system administrator for access.'))
+        web.header('Cache-Control', 'no-store')
+        web.header('Referrer-Policy', 'no-referrer')
+        return session
+
+    def GET(self):
+        from ospy import wizard
+        session = self._authorize()
+        query = web.input(guide='', step='')
+        try:
+            model = wizard.view_model(session, query.guide, query.step, lang=options.lang)
+        except ValueError:
+            raise web.notfound()
+        return self.core_render.wizard(model)
+
+    def POST(self):
+        from ospy import wizard
+        session = self._authorize()
+        query = web.input(guide='', step='', action='')
+        try:
+            wizard.record_progress(session, query.guide, query.step, query.action)
+        except ValueError:
+            raise web.badrequest()
+        # All redirect components were checked against the fixed guide catalog.
+        destination = '/wizard?guide=' + query.guide
+        if query.action == 'existing':
+            destination += '&step=' + query.step
+        raise web.seeother(destination)
+
+
 class feedback_page(ProtectedPage):
     """Prepare a GitHub issue with optional non-identifying system details."""
 

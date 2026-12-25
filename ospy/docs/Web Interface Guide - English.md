@@ -1451,3 +1451,8 @@ Static files are available below `/plugins/plugin_name/static/...`. Script files
 
 # Logging out
 After clicking the "Logging out" button, the user logs out of the system.
+
+
+## Wizard
+
+The administrator Wizard button opens connected setup steps and shows existing configuration. [Wizard](Setup_Wizard.md).

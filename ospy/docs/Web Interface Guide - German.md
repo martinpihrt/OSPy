@@ -1450,3 +1450,8 @@ Statische Dateien sind unter `/plugins/plugin_name/static/...` verfügbar. Skrip
 
 # Abmelden
 Nach dem Klicken auf die Schaltfläche „Abmelden“ meldet sich der Benutzer vom System ab.
+
+
+## Wizard
+
+Die Schaltfläche Wizard für Administratoren öffnet aufeinanderfolgende Einrichtungsschritte und zeigt die bestehende Konfiguration. [Wizard](Setup_Wizard.md).

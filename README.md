@@ -13,6 +13,8 @@ The packaged language catalogs cover all current core and official plugin messag
 
 The installer prepares a reusable `.venv` for OSPy, keeps access to distribution Python libraries and verifies the runtime before changing the service. Existing native systemd installations can use **Prepare or repair the existing OSPy virtual environment** to migrate without changing their checkout, settings, login or tunnels; failed startup restores the previous service configuration.
 
+The administrator **Wizard** button opens connected setup guides for remote access and domain/DNS, ChatGPT, Codex and Shelly. It detects existing local configuration, keeps it in place and records review progress in the current login session. External configuration can be marked as already configured. Real WEDOS, Cloudflare and MCP installation screenshots provide expandable examples with translated captions and full-size views. See [Setup Wizard](ospy/docs/Setup_Wizard.md).
+
 ## For first installation and other visit 
 [Clean installation](https://github.com/martinpihrt/OSPy/tree/master/ospy/docs/Clean_installation.md)
 

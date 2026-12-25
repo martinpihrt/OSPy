@@ -46423,3 +46423,722 @@ msgstr ""
 
 #~ msgid "Server rejected report: %s"
 #~ msgstr "Отчет об отклонении сервером: %s"
+
+#: ospy/wizard.py:90
+msgid "Remote access and domain"
+msgstr "Удаленный доступ и домен"
+
+#: ospy/wizard.py:90
+msgid ""
+"Connect OSPy through Cloudflare Tunnel and review DNS at WEDOS or another "
+"registrar."
+msgstr ""
+"Подключите OSPy через Cloudflare Tunnel и проверьте DNS в WEDOS или у "
+"другого регистратора."
+
+#: ospy/wizard.py:91
+msgid "OSPy in ChatGPT"
+msgstr "OSPy в ChatGPT"
+
+#: ospy/wizard.py:91
+msgid "Connect ChatGPT with OAuth and start by reading OSPy state."
+msgstr "Соедините ChatGPT с OAuth и начните с чтения состояния OSPy."
+
+#: ospy/wizard.py:92
+msgid "OSPy in Codex"
+msgstr "OSPy в Codex"
+
+#: ospy/wizard.py:92
+msgid "Connect Codex with an individual token and read current sensor values."
+msgstr ""
+"Подключите Codex к индивидуальному токену и считайте текущие значения "
+"датчика."
+
+#: ospy/wizard.py:93
+msgid "Connect local or cloud Shelly devices and check their readings."
+msgstr ""
+"Подключите локальные или облачные устройства Shelly и проверьте их "
+"показания."
+
+#: ospy/wizard.py:98
+msgid "Secure OSPy"
+msgstr "Защита OSPy"
+
+#: ospy/wizard.py:99
+msgid ""
+"Open Options, set your administrator password and finish the first-login "
+"setup before enabling remote access."
+msgstr ""
+"Откройте «Параметры», установите пароль администратора и завершите настройку"
+" первого входа в систему, прежде чем включать удаленный доступ."
+
+#: ospy/wizard.py:100
+msgid ""
+"Keep password protection enabled. Account security lets you add two-factor "
+"authentication."
+msgstr ""
+"Оставьте защиту паролем включенной. Безопасность учетной записи позволяет "
+"добавить двухфакторную аутентификацию."
+
+#: ospy/wizard.py:101
+msgid "Check that OSPy asks you to sign in in a private browser window."
+msgstr "Убедитесь, что OSPy просит вас войти в приватное окно браузера."
+
+#: ospy/wizard.py:102
+msgid "Domain and DNS"
+msgstr "Домен и DNS"
+
+#: ospy/wizard.py:103
+msgid ""
+"Add your domain to Cloudflare and first copy all existing DNS records, "
+"including mail records."
+msgstr ""
+"Добавьте свой домен в Cloudflare и сначала скопируйте все существующие "
+"записи DNS, включая записи почты."
+
+#: ospy/wizard.py:104
+msgid ""
+"At WEDOS or your registrar, use the nameservers assigned to this domain by "
+"Cloudflare. Review DNSSEC with both providers before changing nameservers; "
+"wait until Cloudflare reports the domain active."
+msgstr ""
+"По адресу WEDOS или у вашего регистратора используйте серверы имен, "
+"назначенные этому домену Cloudflare. Прежде чем менять серверы имен, "
+"просмотрите DNSSEC у обоих провайдеров; подождите, пока Cloudflare не "
+"сообщит, что домен активен."
+
+#: ospy/wizard.py:105
+msgid ""
+"Confirm the domain and existing web and mail services still work. OSPy "
+"cannot verify your registrar account."
+msgstr ""
+"Убедитесь, что домен и существующие веб-службы и почтовые службы по-прежнему"
+" работают. OSPy не может подтвердить вашу учетную запись регистратора."
+
+#: ospy/wizard.py:106
+msgid "Registrar instructions"
+msgstr "Инструкции регистратора"
+
+#: ospy/wizard.py:108
+msgid ""
+"Create a managed tunnel in Cloudflare, install its connector on the OSPy "
+"computer and publish your chosen hostname to the local OSPy web service."
+msgstr ""
+"Создайте управляемый туннель в Cloudflare, установите его соединитель на "
+"компьютер OSPy и опубликуйте выбранное вами имя хоста в локальном веб-"
+"сервисе OSPy."
+
+#: ospy/wizard.py:109
+msgid ""
+"Use the actual OSPy web port from Options. With the default setup on the "
+"same computer, the service is http://127.0.0.1:8080. Keep tunnel credentials"
+" private."
+msgstr ""
+"Используйте актуальный веб-порт OSPy из меню «Параметры». При настройке по "
+"умолчанию на том же компьютере используется служба http://127.0.0.1:8080. "
+"Сохранять конфиденциальность учетных данных туннеля."
+
+#: ospy/wizard.py:110
+msgid ""
+"Check the connector is connected and your hostname opens OSPy. A temporary "
+"Quick Tunnel address is not a permanent domain."
+msgstr ""
+"Убедитесь, что разъем подключен и открывается ваше имя хоста OSPy. Временный"
+" адрес Quick Tunnel не является постоянным доменом."
+
+#: ospy/wizard.py:111
+msgid "Cloudflare instructions"
+msgstr "Cloudflare инструкция"
+
+#: ospy/wizard.py:112
+msgid "Check remote access"
+msgstr "Проверьте удаленный доступ"
+
+#: ospy/wizard.py:113
+msgid ""
+"Open the public HTTPS address from a different network, sign in and compare "
+"the installation name with this OSPy."
+msgstr ""
+"Откройте общедоступный адрес HTTPS из другой сети, войдите в систему и "
+"сравните имя установки с этим OSPy."
+
+#: ospy/wizard.py:114
+msgid ""
+"Confirm remote sign-in yourself. A detected local tunnel does not prove "
+"public reachability."
+msgstr ""
+"Подтвердите удаленный вход самостоятельно. Обнаруженный локальный туннель не"
+" доказывает общедоступность."
+
+#: ospy/wizard.py:115
+msgid "Prepare MCP Server"
+msgstr "Приготовьте MCP Server"
+
+#: ospy/wizard.py:116
+msgid ""
+"Install and enable MCP Server in Manage plug-ins. Open its settings, install"
+" missing dependencies and create access with read permission first."
+msgstr ""
+"Установите и включите MCP Server в разделе «Управление плагинами». Откройте "
+"его настройки, установите недостающие зависимости и сначала создайте доступ "
+"с разрешением на чтение."
+
+#: ospy/wizard.py:117
+msgid ""
+"For ChatGPT enable OAuth and set the canonical public HTTPS address ending "
+"in /mcp. For Codex create an individual Bearer token. Copy credentials only "
+"into the intended client."
+msgstr ""
+"Для ChatGPT включите OAuth и установите канонический общедоступный адрес "
+"HTTPS, заканчивающийся на /mcp. Для Codex создайте отдельный токен Bearer. "
+"Скопируйте учетные данные только в предполагаемый клиент."
+
+#: ospy/wizard.py:118
+msgid ""
+"Check the listener is running. Keep control and configure permissions off "
+"until you intentionally need them."
+msgstr ""
+"Убедитесь, что сервер MCP работает. Оставьте разрешения control и configure "
+"выключенными, пока они не потребуются вам намеренно."
+
+#: ospy/wizard.py:119
+msgid "MCP Server settings"
+msgstr "MCP Server настройки"
+
+#: ospy/wizard.py:120
+msgid "Route MCP and OAuth"
+msgstr "Маршрут MCP и OAuth"
+
+#: ospy/wizard.py:121
+msgid ""
+"Use your existing public HTTPS hostname. Route /mcp and its complete subtree"
+" to the MCP listener; keep OSPy login, consent and discovery on the web "
+"service."
+msgstr ""
+"Используйте существующее общедоступное имя хоста HTTPS. Направить /mcp и его"
+" полное поддерево к прослушивателю MCP; сохраните вход OSPy, согласие и "
+"обнаружение в веб-сервисе."
+
+#: ospy/wizard.py:122
+msgid ""
+"For Cloudflare put the MCP path rule before the general web rule. Use the "
+"actual configured ports. Follow the MCP guide for the exact path and proxy "
+"configuration."
+msgstr ""
+"Для Cloudflare поместите правило пути MCP перед общим веб-правилом. "
+"Используйте фактически настроенные порты. Следуйте руководству MCP, чтобы "
+"узнать точный путь и настройку прокси."
+
+#: ospy/wizard.py:123
+msgid ""
+"Check that unauthenticated MCP access returns 401, discovery returns "
+"metadata and OSPy login opens normally. OSPy cannot inspect proxy rules in "
+"your Cloudflare account."
+msgstr ""
+"Убедитесь, что неаутентифицированный доступ MCP возвращает 401, обнаружение "
+"возвращает метаданные и вход в систему OSPy открывается нормально. OSPy не "
+"может проверять правила прокси-сервера в вашей учетной записи Cloudflare."
+
+#: ospy/wizard.py:124 ospy/wizard.py:134
+msgid "MCP connection guide"
+msgstr "MCP руководство по подключению"
+
+#: ospy/wizard.py:125
+msgid "Connect ChatGPT"
+msgstr "Подключайтесь ChatGPT"
+
+#: ospy/wizard.py:126
+msgid ""
+"Open ChatGPT on the web and add a custom MCP connection with your public "
+"HTTPS /mcp address and OAuth. Availability depends on your account and "
+"workspace policy."
+msgstr ""
+"Откройте ChatGPT в Интернете и добавьте пользовательское соединение MCP со "
+"своим общедоступным адресом HTTPS /mcp и OAuth. Доступность зависит от вашей"
+" учетной записи и политики рабочего пространства."
+
+#: ospy/wizard.py:127
+msgid ""
+"Sign in to this OSPy in the authorization window, review the requested "
+"permissions and approve read access. Select the connection in your "
+"conversation."
+msgstr ""
+"Войдите в систему OSPy в окне авторизации, просмотрите запрошенные "
+"разрешения и подтвердите доступ для чтения. Выберите соединение в вашем "
+"разговоре."
+
+#: ospy/wizard.py:128
+msgid ""
+"If this connection already exists, use it and review its permissions instead"
+" of creating another one."
+msgstr ""
+"Если это соединение уже существует, используйте его и проверьте его "
+"разрешения вместо того, чтобы создавать еще одно."
+
+#: ospy/wizard.py:129
+msgid "ChatGPT connection instructions"
+msgstr "ChatGPT инструкция по подключению"
+
+#: ospy/wizard.py:130
+msgid "Connect Codex"
+msgstr "Подключайтесь Codex"
+
+#: ospy/wizard.py:131
+msgid ""
+"Add the OSPy Streamable HTTP endpoint to Codex MCP settings. Store the "
+"individual Bearer token in the configured environment variable, not in this "
+"guide or a screenshot."
+msgstr ""
+"Добавьте конечную точку OSPy Streamable HTTP в настройки Codex MCP. "
+"Сохраните отдельный токен Bearer в настроенной переменной среды, а не в этом"
+" руководстве или на снимке экрана."
+
+#: ospy/wizard.py:132
+msgid ""
+"Use your existing connection if present. The MCP connection guide contains "
+"the exact client configuration."
+msgstr ""
+"Используйте существующее соединение, если оно имеется. Руководство по "
+"подключению MCP содержит точную конфигурацию клиента."
+
+#: ospy/wizard.py:133
+msgid "Confirm Codex connects to this installation with read access."
+msgstr ""
+"Подтвердите, что Codex подключается к этой установке с доступом на чтение."
+
+#: ospy/wizard.py:135
+msgid "Read OSPy with your assistant"
+msgstr "Прочтите OSPy вместе со своим помощником."
+
+#: ospy/wizard.py:136
+msgid ""
+"Ask the assistant to read the installation name, irrigation state and sensor"
+" values with timestamps. Compare them with OSPy in your browser."
+msgstr ""
+"Попросите помощника прочитать название установки, состояние орошения и "
+"значения датчиков с метками времени. Сравните их с OSPy в вашем браузере."
+
+#: ospy/wizard.py:137
+msgid ""
+"Confirm values belong to this installation. Missing or stale measurements "
+"must remain unavailable; do not test irrigation control as part of this "
+"guide."
+msgstr ""
+"Подтвердите, что значения принадлежат этой установке. Отсутствующие или "
+"устаревшие измерения должны оставаться недоступными; не проверяйте "
+"управление орошением в рамках данного руководства."
+
+#: ospy/wizard.py:139
+msgid "Prepare Shelly integration"
+msgstr "Подготовьте интеграцию Shelly"
+
+#: ospy/wizard.py:140
+msgid ""
+"Install and enable Shelly Cloud Integration in Manage plug-ins, then open "
+"its device settings. Choose local access or Shelly Cloud for each device."
+msgstr ""
+"Установите и включите Shelly Cloud Integration в разделе «Управление "
+"плагинами», затем откройте настройки устройства. Выберите локальный доступ "
+"или Shelly Облако для каждого устройства."
+
+#: ospy/wizard.py:141
+msgid ""
+"Check the integration is enabled. Local access needs a reachable device "
+"address; cloud access needs the correct account server and authorization "
+"key."
+msgstr ""
+"Убедитесь, что интеграция включена. Для локального доступа требуется "
+"доступный адрес устройства; Для доступа к облаку требуется правильный сервер"
+" учетной записи и ключ авторизации."
+
+#: ospy/wizard.py:142 ospy/wizard.py:208 ospy/wizard.py:210
+msgid "Manage plug-ins"
+msgstr "Управление плагинами"
+
+#: ospy/wizard.py:143
+msgid "Add Shelly devices"
+msgstr "Добавьте устройства Shelly"
+
+#: ospy/wizard.py:144
+msgid ""
+"In Shelly integration add your device type and local address or cloud device"
+" ID. For cloud access obtain the server and authorization key from your "
+"Shelly account; keep the key private."
+msgstr ""
+"В интеграции Shelly добавьте тип вашего устройства и локальный адрес или "
+"идентификатор облачного устройства. Для доступа к облаку получите сервер и "
+"ключ авторизации из своей учетной записи Shelly; держите ключ в тайне."
+
+#: ospy/wizard.py:145
+msgid ""
+"Check device type and measurement channels. Use existing devices instead of "
+"adding duplicates."
+msgstr ""
+"Проверьте тип устройства и каналы измерения. Используйте существующие "
+"устройства вместо добавления дубликатов."
+
+#: ospy/wizard.py:146
+msgid "Shelly device settings"
+msgstr "Shelly настройки устройства"
+
+#: ospy/wizard.py:147
+msgid "Check Shelly readings"
+msgstr "Проверьте показания Shelly"
+
+#: ospy/wizard.py:148
+msgid ""
+"Open the Shelly status page and compare fresh readings with the device. "
+"Check units, channel names and availability before using values in "
+"automation."
+msgstr ""
+"Откройте страницу статуса Shelly и сравните свежие показания с устройством. "
+"Прежде чем использовать значения в автоматизации, проверьте единицы "
+"измерения, названия каналов и доступность."
+
+#: ospy/wizard.py:149
+msgid ""
+"A saved device is not proof of connectivity. An offline device must not be "
+"treated as a current measurement."
+msgstr ""
+"Сохранённое устройство ещё не подтверждает наличие связи. Данные устройства "
+"не в сети нельзя считать текущим измерением."
+
+#: ospy/wizard.py:150
+msgid "Shelly status"
+msgstr "Shelly статус"
+
+#: ospy/templates/wizard.html:3 ospy/templates/wizard.html:9
+#: ospy/templates/base.html:386
+msgid "Wizard"
+msgstr "Wizard"
+
+#: ospy/templates/wizard.html:8
+msgid "Step by step"
+msgstr "Шаг за шагом"
+
+#: ospy/templates/wizard.html:10
+msgid ""
+"Choose a guide. Review your current configuration, follow the steps and "
+"confirm what you have checked."
+msgstr ""
+"Выберите гида. Просмотрите текущую конфигурацию, следуйте инструкциям и "
+"подтвердите то, что вы проверили."
+
+#: ospy/templates/wizard.html:11
+msgid ""
+"Progress is saved in this browser session. Confirmations record your review,"
+" not an automatic connection test."
+msgstr ""
+"Прогресс сохраняется в этом сеансе браузера. Подтверждения фиксируют ваш "
+"отзыв, а не автоматическую проверку соединения."
+
+#: ospy/templates/wizard.html:21
+msgid "Reviewed steps"
+msgstr "Рассмотренные шаги"
+
+#: ospy/templates/wizard.html:22
+msgid "Open guide"
+msgstr "Открыть руководство"
+
+#: ospy/templates/wizard.html:26
+msgid "All guides"
+msgstr "Все руководства"
+
+#: ospy/templates/wizard.html:29
+msgid ""
+"You have reviewed every step in this guide. You can return to any step to "
+"check its current state."
+msgstr ""
+"Вы рассмотрели каждый шаг в этом руководстве. Вы можете вернуться к любому "
+"шагу, чтобы проверить его текущее состояние."
+
+#: ospy/templates/wizard.html:31
+msgid "Guide steps"
+msgstr "Шаги руководства"
+
+#: ospy/templates/wizard.html:44
+msgid "Step"
+msgstr "Шаг"
+
+#: ospy/templates/wizard.html:47
+msgid "Current OSPy state"
+msgstr "Текущее состояние OSPy"
+
+#: ospy/templates/wizard.html:50
+msgid "Password protection"
+msgstr "Защита паролем"
+
+#: ospy/templates/wizard.html:50
+msgid "Configured"
+msgstr "Настроен"
+
+#: ospy/templates/wizard.html:50 ospy/templates/wizard.html:51
+#: ospy/templates/wizard.html:57 ospy/templates/wizard.html:62
+msgid "Not detected"
+msgstr "Не обнаружено"
+
+#: ospy/templates/wizard.html:53
+msgid "Public address"
+msgstr "Публичное обращение"
+
+#: ospy/templates/wizard.html:55
+msgid "Connection type"
+msgstr "Тип подключения"
+
+#: ospy/templates/wizard.html:55
+msgid "Temporary Quick Tunnel"
+msgstr "Временно Quick Tunnel"
+
+#: ospy/templates/wizard.html:57
+msgid "MCP listener"
+msgstr "MCP слушатель"
+
+#: ospy/templates/wizard.html:60
+msgid "MCP address"
+msgstr "MCP адрес"
+
+#: ospy/templates/wizard.html:62
+msgid "Shelly integration"
+msgstr "Shelly интеграция"
+
+#: ospy/templates/wizard.html:63
+msgid "Saved devices"
+msgstr "Сохраненные устройства"
+
+#: ospy/templates/wizard.html:65
+msgid ""
+"Only locally available configuration is detected. External accounts, DNS, "
+"proxy rules and live device connectivity require your check."
+msgstr ""
+"Обнаруживается только локально доступная конфигурация. Внешние учетные "
+"записи, DNS, правила прокси-сервера и подключение к реальному устройству "
+"требуют вашей проверки."
+
+#: ospy/templates/wizard.html:70
+msgid "Confirmed by you"
+msgstr "Подтверждено вами"
+
+#: ospy/templates/wizard.html:70
+msgid "Existing configuration found"
+msgstr "Обнаружена существующая конфигурация"
+
+#: ospy/templates/wizard.html:71
+msgid ""
+"Review the current state and the check below. Continue using the existing "
+"configuration."
+msgstr ""
+"Просмотрите текущее состояние и отметьте галочку ниже. Продолжайте "
+"использовать существующую конфигурацию."
+
+#: ospy/templates/wizard.html:83
+msgid "What to check"
+msgstr "Что проверить"
+
+#: ospy/templates/wizard.html:90
+msgid "This is already configured"
+msgstr "Это уже настроено"
+
+#: ospy/templates/wizard.html:94
+msgid "Previous step"
+msgstr "Предыдущий шаг"
+
+#: ospy/templates/wizard.html:99
+msgid "Reviewed, continue"
+msgstr "Проверено, продолжить"
+
+#: ospy/templates/wizard.html:99
+msgid "Finish review"
+msgstr "Завершить проверку"
+
+#: ospy/templates/base.html:386
+msgid "Step-by-step setup guides"
+msgstr "Пошаговые инструкции по настройке"
+
+#: ospy/wizard_screenshots.py:20
+msgid ""
+"WEDOS: Domains → select the domain → Change DNS servers. The table shows the"
+" current nameservers. Use the pair assigned to your domain by Cloudflare; "
+"keep an existing correct pair. The selected default WEDOS option below the "
+"table is a form choice, not the current configuration."
+msgstr ""
+"WEDOS: Домены → выберите домен → Изменить серверы DNS. В таблице показаны "
+"текущие серверы имен. Используйте пару, назначенную вашему домену "
+"Cloudflare; сохраните существующую правильную пару. Выбранная опция по "
+"умолчанию WEDOS под таблицей является выбором формы, а не текущей "
+"конфигурацией."
+
+#: ospy/wizard_screenshots.py:21
+msgid ""
+"Cloudflare: select the domain → DNS → Settings → Cloudflare Nameservers. "
+"Compare both assigned names with your registrar. Nameservers differ between "
+"domains. DNSSEC must be coordinated with the registrar; do not copy its "
+"state from this example."
+msgstr ""
+"Cloudflare: выберите домен → DNS → Настройки → Cloudflare Серверы имен. "
+"Сравните оба присвоенных имени с вашим регистратором. Серверы имен "
+"различаются в зависимости от домена. DNSSEC необходимо согласовать с "
+"регистратором; не копируйте его состояние из этого примера."
+
+#: ospy/wizard_screenshots.py:22
+msgid ""
+"Cloudflare DNS → Records: the example OSPy hostname points to an existing "
+"tunnel. Keep unrelated web and mail records. A DNS record alone does not "
+"confirm that the connector or OSPy is reachable."
+msgstr ""
+"Cloudflare DNS → Записи: пример OSPy имени хоста указывает на существующий "
+"туннель. Сохраняйте несвязанные записи в Интернете и почте. Запись DNS сама "
+"по себе не подтверждает, что разъем или OSPy доступен."
+
+#: ospy/wizard_screenshots.py:23
+msgid ""
+"Cloudflare: Networking → Tunnels. Open the existing OSPy tunnel and check "
+"its status. Healthy confirms the connector connection to Cloudflare; check "
+"the local OSPy service separately. Reuse an existing tunnel instead of "
+"creating a duplicate."
+msgstr ""
+"Cloudflare: Сеть → Туннели. Откройте существующий туннель OSPy и проверьте "
+"его статус. Исправность подтверждает соединение разъема с Cloudflare; "
+"проверьте местный сервис OSPy отдельно. Повторно используйте существующий "
+"туннель вместо создания дубликата."
+
+#: ospy/wizard_screenshots.py:24
+msgid ""
+"Tunnel → Routes: place the specific MCP path before the general OSPy web "
+"route. Published applications are matched from top to bottom. In this "
+"example MCP uses port 8765 and the web uses port 8080; use your configured "
+"ports."
+msgstr ""
+"Туннель → Маршруты: поместите конкретный путь MCP перед общим веб-маршрутом "
+"OSPy. Опубликованные приложения сопоставляются сверху вниз. В этом примере "
+"MCP использует порт 8765, а Интернет использует порт 8080; используйте "
+"настроенные порты."
+
+#: ospy/wizard_screenshots.py:25
+msgid ""
+"MCP route form: use your OSPy subdomain and domain, the complete MCP path "
+"from the connection guide, and the MCP listener address. The loopback "
+"service address works when cloudflared and MCP run on the same computer."
+msgstr ""
+"Форма маршрута MCP: используйте субдомен и домен OSPy, полный путь MCP из "
+"руководства по подключению и адрес прослушивателя MCP. Адрес службы обратной"
+" связи работает, когда CloudFlared и MCP работают на одном компьютере."
+
+#: ospy/wizard_screenshots.py:26
+msgid ""
+"OSPy web route form: use the same hostname, leave Path empty and enter the "
+"web service address. The grey path example is a placeholder. This captured "
+"installation has a TLS customization; an HTTP origin does not need disabled "
+"certificate verification. Keep verification enabled for HTTPS origins."
+msgstr ""
+"OSPy Форма веб-маршрута: используйте то же имя хоста, оставьте Путь пустым и"
+" введите адрес веб-службы. Пример серого пути — это заполнитель. Эта "
+"захваченная установка имеет настройку TLS; источнику HTTP не требуется "
+"отключенная проверка сертификата. Оставьте проверку включенной для "
+"источников HTTPS."
+
+#: ospy/wizard_screenshots.py:27
+msgid ""
+"MCP before setup: the listener is disabled, no clients exist and "
+"dependencies are missing. Install the dependencies into the Python "
+"environment running OSPy before enabling the listener or configuring client "
+"access."
+msgstr ""
+"MCP перед настройкой: прослушиватель отключен, клиенты не существуют и "
+"зависимости отсутствуют. Установите зависимости в среду Python под "
+"управлением OSPy перед включением прослушивателя или настройкой клиентского "
+"доступа."
+
+#: ospy/wizard_screenshots.py:28
+msgid ""
+"Installation error example: externally-managed-environment means OSPy is "
+"using the operating-system Python. In the OSPy installer choose Prepare or "
+"repair the existing OSPy virtual environment, verify the service uses its "
+"virtual Python, then retry plugin dependency installation. This screenshot "
+"shows a failure, not a completed installation."
+msgstr ""
+"Пример ошибки установки: среда, управляемая извне, означает, что OSPy "
+"использует операционную систему Python. В установщике OSPy выберите "
+"«Подготовить или восстановить существующую виртуальную среду OSPy», "
+"убедитесь, что служба использует свой виртуальный Python, затем повторите "
+"установку зависимостей плагина. На этом снимке экрана показан сбой, а не "
+"завершенная установка."
+
+#: ospy/templates/wizard.html:83
+msgid "Screenshots from a real installation"
+msgstr "Скриншоты реальной установки"
+
+#: ospy/templates/wizard.html:84
+msgid ""
+"These screenshots are examples. Use your own domain, assigned nameservers "
+"and configured ports."
+msgstr ""
+"Эти скриншоты являются примерами. Используйте свой собственный домен, "
+"назначенные серверы имен и настроенные порты."
+
+#: ospy/templates/wizard.html:87 ospy/templates/wizard.html:91
+msgid "Open full-size image"
+msgstr "Открыть полноразмерное изображение"
+
+#: ospy/wizard_screenshots.py:29
+msgid ""
+"Retry after preparing the virtual environment: the installation log now uses"
+" the Python executable inside the OSPy .venv directory. Keep this page open "
+"until installation finishes."
+msgstr ""
+"Повторите попытку после подготовки виртуальной среды: журнал установки "
+"теперь использует исполняемый файл Python в каталоге OSPy .venv. Держите эту"
+" страницу открытой до завершения установки."
+
+#: ospy/wizard_screenshots.py:30
+msgid ""
+"Dependencies installed successfully. Messages about packages outside the "
+"environment mean distribution packages were retained. Restart OSPy outside "
+"irrigation before using MCP, then refresh the page and check the dependency "
+"status."
+msgstr ""
+"Зависимости успешно установлены. Сообщения о пакетах вне среды означают, что"
+" пакеты распространения сохранились. Перезапустите OSPy вне орошения перед "
+"использованием MCP, затем обновите страницу и проверьте статус зависимости."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Saving changed permissions revokes the existing access and refresh tokens. "
+"Reconnect the application and approve access again; do not delete the "
+"registered OAuth client."
+msgstr ""
+"Сохранение изменённых разрешений отзывает существующие токены доступа и "
+"обновления. Подключите приложение заново и снова подтвердите доступ; не "
+"удаляйте зарегистрированный клиент OAuth."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid "Reauthorization required:"
+msgstr "Требуется повторная авторизация:"
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"Review and explicitly approve the updated permissions. The previous OAuth "
+"tokens are revoked."
+msgstr ""
+"Проверьте и явно подтвердите обновлённые разрешения. Прежние токены OAuth "
+"отозваны."
+
+#: plugins/mcp_server/templates/mcp_server.html
+msgid ""
+"This client did not request all selected permissions. Reconnect using the "
+"updated permissions. Missing:"
+msgstr ""
+"Этот клиент запросил не все выбранные разрешения. Подключите его заново с "
+"обновлёнными разрешениями. Отсутствуют:"
+
+msgid ""
+"After restarting OSPy, Ready means all required dependencies are available."
+msgstr ""
+"После перезапуска OSPy состояние «Готово» означает, что все необходимые "
+"зависимости доступны."
+
+msgid ""
+"Automatic registration offers all supported permissions. Only Read is "
+"selected by default on the consent page."
+msgstr ""
+"Автоматическая регистрация предлагает все поддерживаемые разрешения. На "
+"странице согласия по умолчанию выбрано только чтение."

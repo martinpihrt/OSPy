@@ -1449,3 +1449,8 @@ Zgodni uruchomieni dostawcy dodają własne chronione działania. Venetian Blind
 Opcjonalna wtyczka **Irrigation Safety** łączy rzeczywisty stan stacji i wyjść głównych OSPy z buforowanymi wartościami Water Meter, Pressure Monitor oraz monitorów zbiorników. Dla każdej stacji można ustawić oczekiwany minimalny i maksymalny przepływ, opóźnienie rozruchu oraz czas potwierdzenia usterki. Automatyczne uczenie przyjmuje próbki dopiero po opóźnieniu rozruchu i tylko podczas samodzielnej pracy jednej stacji, a następnie zapisuje odporny zakres rozszerzony o ustawiany margines bezpieczeństwa. Zakresy w pełni skonfigurowanych stacji pracujących równocześnie są sumowane. Wtyczka wykrywa także przepływ bez nawadniania, niedostępny przepływ, brak ciśnienia oraz niski lub niedostępny poziom zbiornika.
 
 Podczas uruchamiania należy użyć trybu **Tylko monitorowanie**. **Aktywna ochrona** może zatrzymać wszystkie wyjścia, wyłączyć oddzielny przekaźnik główny, wyłączyć harmonogram i utrzymać blokadę incydentu do czasu potwierdzenia przez administratora po ustąpieniu usterki. Ograniczone czasowo obejście wyłącza działania sterujące, lecz zachowuje monitoring i powiadomienia. Działanie bezpieczeństwa jest wykonywane przed asynchroniczną wysyłką e-mail lub mobilnego push. Strona odświeża dane, aktywne stacje, postęp uczenia, incydenty i historię w tle.
+
+
+## Wizard
+
+Przycisk Wizard dla administratora otwiera kolejne kroki konfiguracji i pokazuje istniejące ustawienia. [Wizard](Setup_Wizard.md).
