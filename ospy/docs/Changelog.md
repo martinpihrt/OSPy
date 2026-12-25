@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 25 2026
 ----------------
+(Martin Pihrt) - Individual OAuth connection cleanup and client identification (beta)<br/>
+Document MCP Server 1.1.9 per-connection deletion, separate access revocation and matching public client IDs in both OAuth sections. Preserve unrelated grants and registered clients, require administrator/CSRF checks and translate the five new UI messages in all seven catalogs.
+
 (Martin Pihrt) - MCP OAuth registration capabilities (beta)<br/>
 Document MCP Server 1.1.8 automatic registration capabilities separately from administrator-approved token permissions. Keep Read selected by default, preserve explicit read-only requests and existing grants, and explain client-side cached scopes. Add the help sentence to all seven packaged catalogs.
 
