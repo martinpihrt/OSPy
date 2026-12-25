@@ -8,6 +8,8 @@ import api.v1
 import plugins
 
 urls = [
+    '/mcp_authorize', 'ospy.mcp_bridge.consent_page',
+    r'/\.well-known/oauth-(authorization-server|protected-resource)/(mcp(?:/oauth)?)', 'ospy.mcp_bridge.metadata_page',
     '/login', 'ospy.webpages.login_page',
     '/twofactor', 'ospy.webpages.twofactor_page',
     '/twofactor_qr', 'ospy.webpages.twofactor_qr_page',

@@ -174,6 +174,86 @@ def _mobile_api_snapshot(root, sources, snapshot_root):
     return result, sources
 
 
+def _check_mcp_database(connection):
+    """Verify the local credential store without exposing any credential values."""
+    if connection.execute("PRAGMA integrity_check").fetchone() != ("ok",):
+        raise BackupError(_("The MCP database failed its integrity check."))
+    connection.execute("SELECT id, name, token, permissions, enabled FROM clients LIMIT 0")
+    connection.execute("SELECT id, time, client, tool, outcome FROM audit LIMIT 0")
+
+
+def _mcp_database_snapshot(root, sources, snapshot_root):
+    """Replace the live MCP credential database and omit transient SQLite files."""
+    relative = "ospy/data/mcp/mcp.sqlite3"
+    source_path = os.path.join(root, *relative.split('/'))
+    result = {"included": False, "path": relative, "contains_credentials": False}
+    if not os.path.exists(source_path) and not os.path.islink(source_path):
+        return result, sources
+    if (os.path.islink(source_path) or os.path.islink(os.path.dirname(source_path)) or
+            not os.path.isfile(source_path)):
+        raise BackupError(_("The MCP database path is not a regular file."))
+    if not any(name == relative for name, _ in sources):
+        raise BackupError(_("The MCP database is missing from the backup sources."))
+    import sqlite3
+
+    snapshot_path = os.path.join(snapshot_root, "mcp.sqlite3")
+    source_connection = target_connection = None
+    deadline = time.monotonic() + 10
+    def progress(status, remaining, total):
+        if time.monotonic() > deadline:
+            raise BackupError(_("The MCP database backup timed out."))
+    try:
+        source_connection = sqlite3.connect(_readonly_sqlite_uri(source_path), uri=True, timeout=10)
+        target_connection = sqlite3.connect(snapshot_path)
+        source_connection.backup(target_connection, pages=128, progress=progress, sleep=0.05)
+        target_connection.commit()
+        _check_mcp_database(target_connection)
+    except sqlite3.Error as error:
+        raise BackupError(_("The MCP database could not be backed up safely.")) from error
+    finally:
+        if target_connection is not None:
+            target_connection.close()
+        if source_connection is not None:
+            source_connection.close()
+    os.chmod(snapshot_path, 0o600)
+    result.update(included=True, contains_credentials=True)
+    sidecars = {relative + suffix for suffix in ('-wal', '-shm', '-journal')}
+    sources = [(name, snapshot_path if name == relative else path)
+               for name, path in sources if name not in sidecars]
+    return result, sources
+
+
+def _validate_staged_mcp_database(staging, manifest):
+    """Check credential-bearing MCP data before it replaces the installed data."""
+    relative = "ospy/data/mcp/mcp.sqlite3"
+    metadata = manifest.get('mcp')
+    if metadata is not None:
+        if (not isinstance(metadata, dict) or not isinstance(metadata.get('included'), bool) or
+                metadata.get('path') != relative):
+            raise BackupError(_("The MCP backup manifest is invalid."))
+    path = os.path.join(staging, *relative.split('/'))
+    if not os.path.exists(path):
+        if metadata and metadata['included']:
+            raise BackupError(_("The MCP database is missing from the staged backup."))
+        return
+    if metadata and not metadata['included']:
+        raise BackupError(_("The MCP database does not match the backup manifest."))
+    import sqlite3
+
+    connection = None
+    try:
+        connection = sqlite3.connect(_readonly_sqlite_uri(path), uri=True)
+        _check_mcp_database(connection)
+    except sqlite3.Error as error:
+        raise BackupError(_("The staged MCP database is invalid.")) from error
+    finally:
+        if connection is not None:
+            connection.close()
+    os.chmod(os.path.dirname(path), 0o700)
+    os.chmod(path, 0o600)
+
+
+
 def _settings_storage_manifest(root, sources, snapshot_root):
     from ospy.settings_storage import sqlite_mirror_store
 
@@ -252,6 +332,9 @@ def create_system_backup(destination=None, root=None, reason="manual"):
                 mobile_api, sources = _mobile_api_snapshot(
                     root, sources, snapshot_root
                 )
+                mcp, sources = _mcp_database_snapshot(
+                    root, sources, snapshot_root
+                )
                 from ospy import version
                 manifest = {
                     "schema_version": SCHEMA_VERSION,
@@ -261,6 +344,7 @@ def create_system_backup(destination=None, root=None, reason="manual"):
                     "ospy_revision": version.revision,
                     "settings_storage": storage,
                     "mobile_api": mobile_api,
+                    "mcp": mcp,
                     "files": [],
                     "excludes": [
                         "SSL certificates", "plug-in code", "Python caches",
@@ -566,6 +650,7 @@ def stage_restore(path, staging_root=None, root=None):
                         shutil.copyfileobj(source, target)
         _validate_staged_settings_storage(staging, manifest)
         _validate_staged_mobile_api(staging, manifest)
+        _validate_staged_mcp_database(staging, manifest)
         return staging, manifest
     except Exception:
         shutil.rmtree(staging, ignore_errors=True)

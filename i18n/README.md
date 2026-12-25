@@ -162,3 +162,9 @@ martinpihrt@gmail.com
 Python files are parsed with Python tokenization. HTML templates are handled differently: the extractor searches only for `_('text')` / `_("text")` calls and ignores the rest of the HTML, CSS and JavaScript markup. This prevents normal HTML indentation, tags or `<style>` blocks from breaking POT generation, while translatable strings inside templates are still collected.
 
 After changing templates or Python code, always check that POT generation still works.
+
+## Catalog completion on 24 December 2026
+
+The template was refreshed from the current OSPy and all official plugin Python/template sources. Each of the seven locales (`en_US`, `cs_CZ`, `sk_SK`, `de_DE`, `pl_PL`, `ru_RU`, `sr_RS`) contains 8,283 current messages with no missing, fuzzy or duplicate current entries, and a compiled MO catalog. English uses an explicit identity PO catalog. Missing translations were machine-translated with Google Translate after explicit user approval; selected Czech/Slovak MCP wording and six older Slovak format-field errors were corrected manually. This is not a comprehensive linguistic review of every language or every live page. Existing completed translations were retained.
+
+For separate core/plugin checkouts, include the official plugin source tree in extraction in addition to the documented core inputs. Normalize occurrence paths to `plugins/...` before publishing. Protect formatting fields, markup, URLs, paths and technical identifiers while translating; verify restored fields and the compiled catalogs. `python -m unittest tests.test_packaged_translations tests.test_translation_status tests.test_help_docs -v` checks packaged coverage, MO loading, format fields and documentation. Translation caches and temporary generation scripts belong outside the application repository.

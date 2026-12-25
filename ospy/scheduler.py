@@ -246,7 +246,8 @@ def predicted_schedule(start_time, end_time):
                 'fixed': True,
                 'cut_off': 0,
                 'control_master': 0,
-                'manual': True,
+                # Safety-aware callers retain scheduler and rain blocks.
+                'manual': interval.get('manual', True),
                 'blocked': False,
                 'start': interval['start'],
                 'original_start': interval['start'],

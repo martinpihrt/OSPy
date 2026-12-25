@@ -9,6 +9,183 @@ set -Eeuo pipefail
 
 trap 'echo "OSPy installation failed on line ${LINENO}. Review the error above; an existing OSPy checkout was not deleted." >&2' ERR
 
+# BEGIN OSPY RUNTIME FUNCTIONS
+# Kept inside the downloaded script so old checkouts can also be migrated.
+prepare_ospy_runtime() {
+  local target="$1"
+  python_path="$target/.venv/bin/python"
+  echo "===== Preparing the OSPy virtual environment in $target/.venv ====="
+  python3 -m venv --system-site-packages "$target/.venv" || return 1
+  "$python_path" -m pip --version || return 1
+  "$python_path" - <<'PY_RUNTIME'
+import sys
+import sqlite3
+import cmarkgfm
+import holidays
+import PIL
+import qrcode
+import requests
+if sys.version_info < (3, 11, 2):
+    raise SystemExit('OSPy requires Python 3.11.2 or newer.')
+if sys.prefix == sys.base_prefix:
+    raise SystemExit('The OSPy service interpreter is not a virtual environment.')
+connection = sqlite3.connect(':memory:')
+try:
+    if connection.execute('PRAGMA integrity_check').fetchone() != ('ok',):
+        raise SystemExit('Python SQLite integrity check failed.')
+finally:
+    connection.close()
+print('Verified OSPy runtime:', sys.executable)
+PY_RUNTIME
+}
+
+verify_ospy_service() {
+  local expected_pid current_pid attempt
+  expected_pid="$(systemctl show --property=MainPID --value ospy.service)" || return 1
+  [ -n "$expected_pid" ] && [ "$expected_pid" != 0 ] || return 1
+  # A single is-active immediately after restart also accepts crashing services.
+  for attempt in {1..10}; do
+    sleep 1
+    systemctl is-active --quiet ospy.service || return 1
+    current_pid="$(systemctl show --property=MainPID --value ospy.service)" || return 1
+    [ "$current_pid" = "$expected_pid" ] || return 1
+  done
+}
+
+install_ospy_runtime_service() (
+  set -Eeuo pipefail
+  local target="$1" service_template="$1/service/ospy.service"
+  case "$target" in
+    *[!a-zA-Z0-9_./-]*|[!/]*) echo "This OSPy directory requires manual systemd path escaping." >&2; return 1 ;;
+  esac
+  local service_root="/etc/systemd/system"
+  local unit="$service_root/ospy.service"
+  local dropin_dir="$service_root/ospy.service.d"
+  local dropin="$dropin_dir/90-ospy-python.conf"
+  local previous_fragment previous_directory previous_user backup
+  local was_active=false had_dropin=false added_unit=false changed=false committed=false
+  previous_fragment="$(systemctl show --property=FragmentPath --value ospy.service 2>/dev/null || true)"
+  if [ -n "$previous_fragment" ]; then
+    previous_directory="$(systemctl show --property=WorkingDirectory --value ospy.service)"
+    previous_user="$(systemctl show --property=User --value ospy.service)"
+    if [ "$previous_directory" != "$target" ]; then
+      echo "ospy.service belongs to another installation ($previous_directory). Nothing was switched." >&2
+      return 1
+    fi
+    if [ -n "$previous_user" ] && [ "$previous_user" != root ]; then
+      echo "The existing OSPy service has a custom User. Review its runtime permissions manually." >&2
+      return 1
+    fi
+  elif [ -e "$unit" ] || [ -L "$unit" ]; then
+    echo "An unloaded or masked OSPy unit exists. Review it before changing the service." >&2
+    return 1
+  fi
+  systemctl is-active --quiet ospy.service && was_active=true
+  backup="$(mktemp -d)"
+  cleanup_runtime_service() {
+    local failed=0
+    if [ "$changed" = true ] && [ "$committed" != true ]; then
+      echo "===== Restoring the previous OSPy service configuration =====" >&2
+      systemctl stop ospy.service || failed=1
+      if [ "$had_dropin" = true ]; then
+        cp -p -- "$backup/runtime.conf" "$dropin" || failed=1
+      else
+        rm -f -- "$dropin" || failed=1
+      fi
+      if [ "$added_unit" = true ]; then
+        systemctl disable ospy.service || failed=1
+        rm -f -- "$unit" || failed=1
+      fi
+      systemctl daemon-reload || failed=1
+      if [ "$was_active" = true ]; then
+        systemctl start ospy.service || failed=1
+        systemctl is-active --quiet ospy.service || failed=1
+      fi
+      if [ "$failed" = 0 ]; then
+        echo "Previous OSPy service configuration and running/stopped state restored." >&2
+      else
+        echo "Automatic service recovery failed. Inspect systemctl status/journalctl before continuing." >&2
+      fi
+    fi
+    if [ "$failed" = 0 ]; then
+      rm -rf -- "$backup"
+    else
+      echo "Recovery copy retained at $backup" >&2
+    fi
+  }
+  trap cleanup_runtime_service EXIT
+  trap 'exit 130' INT
+  trap 'exit 143' TERM
+  if [ -e "$dropin" ] || [ -L "$dropin" ]; then
+    [ -f "$dropin" ] && [ ! -L "$dropin" ] || return 1
+    cp -p -- "$dropin" "$backup/runtime.conf"
+    had_dropin=true
+  fi
+  if [ -z "$previous_fragment" ]; then
+    [ -f "$service_template" ] || { echo "OSPy service template was not found: $service_template" >&2; return 1; }
+    sed -e "s|{{OSPY_DIR}}|$target|g" -e "s|{{PYTHON}}|$python_path|g" \
+      "$service_template" > "$backup/ospy.service"
+    changed=true
+    added_unit=true
+    install -m 0644 "$backup/ospy.service" "$unit"
+  fi
+  # Existing unit files, environment, restart policy and unrelated drop-ins stay intact.
+  mkdir -p -- "$dropin_dir"
+  printf '[Service]\nExecStart=\nExecStart=%s -u %s/run.py\n' "$python_path" "$target" > "$backup/new-runtime.conf"
+  changed=true
+  install -m 0644 "$backup/new-runtime.conf" "$dropin"
+  systemctl daemon-reload
+  if ! systemctl show --property=ExecStart --value ospy.service | grep -Fq "path=$python_path ;"; then
+    echo "Another systemd setting overrides the selected OSPy interpreter. Review service drop-ins." >&2
+    return 1
+  fi
+  if [ "$added_unit" = true ]; then
+    systemctl enable ospy.service
+  fi
+  if ! systemctl restart ospy.service; then
+    journalctl -u ospy.service -n 40 --no-pager >&2 || true
+    return 1
+  fi
+  if ! verify_ospy_service; then
+    echo "OSPy did not remain active with a stable process. Recent service output:" >&2
+    journalctl -u ospy.service -n 40 --no-pager >&2 || true
+    return 1
+  fi
+  committed=true
+  echo "OSPy is running with $python_path. Existing settings and plugins were retained."
+)
+
+install_runtime_packages() {
+  apt-get update || return 1
+  apt-get install -y python3-venv python3-cmarkgfm python3-holidays \
+    python3-pil python3-qrcode python3-requests || return 1
+}
+
+migrate_existing_ospy_runtime() {
+  local target
+  target="$(systemctl show --property=WorkingDirectory --value ospy.service 2>/dev/null || true)"
+  if [ -z "$target" ] || [ ! -f "$target/run.py" ] || [ ! -d "$target/ospy" ]; then
+    echo "No existing native OSPy service with a valid WorkingDirectory was found." >&2
+    return 1
+  fi
+  case "$target" in
+    /*) ;;
+    *) echo "The OSPy directory must be absolute." >&2; return 1 ;;
+  esac
+  case "$target" in
+    *[!a-zA-Z0-9_./-]*) echo "This OSPy directory requires manual systemd path escaping." >&2; return 1 ;;
+  esac
+  if ! whiptail --title "OSPy virtual environment" --yesno \
+    "Prepare or repair $target/.venv and switch the existing OSPy service to it?\n\nSettings, plugin files, Git branch, login and tunnels are kept. System Python libraries remain visible. OSPy will restart briefly after verification; run this outside irrigation. Failed startup restores the previous service configuration. Plugin dependencies can then be installed from their own pages." 19 78; then
+    echo "Runtime migration cancelled. The existing service was not changed."
+    return 0
+  fi
+  install_runtime_packages
+  prepare_ospy_runtime "$target"
+  install_ospy_runtime_service "$target"
+}
+# END OSPY RUNTIME FUNCTIONS
+
 if [ "$(id -u)" -ne 0 ]; then
   echo "Run this script as root: sudo bash ospy_setup.sh" >&2
   exit 1
@@ -23,8 +200,8 @@ done
 
 python3 - <<'PY'
 import sys
-if sys.version_info < (3, 11):
-    raise SystemExit("OSPy requires Python 3.11 or newer for this installation procedure.")
+if sys.version_info < (3, 11, 2):
+    raise SystemExit("OSPy requires Python 3.11.2 or newer for this installation procedure.")
 if sys.version_info >= (3, 15):
     print("Warning: this Python version is newer than the versions currently tested by OSPy.")
 PY
@@ -99,6 +276,7 @@ uninstall_ospy() {
     systemctl stop ospy.service || true
     systemctl disable ospy.service || true
     rm -f -- /etc/systemd/system/ospy.service
+    rm -f -- /etc/systemd/system/ospy.service.d/90-ospy-python.conf
     systemctl daemon-reload
   elif [ -n "$unit_contents" ]; then
     echo "The installed ospy.service does not belong to $target, so it was left unchanged."
@@ -119,8 +297,9 @@ uninstall_ospy() {
 }
 
 if ! installer_action=$(whiptail --title "OSPy setup" --menu \
-  "Choose what to do." 13 72 2 \
+  "Choose what to do." 15 78 3 \
   "install" "Install or manage OSPy" \
+  "runtime" "Prepare or repair the existing OSPy virtual environment" \
   "uninstall" "Stop, disable and remove an OSPy installation" \
   3>&1 1>&2 2>&3); then
   echo "Installation was cancelled before any OSPy files were changed."
@@ -129,6 +308,11 @@ fi
 
 if [ "$installer_action" = "uninstall" ]; then
   uninstall_ospy
+fi
+
+if [ "$installer_action" = "runtime" ]; then
+  migrate_existing_ospy_runtime
+  exit 0
 fi
 
 do_upd_sys=false
@@ -438,6 +622,7 @@ apt-get install -y \
   ca-certificates \
   git \
   python3 \
+  python3-venv \
   python3-cmarkgfm \
   python3-holidays \
   python3-pil \
@@ -513,7 +698,7 @@ if [ ! -f "$service_template" ]; then
 fi
 
 echo "===== Installing the OSPy systemd service ====="
-python_path="$(command -v python3)"
+prepare_ospy_runtime "$ospy_dir"
 
 if [ "$install_without_password" = true ]; then
   echo "===== Configuring OSPy for trusted-LAN access without a password ====="
@@ -530,27 +715,7 @@ PY
   )
 fi
 
-service_file="$(mktemp)"
-cleanup() {
-  rm -f -- "$service_file"
-}
-trap cleanup EXIT
-
-sed \
-  -e "s|{{OSPY_DIR}}|$ospy_dir|g" \
-  -e "s|{{PYTHON}}|$python_path|g" \
-  "$service_template" > "$service_file"
-
-install -m 0644 "$service_file" /etc/systemd/system/ospy.service
-systemctl daemon-reload
-systemctl enable ospy.service
-systemctl restart ospy.service
-
-if ! systemctl is-active --quiet ospy.service; then
-  echo "OSPy did not start. Recent service output:" >&2
-  journalctl -u ospy.service -n 40 --no-pager >&2 || true
-  exit 1
-fi
+install_ospy_runtime_service "$ospy_dir"
 
 install_cloudflared() {
   echo "===== Installing Cloudflare cloudflared ====="

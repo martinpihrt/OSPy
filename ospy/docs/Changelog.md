@@ -4,6 +4,34 @@ OSPy Changelog
 Older changelog entries are archived in [Changelog old to 2026-07-02.md](https://github.com/martinpihrt/OSPy/blob/master/ospy/docs/Changelog_old_to_2026-07-02.md).<br/>
 OSPy mobile application for remote monitoring and control of OSPy irrigation systems [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile).<br/>
 
+December 25 2026
+----------------
+(Martin Pihrt) - OSPy 3.0.378 stable release<br/>
+Promote the validated OSPy and official plugin beta branches to stable. The optional MCP Server 1.1.6 connects AI clients such as Codex and ChatGPT to authenticated OSPy diagnostics, cached readings from all 66 plugins and explicitly permitted scheduler-aware irrigation operations. ChatGPT uses administrator-approved OAuth and Codex can retain individual Bearer tokens. Independent read, control and configure permissions, token revocation and verified credential backups remain enforced. The generic snapshot also supplies cached readings to clients with an older tool list, including individually validated DS18B20 channels. This release includes installer-owned Python environments, corrected MCP help/PDF rendering, refreshed language catalogs and the mobile-session recovery improvements since 3.0.376. Linux System Updater provides scheduled or manual operating-system package updates and now exposes its cached state through MCP. The setup Wizard remains planned for a later version and is not included.
+
+- MCP help and integrated command reference<br/>
+Render Markdown as document content without evaluating shell variables or regex dollar signs as web.py template code. The MCP help article and PDF now load correctly. Documented all 67 plugin read commands and 18 core commands with permissions and arguments.
+
+- CI regression checks<br/>
+Aligned the required Python matrix test and test documentation with the existing Python 3.11/3.15 workflow.
+
+December 24 2026
+----------------
+(Martin Pihrt) - Optional MCP OAuth integration<br/>
+Added fixed public discovery and consent routes for the optional MCP plugin and a local return to explicit consent after the existing administrator login. The plugin owns OAuth credentials and authorization. Updated the MCP guide and all seven PO/MO language catalogs with the shared POT.
+- MCP test ownership<br/>
+Moved the complete MCP plugin integration suite into OSPy-plugins, including help navigation and footer tests. Plugin CI runs the cases in an isolated process against the selected OSPy checkout. OSPy retains tests of its own scheduler, Run-Once and backup implementation.
+- MCP Home status<br/>
+Documented MCP Server 1.0.3 footer visibility and the standard settings-link button. Added integration tests for footer updates, removal, unrelated plugin preservation, listener continuity and saved visibility across the normal plugin lifecycle.
+- Language catalogs and MCP documentation<br/>
+Refreshed the shared template and completed all seven language catalogs, compiled their MO files and corrected six older Slovak formatting-field errors. Added packaged catalog coverage/format validation and MCP Server to every localized Web Interface Guide extension list. Missing translations use user-approved machine translation with selected Czech/Slovak wording reviewed manually.
+- Python service environment<br/>
+The installer now creates or reuses a verified Python 3.11.2+ virtual environment with access to distribution libraries. Added a runtime-only migration menu for existing native systemd installations, preserving the checkout, settings, login and tunnels. Existing units and unrelated drop-ins are retained. Failed startup restores the prior service configuration and running/stopped state. Added executable Bash regression tests for preparation, migration, repeated runs, conflicts, startup failures and recovery.
+- MCP administrator page<br/>
+Updated the operator guide for the MCP Server 1.0.1 interface and live dependency installation. Added actual nested web-route tests for correct redirects after client/token actions and settings, CSRF-protected background installation and sanitized status responses.
+- MCP integration<br/>
+Added an opt-in safety-aware Run-Once mode for the optional MCP Server plugin. The native scheduler carries the request's manual/automatic flag so configured scheduler and rain blocks remain effective. Existing callers retain legacy manual behavior. Added per-station cancellation and synchronized Run-Once snapshots, regression tests and a detailed MCP user guide. System backups now include an integrity-checked online SQLite snapshot of MCP clients, permissions and audit under ospy/data/mcp, with validation before restoration.
+
 December 16 2026
 ----------------
 (Martin Pihrt)<br>

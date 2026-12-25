@@ -9,6 +9,9 @@ python3 -m unittest discover -s tests -v
 
 The suite checks:
 
+* executable isolated Bash scenarios for fresh virtual-environment preparation, existing service migration, repeat runs, custom configuration, restart loops and recovery without real apt/service changes;
+* packaged PO/MO coverage across all seven languages, no fuzzy current messages and preserved formatting fields;
+* MCP entries and runtime migration guidance in every localized Web Interface Guide;
 * clean-installer Bash syntax, stable-branch checkout, preservation of existing installations, trusted Debian dependency sources, use of the versioned systemd template, service start verification and bounded restart behavior;
 * installer remote-access selection and safety for **Local network only**, **Cloudflare Tunnel**, **Cloudflare Quick Tunnel**, **Tailscale Serve** and **Tailscale Funnel**, including automatic local HTTP/HTTPS origin detection, Quick Tunnel `--no-tls-verify` for local HTTPS, private/public mode distinction, managed public-hostname validation, Cloudflare token handling, official tunnel installation sources, systemd startup, and protection of existing Cloudflare/Tailscale configuration;
 * remote-access documentation consistency between `ospy_setup.sh` and `ospy/docs/Clean_installation.md`, including HTTPS termination, domain requirements, temporary Quick Tunnel behavior, Cloudflare Access guidance, Tailscale Serve/Funnel commands and the remote-mode selection guide;
@@ -67,4 +70,4 @@ OSPY_PLUGIN_ROOTS=/path/to/OSPy-plugins/plugins python3 -m unittest discover -s 
 
 Multiple plug-in roots can be separated with the operating system path separator (`:` on Linux, `;` on Windows).
 
-GitHub Actions runs the same suite automatically for pushes and pull requests to the `beta` and `master` branches. Every change must pass on Python 3.11, the Raspberry Pi OS Bookworm baseline, and Python 3.14, the latest stable feature release. The workflow checks out the official OSPy-plugins repository and can also be started manually from the repository **Actions** page. It does not connect to a running OSPy installation, Cloudflare, Tailscale or irrigation hardware.
+GitHub Actions runs the same suite automatically for pushes and pull requests to the `beta` and `master` branches. Every change must pass on Python 3.11, the Raspberry Pi OS Bookworm baseline, and Python 3.15, the newer feature release selected in the CI matrix. The workflow checks out the official OSPy-plugins repository and can also be started manually from the repository **Actions** page. It does not connect to a running OSPy installation, Cloudflare, Tailscale or irrigation hardware.

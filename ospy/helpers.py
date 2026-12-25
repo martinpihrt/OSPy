@@ -1189,10 +1189,9 @@ def get_help_file(id):
 
 def gfm_str_to_html(input):
     import cmarkgfm
-    converted = cmarkgfm.markdown_to_html(input)
-
-    import web
-    return web.template.Template(converted, globals=template_globals())()
+    # Documentation is content, never executable web.py template code.
+    # Shell variables and regular-expression dollar signs must remain literal.
+    return cmarkgfm.markdown_to_html(input)
 
 
 def ASCI_convert(name):

@@ -13,7 +13,7 @@ class ContinuousIntegrationWorkflowTests(unittest.TestCase):
 
     def test_supported_and_latest_python_versions_are_required(self):
         self.assertIn('          - "3.11"', self.workflow)
-        self.assertIn('          - "3.14"', self.workflow)
+        self.assertIn('          - "3.15"', self.workflow)
         self.assertIn("fail-fast: false", self.workflow)
         self.assertIn("name: Python ${{ matrix.python-version }}", self.workflow)
         self.assertIn("python-version: ${{ matrix.python-version }}", self.workflow)
