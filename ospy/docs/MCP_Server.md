@@ -125,7 +125,7 @@ Clients obtain current tool names, descriptions and parameter schemas automatica
 | `ospy__sensors` | Read sensor values |
 | `ospy__settings` | Read supported non-secret settings |
 | `ospy__plugins` | Read installed plugin versions and running state |
-| `ospy__plugin_snapshot` | Read health and declared provider information for a running plugin |
+| `ospy__plugin_snapshot` | Read health, registered cached plugin readings and declared provider information |
 | `ospy__diagnostics` | Inspect core component health |
 | `ospy__logs` | Read recent run or event records |
 | `ospy__station_start` | Submit a bounded station request using `station` and `seconds` |
@@ -322,7 +322,7 @@ Examples: `air_temp_humi__ds18b20 {}`, `shelly_cloud_integrator__status {}`, `cu
 | `ospy__sensors` | `read` | {} | Read sensor values using the OSPy sensor serializer. |
 | `ospy__settings` | `read` | {} | Read supported non-secret OSPy settings. |
 | `ospy__plugins` | `read` | {} | Read installed plugin versions and running state. |
-| `ospy__plugin_snapshot` | `read` | `plugin` | Read health and optional provider data of a running plugin. |
+| `ospy__plugin_snapshot` | `read` | `plugin` | Read health, registered cached read data and optional provider data of a running plugin. |
 | `ospy__system` | `read` | {} | Read OSPy, MCP plugin and Python versions. |
 | `ospy__diagnostics` | `read` | {} | Read core component health. |
 | `ospy__logs` | `read` | `kind`, `limit` | Read recent run or event records; credentials are redacted. |
@@ -335,3 +335,9 @@ Examples: `air_temp_humi__ds18b20 {}`, `shelly_cloud_integrator__status {}`, `cu
 | `ospy__backup_create` | `configure` | {} | Create a local OSPy configuration backup; never returns archive contents or credentials. |
 
 Station and program indices are zero-based. `schedule` accepts optional `hours` (1–48, default 24) and `limit`; `logs` accepts optional `kind` (`runs` or `events`, default `runs`) and `limit`. Limits are enforced by the advertised MCP JSON schemas. `plugin_snapshot` requires the plugin ID string. `station_start` requires `station` and `seconds` and also respects the administrator duration limit and OSPy safety conditions. Program/settings edits use the schemas advertised by discovery and should follow a fresh read of their native definitions. The newly integrated plugin commands add no control/configuration capabilities.
+
+### Existing clients that expose only core tools
+
+MCP Server 1.1.6 also returns the plugin's registered cached status through `ospy__plugin_snapshot`, using arguments such as `{"plugin":"air_temp_humi"}`. This allows an existing connection to read plugin values even when its client still exposes only the original core tools. `read_data` contains the same result as the plugin's explicit read-only status command; `read_status` is `ok`, `not_registered` or `error`, and `read_tools` lists its active registered read commands. Air Temperature and Humidity Monitor includes DHT and all six DS channel entries in `read_data.readings`, with enabled flags, values, units, timestamps and validity. Refreshing the client tool list remains useful for calling the separate plugin commands directly.
+
+`provider_status: not_supported` means only that the plugin has no separate OSPy provider contract. It does not mean that cached MCP readings are unavailable: inspect `read_status` and `read_data` independently. Only the running owner's registered `read` status is called; control/configuration tools, arbitrary module attributes, settings and hardware reads are not exported. A reader failure preserves independent health/provider results without exposing exception text. If `read_status` is `not_registered`, confirm that the matching updated plugin is running and has registered its read tool.
