@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 25 2026
 ----------------
+(Martin Pihrt) - OSPy 3.0.378 stable release<br/>
+Promote the validated OSPy and official plugin beta branches to stable. The optional MCP Server 1.1.6 connects AI clients such as Codex and ChatGPT to authenticated OSPy diagnostics, cached readings from all 66 plugins and explicitly permitted scheduler-aware irrigation operations. ChatGPT uses administrator-approved OAuth and Codex can retain individual Bearer tokens. Independent read, control and configure permissions, token revocation and verified credential backups remain enforced. The generic snapshot also supplies cached readings to clients with an older tool list, including individually validated DS18B20 channels. This release includes installer-owned Python environments, corrected MCP help/PDF rendering, refreshed language catalogs and the mobile-session recovery improvements since 3.0.376. The setup Wizard remains planned for a later version and is not included.
+
 - MCP help and integrated command reference<br/>
 Render Markdown as document content without evaluating shell variables or regex dollar signs as web.py template code. The MCP help article and PDF now load correctly. Documented all 67 plugin read commands and 18 core commands with permissions and arguments.
 
