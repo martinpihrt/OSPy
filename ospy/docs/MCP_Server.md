@@ -89,7 +89,7 @@ codex mcp list
 
 Open `/mcp` in Codex and first request `ospy__system` and `ospy__status`. Then read stations, programs, sensor values and recent logs. Confirm that the token belongs to the intended OSPy installation before granting more permissions. A successful configuration listing alone does not establish that the real endpoint is reachable.
 
-Other native clients must support Streamable HTTP and a custom Bearer header. The plugin does not provide OAuth discovery. A Cloudflare Access login gate or another additional authentication layer requires corresponding support in the client.
+Other clients must support Streamable HTTP and either a custom Bearer header or the optional OAuth flow described below. A Cloudflare Access login gate or another additional authentication layer requires corresponding support in the client.
 
 ## HTTPS proxy and VPN setup
 
