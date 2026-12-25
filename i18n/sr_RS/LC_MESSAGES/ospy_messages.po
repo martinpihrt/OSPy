@@ -46003,3 +46003,532 @@ msgstr ""
 
 #~ msgid "Server rejected report: %s"
 #~ msgstr "Извештај о одбијеном серверу: %s"
+
+#: ospy/wizard.py:90
+msgid "Remote access and domain"
+msgstr "Даљински приступ и домен"
+
+#: ospy/wizard.py:90
+msgid ""
+"Connect OSPy through Cloudflare Tunnel and review DNS at WEDOS or another "
+"registrar."
+msgstr ""
+"Повежите OSPy преко Cloudflare Tunnel и прегледајте DNS на WEDOS или другом "
+"регистратору."
+
+#: ospy/wizard.py:91
+msgid "OSPy in ChatGPT"
+msgstr "OSPy у ChatGPT"
+
+#: ospy/wizard.py:91
+msgid "Connect ChatGPT with OAuth and start by reading OSPy state."
+msgstr "Повежите ChatGPT са OAuth и почните читањем стања OSPy."
+
+#: ospy/wizard.py:92
+msgid "OSPy in Codex"
+msgstr "OSPy у Codex"
+
+#: ospy/wizard.py:92
+msgid "Connect Codex with an individual token and read current sensor values."
+msgstr ""
+"Повежите Codex са појединачним токеном и прочитајте тренутне вредности "
+"сензора."
+
+#: ospy/wizard.py:93
+msgid "Connect local or cloud Shelly devices and check their readings."
+msgstr ""
+"Повежите локалне или клауд уређаје Shelly и проверите њихова очитавања."
+
+#: ospy/wizard.py:98
+msgid "Secure OSPy"
+msgstr "Заштита OSPy"
+
+#: ospy/wizard.py:99
+msgid ""
+"Open Options, set your administrator password and finish the first-login "
+"setup before enabling remote access."
+msgstr ""
+"Отворите Опције, поставите администраторску лозинку и завршите подешавање "
+"првог пријављивања пре него што омогућите даљински приступ."
+
+#: ospy/wizard.py:100
+msgid ""
+"Keep password protection enabled. Account security lets you add two-factor "
+"authentication."
+msgstr ""
+"Оставите укључену заштиту лозинком. Безбедност налога вам омогућава да "
+"додате двофакторску аутентификацију."
+
+#: ospy/wizard.py:101
+msgid "Check that OSPy asks you to sign in in a private browser window."
+msgstr ""
+"Проверите да ли OSPy од вас тражи да се пријавите у приватном прозору "
+"прегледача."
+
+#: ospy/wizard.py:102
+msgid "Domain and DNS"
+msgstr "Домен и DNS"
+
+#: ospy/wizard.py:103
+msgid ""
+"Add your domain to Cloudflare and first copy all existing DNS records, "
+"including mail records."
+msgstr ""
+"Додајте свој домен у Cloudflare и прво копирајте све постојеће DNS записе, "
+"укључујући записе поште."
+
+#: ospy/wizard.py:104
+msgid ""
+"At WEDOS or your registrar, use the nameservers assigned to this domain by "
+"Cloudflare. Review DNSSEC with both providers before changing nameservers; "
+"wait until Cloudflare reports the domain active."
+msgstr ""
+"На WEDOS или код вашег регистратора, користите сервере имена које је овом "
+"домену доделио Cloudflare. Прегледајте DNSSEC са оба провајдера пре него што"
+" промените сервере имена; сачекајте док Cloudflare не пријави да је домен "
+"активан."
+
+#: ospy/wizard.py:105
+msgid ""
+"Confirm the domain and existing web and mail services still work. OSPy "
+"cannot verify your registrar account."
+msgstr ""
+"Потврдите домен и постојеће веб и услуге поште и даље раде. OSPy не може да "
+"потврди ваш налог регистратора."
+
+#: ospy/wizard.py:106
+msgid "Registrar instructions"
+msgstr "Упутства за регистар"
+
+#: ospy/wizard.py:108
+msgid ""
+"Create a managed tunnel in Cloudflare, install its connector on the OSPy "
+"computer and publish your chosen hostname to the local OSPy web service."
+msgstr ""
+"Направите управљани тунел у Cloudflare, инсталирајте његов конектор на "
+"рачунар OSPy и објавите изабрано име хоста на локалном OSPy веб сервису."
+
+#: ospy/wizard.py:109
+msgid ""
+"Use the actual OSPy web port from Options. With the default setup on the "
+"same computer, the service is http://127.0.0.1:8080. Keep tunnel credentials"
+" private."
+msgstr ""
+"Користите стварни веб порт OSPy из Опције. Са подразумеваним подешавањем на "
+"истом рачунару, услуга је http://127.0.0.1:8080. Чувајте акредитиве тунела "
+"приватним."
+
+#: ospy/wizard.py:110
+msgid ""
+"Check the connector is connected and your hostname opens OSPy. A temporary "
+"Quick Tunnel address is not a permanent domain."
+msgstr ""
+"Проверите да ли је конектор повезан и да се ваше име хоста отвара OSPy. "
+"Привремена Quick Tunnel адреса није стални домен."
+
+#: ospy/wizard.py:111
+msgid "Cloudflare instructions"
+msgstr "Cloudflare упутства"
+
+#: ospy/wizard.py:112
+msgid "Check remote access"
+msgstr "Проверите даљински приступ"
+
+#: ospy/wizard.py:113
+msgid ""
+"Open the public HTTPS address from a different network, sign in and compare "
+"the installation name with this OSPy."
+msgstr ""
+"Отворите јавну HTTPS адресу са друге мреже, пријавите се и упоредите име "
+"инсталације са овим OSPy."
+
+#: ospy/wizard.py:114
+msgid ""
+"Confirm remote sign-in yourself. A detected local tunnel does not prove "
+"public reachability."
+msgstr ""
+"Сами потврдите даљинско пријављивање. Откривени локални тунел не доказује "
+"доступност јавности."
+
+#: ospy/wizard.py:115
+msgid "Prepare MCP Server"
+msgstr "Припреми MCP Server"
+
+#: ospy/wizard.py:116
+msgid ""
+"Install and enable MCP Server in Manage plug-ins. Open its settings, install"
+" missing dependencies and create access with read permission first."
+msgstr ""
+"Инсталирајте и омогућите MCP Server у Управљање додацима. Отворите његова "
+"подешавања, инсталирајте недостајуће зависности и прво креирајте приступ са "
+"дозволом за читање."
+
+#: ospy/wizard.py:117
+msgid ""
+"For ChatGPT enable OAuth and set the canonical public HTTPS address ending "
+"in /mcp. For Codex create an individual Bearer token. Copy credentials only "
+"into the intended client."
+msgstr ""
+"За ChatGPT омогућите OAuth и поставите канонску јавну HTTPS адресу која се "
+"завршава на /mcp. За Codex креирајте појединачни токен Bearer. Копирајте "
+"акредитиве само у жељеног клијента."
+
+#: ospy/wizard.py:118
+msgid ""
+"Check the listener is running. Keep control and configure permissions off "
+"until you intentionally need them."
+msgstr ""
+"Проверите да ли MCP сервер ради. Оставите дозволе control и configure "
+"искључене док вам свесно не затребају."
+
+#: ospy/wizard.py:119
+msgid "MCP Server settings"
+msgstr "MCP Server подешавања"
+
+#: ospy/wizard.py:120
+msgid "Route MCP and OAuth"
+msgstr "Рута MCP и OAuth"
+
+#: ospy/wizard.py:121
+msgid ""
+"Use your existing public HTTPS hostname. Route /mcp and its complete subtree"
+" to the MCP listener; keep OSPy login, consent and discovery on the web "
+"service."
+msgstr ""
+"Користите своје постојеће јавно HTTPS име хоста. Рутирати /mcp и његово "
+"комплетно подстабло до MCP слушаоца; задржати OSPy пријаву, сагласност и "
+"откриће на веб услузи."
+
+#: ospy/wizard.py:122
+msgid ""
+"For Cloudflare put the MCP path rule before the general web rule. Use the "
+"actual configured ports. Follow the MCP guide for the exact path and proxy "
+"configuration."
+msgstr ""
+"За Cloudflare ставите правило путање MCP испред општег веб правила. "
+"Користите стварно конфигурисане портове. Пратите MCP водич за тачну путању и"
+" конфигурацију проксија."
+
+#: ospy/wizard.py:123
+msgid ""
+"Check that unauthenticated MCP access returns 401, discovery returns "
+"metadata and OSPy login opens normally. OSPy cannot inspect proxy rules in "
+"your Cloudflare account."
+msgstr ""
+"Проверите да ли се неауторизовани приступ MCP враћа 401, откривање враћа "
+"метаподатке и OSPy пријављивање се отвара нормално. OSPy не може да прегледа"
+" правила проксија на вашем Cloudflare налогу."
+
+#: ospy/wizard.py:124 ospy/wizard.py:134
+msgid "MCP connection guide"
+msgstr "MCP водич за повезивање"
+
+#: ospy/wizard.py:125
+msgid "Connect ChatGPT"
+msgstr "Повежи ChatGPT"
+
+#: ospy/wizard.py:126
+msgid ""
+"Open ChatGPT on the web and add a custom MCP connection with your public "
+"HTTPS /mcp address and OAuth. Availability depends on your account and "
+"workspace policy."
+msgstr ""
+"Отворите ChatGPT на вебу и додајте прилагођену MCP везу са својом јавном "
+"HTTPS /mcp адресом и OAuth. Доступност зависи од смерница вашег налога и "
+"радног простора."
+
+#: ospy/wizard.py:127
+msgid ""
+"Sign in to this OSPy in the authorization window, review the requested "
+"permissions and approve read access. Select the connection in your "
+"conversation."
+msgstr ""
+"Пријавите се на овај OSPy у прозору за ауторизацију, прегледајте тражене "
+"дозволе и одобрите приступ за читање. Изаберите везу у свом разговору."
+
+#: ospy/wizard.py:128
+msgid ""
+"If this connection already exists, use it and review its permissions instead"
+" of creating another one."
+msgstr ""
+"Ако ова веза већ постоји, користите је и прегледајте њене дозволе уместо да "
+"креирате другу."
+
+#: ospy/wizard.py:129
+msgid "ChatGPT connection instructions"
+msgstr "ChatGPT упутства за повезивање"
+
+#: ospy/wizard.py:130
+msgid "Connect Codex"
+msgstr "Повежи Codex"
+
+#: ospy/wizard.py:131
+msgid ""
+"Add the OSPy Streamable HTTP endpoint to Codex MCP settings. Store the "
+"individual Bearer token in the configured environment variable, not in this "
+"guide or a screenshot."
+msgstr ""
+"Додајте крајњу тачку OSPy Streamable HTTP у подешавања Codex MCP. Чувајте "
+"појединачни токен Bearer у конфигурисаној променљивој окружења, а не у овом "
+"водичу или снимку екрана."
+
+#: ospy/wizard.py:132
+msgid ""
+"Use your existing connection if present. The MCP connection guide contains "
+"the exact client configuration."
+msgstr ""
+"Користите своју постојећу везу ако постоји. Водич за повезивање MCP садржи "
+"тачну конфигурацију клијента."
+
+#: ospy/wizard.py:133
+msgid "Confirm Codex connects to this installation with read access."
+msgstr ""
+"Потврдите да се Codex повезује на ову инсталацију са приступом за читање."
+
+#: ospy/wizard.py:135
+msgid "Read OSPy with your assistant"
+msgstr "Прочитајте OSPy са својим помоћником"
+
+#: ospy/wizard.py:136
+msgid ""
+"Ask the assistant to read the installation name, irrigation state and sensor"
+" values with timestamps. Compare them with OSPy in your browser."
+msgstr ""
+"Замолите помоћника да прочита назив инсталације, стање наводњавања и "
+"вредности сензора са временским ознакама. Упоредите их са OSPy у свом "
+"претраживачу."
+
+#: ospy/wizard.py:137
+msgid ""
+"Confirm values belong to this installation. Missing or stale measurements "
+"must remain unavailable; do not test irrigation control as part of this "
+"guide."
+msgstr ""
+"Потврдите да вредности припадају овој инсталацији. Недостајућа или застарела"
+" мерења морају остати недоступна; немојте тестирати контролу наводњавања као"
+" део овог водича."
+
+#: ospy/wizard.py:139
+msgid "Prepare Shelly integration"
+msgstr "Припремите Shelly интеграцију"
+
+#: ospy/wizard.py:140
+msgid ""
+"Install and enable Shelly Cloud Integration in Manage plug-ins, then open "
+"its device settings. Choose local access or Shelly Cloud for each device."
+msgstr ""
+"Инсталирајте и омогућите Shelly Cloud Integration у Управљање додацима, а "
+"затим отворите подешавања уређаја. Изаберите локални приступ или Shelly "
+"Цлоуд за сваки уређај."
+
+#: ospy/wizard.py:141
+msgid ""
+"Check the integration is enabled. Local access needs a reachable device "
+"address; cloud access needs the correct account server and authorization "
+"key."
+msgstr ""
+"Проверите да ли је интеграција омогућена. За локални приступ потребна је "
+"доступна адреса уређаја; за приступ облаку је потребан исправан сервер "
+"налога и кључ за ауторизацију."
+
+#: ospy/wizard.py:142 ospy/wizard.py:208 ospy/wizard.py:210
+msgid "Manage plug-ins"
+msgstr "Управљајте додацима"
+
+#: ospy/wizard.py:143
+msgid "Add Shelly devices"
+msgstr "Додајте Shelly уређаја"
+
+#: ospy/wizard.py:144
+msgid ""
+"In Shelly integration add your device type and local address or cloud device"
+" ID. For cloud access obtain the server and authorization key from your "
+"Shelly account; keep the key private."
+msgstr ""
+"У интеграцији Shelly додајте тип свог уређаја и локалну адресу или ИД "
+"уређаја у облаку. За приступ облаку набавите сервер и кључ за ауторизацију "
+"са свог Shelly налога; држати кључ приватним."
+
+#: ospy/wizard.py:145
+msgid ""
+"Check device type and measurement channels. Use existing devices instead of "
+"adding duplicates."
+msgstr ""
+"Проверите тип уређаја и мерне канале. Користите постојеће уређаје уместо "
+"додавања дупликата."
+
+#: ospy/wizard.py:146
+msgid "Shelly device settings"
+msgstr "Shelly подешавања уређаја"
+
+#: ospy/wizard.py:147
+msgid "Check Shelly readings"
+msgstr "Проверите очитавања Shelly"
+
+#: ospy/wizard.py:148
+msgid ""
+"Open the Shelly status page and compare fresh readings with the device. "
+"Check units, channel names and availability before using values in "
+"automation."
+msgstr ""
+"Отворите страницу статуса Shelly и упоредите нова очитавања са уређајем. "
+"Проверите јединице, називе канала и доступност пре употребе вредности у "
+"аутоматизацији."
+
+#: ospy/wizard.py:149
+msgid ""
+"A saved device is not proof of connectivity. An offline device must not be "
+"treated as a current measurement."
+msgstr ""
+"Сачуван уређај још не потврђује везу. Подаци уређаја ван мреже не смеју се "
+"сматрати тренутним мерењем."
+
+#: ospy/wizard.py:150
+msgid "Shelly status"
+msgstr "статус Shelly"
+
+#: ospy/templates/wizard.html:3 ospy/templates/wizard.html:9
+#: ospy/templates/base.html:386
+msgid "Wizard"
+msgstr "Wizard"
+
+#: ospy/templates/wizard.html:8
+msgid "Step by step"
+msgstr "Корак по корак"
+
+#: ospy/templates/wizard.html:10
+msgid ""
+"Choose a guide. Review your current configuration, follow the steps and "
+"confirm what you have checked."
+msgstr ""
+"Изаберите водич. Прегледајте своју тренутну конфигурацију, пратите кораке и "
+"потврдите оно што сте проверили."
+
+#: ospy/templates/wizard.html:11
+msgid ""
+"Progress is saved in this browser session. Confirmations record your review,"
+" not an automatic connection test."
+msgstr ""
+"Напредак се чува у овој сесији прегледача. Потврде бележе ваш преглед, а не "
+"аутоматски тест везе."
+
+#: ospy/templates/wizard.html:21
+msgid "Reviewed steps"
+msgstr "Прегледани кораци"
+
+#: ospy/templates/wizard.html:22
+msgid "Open guide"
+msgstr "Отвори водич"
+
+#: ospy/templates/wizard.html:26
+msgid "All guides"
+msgstr "Сви водичи"
+
+#: ospy/templates/wizard.html:29
+msgid ""
+"You have reviewed every step in this guide. You can return to any step to "
+"check its current state."
+msgstr ""
+"Прегледали сте сваки корак у овом водичу. Можете се вратити на било који "
+"корак да бисте проверили његово тренутно стање."
+
+#: ospy/templates/wizard.html:31
+msgid "Guide steps"
+msgstr "Кораци водича"
+
+#: ospy/templates/wizard.html:44
+msgid "Step"
+msgstr "Корак"
+
+#: ospy/templates/wizard.html:47
+msgid "Current OSPy state"
+msgstr "Тренутно стање OSPy"
+
+#: ospy/templates/wizard.html:50
+msgid "Password protection"
+msgstr "Заштита лозинком"
+
+#: ospy/templates/wizard.html:50
+msgid "Configured"
+msgstr "Конфигурисано"
+
+#: ospy/templates/wizard.html:50 ospy/templates/wizard.html:51
+#: ospy/templates/wizard.html:57 ospy/templates/wizard.html:62
+msgid "Not detected"
+msgstr "Није откривено"
+
+#: ospy/templates/wizard.html:53
+msgid "Public address"
+msgstr "Јавно обраћање"
+
+#: ospy/templates/wizard.html:55
+msgid "Connection type"
+msgstr "Врста везе"
+
+#: ospy/templates/wizard.html:55
+msgid "Temporary Quick Tunnel"
+msgstr "Привремено Quick Tunnel"
+
+#: ospy/templates/wizard.html:57
+msgid "MCP listener"
+msgstr "MCP слушалац"
+
+#: ospy/templates/wizard.html:60
+msgid "MCP address"
+msgstr "MCP адреса"
+
+#: ospy/templates/wizard.html:62
+msgid "Shelly integration"
+msgstr "Shelly интеграција"
+
+#: ospy/templates/wizard.html:63
+msgid "Saved devices"
+msgstr "Сачувани уређаји"
+
+#: ospy/templates/wizard.html:65
+msgid ""
+"Only locally available configuration is detected. External accounts, DNS, "
+"proxy rules and live device connectivity require your check."
+msgstr ""
+"Открива се само локално доступна конфигурација. Спољни налози, DNS, прокси "
+"правила и повезивање уређаја уживо захтевају вашу проверу."
+
+#: ospy/templates/wizard.html:70
+msgid "Confirmed by you"
+msgstr "Ви потврдили"
+
+#: ospy/templates/wizard.html:70
+msgid "Existing configuration found"
+msgstr "Пронађена је постојећа конфигурација"
+
+#: ospy/templates/wizard.html:71
+msgid ""
+"Review the current state and the check below. Continue using the existing "
+"configuration."
+msgstr ""
+"Прегледајте тренутно стање и проверите испод. Наставите да користите "
+"постојећу конфигурацију."
+
+#: ospy/templates/wizard.html:83
+msgid "What to check"
+msgstr "Шта проверити"
+
+#: ospy/templates/wizard.html:90
+msgid "This is already configured"
+msgstr "Ово је већ конфигурисано"
+
+#: ospy/templates/wizard.html:94
+msgid "Previous step"
+msgstr "Претходни корак"
+
+#: ospy/templates/wizard.html:99
+msgid "Reviewed, continue"
+msgstr "Прегледано, настави"
+
+#: ospy/templates/wizard.html:99
+msgid "Finish review"
+msgstr "Заврши проверу"
+
+#: ospy/templates/base.html:386
+msgid "Step-by-step setup guides"
+msgstr "Водичи за подешавање корак по корак"

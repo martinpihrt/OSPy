@@ -1450,3 +1450,8 @@ Statické súbory sú dostupné pod `/plugins/plugin_name/static/...`. Súbory s
 
 # Odhlásiť sa
 Po kliknutí na tlačidlo "Odhlásiť sa" sa užívateľ odhlási zo systému.
+
+
+## Wizard
+
+Tlačidlo Wizard pre správcu otvára nadväzujúce kroky nastavenia a zobrazuje existujúcu konfiguráciu. [Wizard](Setup_Wizard.md).

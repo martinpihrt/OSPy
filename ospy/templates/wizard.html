@@ -1,0 +1,107 @@
+$def with (model)
+
+$var title: $_('Wizard')
+$var page: wizard
+
+<div class="wizardPage">
+    <header class="wizardIntro">
+        <p class="wizardEyebrow">OSPy · $_('Step by step')</p>
+        <h2>$_('Wizard')</h2>
+        <p>$_('Choose a guide. Review your current configuration, follow the steps and confirm what you have checked.')</p>
+        <p class="wizardMuted">$_('Progress is saved in this browser session. Confirmations record your review, not an automatic connection test.')</p>
+    </header>
+
+    $if not model['guide']:
+        <div class="wizardCards">
+            $for card in model['cards']:
+                <a class="wizardCard" href="/wizard?guide=$card['id']">
+                    <span class="wizardCardNumber" aria-hidden="true">${loop.index}</span>
+                    <h3>$card['title']</h3>
+                    <p>$card['description']</p>
+                    <span class="wizardMuted">$_('Reviewed steps'): $card['reviewed'] / $card['total']</span>
+                    <span class="wizardCardAction">$_('Open guide') →</span>
+                </a>
+        </div>
+    $else:
+        <a href="/wizard" class="wizardAll">← $_('All guides')</a>
+        <h3>$model['title']</h3>
+        $if model['complete']:
+            <p class="wizardNotice" role="status">$_('You have reviewed every step in this guide. You can return to any step to check its current state.')</p>
+        <div class="wizardLayout">
+            <nav aria-label="$_('Guide steps')" class="wizardSteps">
+                <ol>
+                    $for item in model['steps']:
+                        <li class="${'reviewed' if item['reviewed'] else ''} ${'current' if item['id'] == model['current']['id'] else ''}">
+                            <a href="/wizard?guide=$model['guide']&amp;step=$item['id']" aria-current="${'step' if item['id'] == model['current']['id'] else 'false'}">
+                                <span class="wizardStepNumber" aria-hidden="true">${'✓' if item['reviewed'] else loop.index}</span>
+                                <span>$item['title']</span>
+                            </a>
+                        </li>
+                </ol>
+            </nav>
+            <section class="wizardPanel" aria-labelledby="wizardStepTitle">
+                $ current = model['current']
+                <p class="wizardEyebrow">$_('Step') ${model['index'] + 1} / ${len(model['steps'])}</p>
+                <h3 id="wizardStepTitle">$current['title']</h3>
+                <details class="wizardState" open>
+                    <summary>$_('Current OSPy state')</summary>
+                    <dl>
+                        $if model['guide'] in ('access', 'chatgpt', 'codex'):
+                            <dt>$_('Password protection')</dt><dd>${_('Configured') if model['state']['secured'] else _('Not detected')}</dd>
+                            <dt>$_('HTTP/S port')</dt><dd>$model['state']['web_port']</dd>
+                            <dt>$_('Cloudflare Tunnel')</dt><dd>${_('Running') if model['state']['remote_active'] else (_('Configured') if model['state']['cloudflare_configured'] else _('Not detected'))}</dd>
+                            $if model['state']['public_url']:
+                                <dt>$_('Public address')</dt><dd class="wizardAddress">$model['state']['public_url']</dd>
+                            $if model['state']['remote_temporary']:
+                                <dt>$_('Connection type')</dt><dd>$_('Temporary Quick Tunnel')</dd>
+                        $if model['guide'] in ('chatgpt', 'codex'):
+                            <dt>$_('MCP listener')</dt><dd>${_('Running') if model['state']['mcp_running'] else _('Not detected')}</dd>
+                            $if model['state']['mcp_port']:
+                                <dt>MCP · $_('Port')</dt><dd>$model['state']['mcp_port']</dd>
+                            <dt>OAuth</dt><dd>${_('Enabled') if model['state']['oauth_enabled'] else _('Disabled')}</dd>
+                            $if model['state']['mcp_endpoint']:
+                                <dt>$_('MCP address')</dt><dd class="wizardAddress">$model['state']['mcp_endpoint']</dd>
+                        $if model['guide'] == 'shelly':
+                            <dt>$_('Shelly integration')</dt><dd>${_('Enabled') if model['state']['shelly_loaded'] else _('Not detected')}</dd>
+                            <dt>$_('Saved devices')</dt><dd>$model['state']['shelly_devices']</dd>
+                    </dl>
+                    <p class="wizardMuted">$_('Only locally available configuration is detected. External accounts, DNS, proxy rules and live device connectivity require your check.')</p>
+                </details>
+
+                $if current['existing']:
+                    <div class="wizardNotice">
+                        <strong>${_('Confirmed by you') if current['reported'] else _('Existing configuration found')}</strong>
+                        <p>$_('Review the current state and the check below. Continue using the existing configuration.')</p>
+                    </div>
+                $else:
+                    <ol class="wizardInstructions">
+                        $for instruction in current['instructions']:
+                            <li>$instruction</li>
+                    </ol>
+                $if current['image']:
+                    <figure class="wizardScreenshot">
+                        <img src="$current['image']" alt="$current['title']" loading="lazy">
+                        <figcaption>$current['title']</figcaption>
+                    </figure>
+                <div class="wizardCheck"><h4>$_('What to check')</h4><p>$current['check']</p></div>
+                <a class="button" href="$current['link']" target="_blank" rel="noopener noreferrer">$current['label'] ↗</a>
+                $if not current['existing']:
+                    <form method="post" action="/wizard" class="wizardExisting">
+                        $:csrf_input()
+                        <input type="hidden" name="guide" value="$model['guide']">
+                        <input type="hidden" name="step" value="$current['id']">
+                        <button class="button" name="action" value="existing">$_('This is already configured')</button>
+                    </form>
+                <div class="wizardNavigation">
+                    $if model['previous']:
+                        <a class="button" href="/wizard?guide=$model['guide']&amp;step=$model['previous']">← $_('Previous step')</a>
+                    <form method="post" action="/wizard">
+                        $:csrf_input()
+                        <input type="hidden" name="guide" value="$model['guide']">
+                        <input type="hidden" name="step" value="$current['id']">
+                        <button class="button submit" name="action" value="reviewed">${_('Reviewed, continue') if model['next'] else _('Finish review')} →</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+</div>

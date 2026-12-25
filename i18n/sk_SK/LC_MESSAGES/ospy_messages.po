@@ -46712,3 +46712,532 @@ msgstr ""
 #~ msgstr ""
 #~ "Nie sú platné údaje pre graf. Pre funkciu nastaviť správnu hodnotu pre "
 #~ "Wunderground v možnostiach."
+
+#: ospy/wizard.py:90
+msgid "Remote access and domain"
+msgstr "Vzdialený prístup a doména"
+
+#: ospy/wizard.py:90
+msgid ""
+"Connect OSPy through Cloudflare Tunnel and review DNS at WEDOS or another "
+"registrar."
+msgstr ""
+"Pripojte OSPy cez Cloudflare Tunnel a skontrolujte DNS na WEDOS alebo u "
+"iného registrátora."
+
+#: ospy/wizard.py:91
+msgid "OSPy in ChatGPT"
+msgstr "OSPy v ChatGPT"
+
+#: ospy/wizard.py:91
+msgid "Connect ChatGPT with OAuth and start by reading OSPy state."
+msgstr "Spojte ChatGPT s OAuth a začnite čítaním stavu OSPy."
+
+#: ospy/wizard.py:92
+msgid "OSPy in Codex"
+msgstr "OSPy v Codex"
+
+#: ospy/wizard.py:92
+msgid "Connect Codex with an individual token and read current sensor values."
+msgstr ""
+"Spojte Codex s individuálnym tokenom a prečítajte si aktuálne hodnoty "
+"senzora."
+
+#: ospy/wizard.py:93
+msgid "Connect local or cloud Shelly devices and check their readings."
+msgstr ""
+"Pripojte lokálne alebo cloudové Shelly zariadenia a skontrolujte ich "
+"hodnoty."
+
+#: ospy/wizard.py:98
+msgid "Secure OSPy"
+msgstr "Zabezpečenie OSPy"
+
+#: ospy/wizard.py:99
+msgid ""
+"Open Options, set your administrator password and finish the first-login "
+"setup before enabling remote access."
+msgstr ""
+"Otvorte Možnosti, nastavte heslo správcu a pred povolením vzdialeného "
+"prístupu dokončite nastavenie prvého prihlásenia."
+
+#: ospy/wizard.py:100
+msgid ""
+"Keep password protection enabled. Account security lets you add two-factor "
+"authentication."
+msgstr ""
+"Ponechajte ochranu heslom povolenú. Zabezpečenie účtu vám umožňuje pridať "
+"dvojfaktorové overenie."
+
+#: ospy/wizard.py:101
+msgid "Check that OSPy asks you to sign in in a private browser window."
+msgstr ""
+"Skontrolujte, či vás OSPy žiada o prihlásenie v súkromnom okne prehliadača."
+
+#: ospy/wizard.py:102
+msgid "Domain and DNS"
+msgstr "Doména a DNS"
+
+#: ospy/wizard.py:103
+msgid ""
+"Add your domain to Cloudflare and first copy all existing DNS records, "
+"including mail records."
+msgstr ""
+"Pridajte svoju doménu do Cloudflare a najprv skopírujte všetky existujúce "
+"DNS záznamy vrátane poštových záznamov."
+
+#: ospy/wizard.py:104
+msgid ""
+"At WEDOS or your registrar, use the nameservers assigned to this domain by "
+"Cloudflare. Review DNSSEC with both providers before changing nameservers; "
+"wait until Cloudflare reports the domain active."
+msgstr ""
+"Na WEDOS alebo u svojho registrátora použite nameservery, ktoré tejto doméne"
+" pridelil Cloudflare. Pred zmenou nameserverov skontrolujte DNSSEC u oboch "
+"poskytovateľov; počkajte, kým Cloudflare ohlási, že doména je aktívna."
+
+#: ospy/wizard.py:105
+msgid ""
+"Confirm the domain and existing web and mail services still work. OSPy "
+"cannot verify your registrar account."
+msgstr ""
+"Potvrďte, že doména a existujúce webové a poštové služby stále fungujú. OSPy"
+" nemôže overiť váš registrátorský účet."
+
+#: ospy/wizard.py:106
+msgid "Registrar instructions"
+msgstr "Pokyny registrátora"
+
+#: ospy/wizard.py:108
+msgid ""
+"Create a managed tunnel in Cloudflare, install its connector on the OSPy "
+"computer and publish your chosen hostname to the local OSPy web service."
+msgstr ""
+"Vytvorte spravovaný tunel v Cloudflare, nainštalujte jeho konektor do "
+"počítača OSPy a zverejnite vybratý názov hostiteľa do miestnej webovej "
+"služby OSPy."
+
+#: ospy/wizard.py:109
+msgid ""
+"Use the actual OSPy web port from Options. With the default setup on the "
+"same computer, the service is http://127.0.0.1:8080. Keep tunnel credentials"
+" private."
+msgstr ""
+"Použite skutočný webový port OSPy z Možnosti. Pri predvolenom nastavení na "
+"tom istom počítači je služba http://127.0.0.1:8080. Udržujte prihlasovacie "
+"údaje tunela súkromné."
+
+#: ospy/wizard.py:110
+msgid ""
+"Check the connector is connected and your hostname opens OSPy. A temporary "
+"Quick Tunnel address is not a permanent domain."
+msgstr ""
+"Skontrolujte, či je konektor pripojený a váš názov hostiteľa sa otvára OSPy."
+" Dočasná adresa Quick Tunnel nie je trvalou doménou."
+
+#: ospy/wizard.py:111
+msgid "Cloudflare instructions"
+msgstr "Cloudflare pokyny"
+
+#: ospy/wizard.py:112
+msgid "Check remote access"
+msgstr "Skontrolujte vzdialený prístup"
+
+#: ospy/wizard.py:113
+msgid ""
+"Open the public HTTPS address from a different network, sign in and compare "
+"the installation name with this OSPy."
+msgstr ""
+"Otvorte verejnú HTTPS adresu z inej siete, prihláste sa a porovnajte názov "
+"inštalácie s týmto OSPy."
+
+#: ospy/wizard.py:114
+msgid ""
+"Confirm remote sign-in yourself. A detected local tunnel does not prove "
+"public reachability."
+msgstr ""
+"Potvrďte vzdialené prihlásenie sami. Zistený lokálny tunel nepreukazuje "
+"verejnú dostupnosť."
+
+#: ospy/wizard.py:115
+msgid "Prepare MCP Server"
+msgstr "Pripravte si MCP Server"
+
+#: ospy/wizard.py:116
+msgid ""
+"Install and enable MCP Server in Manage plug-ins. Open its settings, install"
+" missing dependencies and create access with read permission first."
+msgstr ""
+"Nainštalujte a povoľte MCP Server v časti Spravovať doplnky. Otvorte jeho "
+"nastavenia, nainštalujte chýbajúce závislosti a najskôr vytvorte prístup s "
+"povolením na čítanie."
+
+#: ospy/wizard.py:117
+msgid ""
+"For ChatGPT enable OAuth and set the canonical public HTTPS address ending "
+"in /mcp. For Codex create an individual Bearer token. Copy credentials only "
+"into the intended client."
+msgstr ""
+"Pre ChatGPT povoľte OAuth a nastavte kanonickú verejnú HTTPS adresu končiacu"
+" na /mcp. Pre Codex vytvorte individuálny token Bearer. Skopírujte poverenia"
+" iba do určeného klienta."
+
+#: ospy/wizard.py:118
+msgid ""
+"Check the listener is running. Keep control and configure permissions off "
+"until you intentionally need them."
+msgstr ""
+"Skontrolujte, že server MCP beží. Oprávnenia control a configure nechajte "
+"vypnuté, kým ich nebudete zámerne potrebovať."
+
+#: ospy/wizard.py:119
+msgid "MCP Server settings"
+msgstr "MCP Server nastavenia"
+
+#: ospy/wizard.py:120
+msgid "Route MCP and OAuth"
+msgstr "Trasa MCP a OAuth"
+
+#: ospy/wizard.py:121
+msgid ""
+"Use your existing public HTTPS hostname. Route /mcp and its complete subtree"
+" to the MCP listener; keep OSPy login, consent and discovery on the web "
+"service."
+msgstr ""
+"Použite svoj existujúci verejný názov hostiteľa HTTPS. Nasmerujte /mcp a "
+"jeho úplný podstrom k poslucháčovi MCP; ponechajte si OSPy prihlásenie, "
+"súhlas a objav na webovej službe."
+
+#: ospy/wizard.py:122
+msgid ""
+"For Cloudflare put the MCP path rule before the general web rule. Use the "
+"actual configured ports. Follow the MCP guide for the exact path and proxy "
+"configuration."
+msgstr ""
+"Pre Cloudflare umiestnite pravidlo cesty MCP pred všeobecné pravidlo webu. "
+"Použite skutočne nakonfigurované porty. Presnú cestu a konfiguráciu proxy "
+"nájdete v príručke MCP."
+
+#: ospy/wizard.py:123
+msgid ""
+"Check that unauthenticated MCP access returns 401, discovery returns "
+"metadata and OSPy login opens normally. OSPy cannot inspect proxy rules in "
+"your Cloudflare account."
+msgstr ""
+"Skontrolujte, či neoverený prístup MCP vracia 401, vyhľadávanie vracia "
+"metadáta a prihlásenie OSPy sa otvára normálne. OSPy nemôže skontrolovať "
+"pravidlá proxy vo vašom účte Cloudflare."
+
+#: ospy/wizard.py:124 ospy/wizard.py:134
+msgid "MCP connection guide"
+msgstr "MCP sprievodca pripojením"
+
+#: ospy/wizard.py:125
+msgid "Connect ChatGPT"
+msgstr "Pripojiť ChatGPT"
+
+#: ospy/wizard.py:126
+msgid ""
+"Open ChatGPT on the web and add a custom MCP connection with your public "
+"HTTPS /mcp address and OAuth. Availability depends on your account and "
+"workspace policy."
+msgstr ""
+"Otvorte ChatGPT na webe a pridajte vlastné pripojenie MCP s vašou verejnou "
+"adresou HTTPS /mcp a OAuth. Dostupnosť závisí od vášho účtu a pravidiel "
+"pracovného priestoru."
+
+#: ospy/wizard.py:127
+msgid ""
+"Sign in to this OSPy in the authorization window, review the requested "
+"permissions and approve read access. Select the connection in your "
+"conversation."
+msgstr ""
+"Prihláste sa do tohto OSPy v okne autorizácie, skontrolujte požadované "
+"povolenia a schváľte prístup na čítanie. Vyberte pripojenie v konverzácii."
+
+#: ospy/wizard.py:128
+msgid ""
+"If this connection already exists, use it and review its permissions instead"
+" of creating another one."
+msgstr ""
+"Ak toto pripojenie už existuje, použite ho a skontrolujte jeho povolenia "
+"namiesto vytvárania ďalšieho."
+
+#: ospy/wizard.py:129
+msgid "ChatGPT connection instructions"
+msgstr "ChatGPT pokyny na pripojenie"
+
+#: ospy/wizard.py:130
+msgid "Connect Codex"
+msgstr "Pripojiť Codex"
+
+#: ospy/wizard.py:131
+msgid ""
+"Add the OSPy Streamable HTTP endpoint to Codex MCP settings. Store the "
+"individual Bearer token in the configured environment variable, not in this "
+"guide or a screenshot."
+msgstr ""
+"Pridajte koncový bod OSPy Streamable HTTP k nastaveniam Codex MCP. Uložte "
+"jednotlivý token Bearer v nakonfigurovanej premennej prostredia, nie v tejto"
+" príručke ani na snímke obrazovky."
+
+#: ospy/wizard.py:132
+msgid ""
+"Use your existing connection if present. The MCP connection guide contains "
+"the exact client configuration."
+msgstr ""
+"Použite svoje existujúce pripojenie, ak existuje. Sprievodca pripojením MCP "
+"obsahuje presnú konfiguráciu klienta."
+
+#: ospy/wizard.py:133
+msgid "Confirm Codex connects to this installation with read access."
+msgstr ""
+"Potvrďte, že sa Codex pripája k tejto inštalácii s prístupom na čítanie."
+
+#: ospy/wizard.py:135
+msgid "Read OSPy with your assistant"
+msgstr "Prečítajte si OSPy so svojím asistentom"
+
+#: ospy/wizard.py:136
+msgid ""
+"Ask the assistant to read the installation name, irrigation state and sensor"
+" values with timestamps. Compare them with OSPy in your browser."
+msgstr ""
+"Požiadajte asistenta, aby prečítal názov inštalácie, stav zavlažovania a "
+"hodnoty senzorov s časovými pečiatkami. Porovnajte ich s OSPy vo svojom "
+"prehliadači."
+
+#: ospy/wizard.py:137
+msgid ""
+"Confirm values belong to this installation. Missing or stale measurements "
+"must remain unavailable; do not test irrigation control as part of this "
+"guide."
+msgstr ""
+"Potvrďte, že hodnoty patria k tejto inštalácii. Chýbajúce alebo zastarané "
+"merania musia zostať nedostupné; netestujte ovládanie zavlažovania ako "
+"súčasť tohto návodu."
+
+#: ospy/wizard.py:139
+msgid "Prepare Shelly integration"
+msgstr "Pripravte integráciu Shelly"
+
+#: ospy/wizard.py:140
+msgid ""
+"Install and enable Shelly Cloud Integration in Manage plug-ins, then open "
+"its device settings. Choose local access or Shelly Cloud for each device."
+msgstr ""
+"Nainštalujte a povoľte Shelly Cloud Integration v časti Spravovať doplnky a "
+"potom otvorte nastavenia zariadenia. Pre každé zariadenie vyberte miestny "
+"prístup alebo Shelly Cloud."
+
+#: ospy/wizard.py:141
+msgid ""
+"Check the integration is enabled. Local access needs a reachable device "
+"address; cloud access needs the correct account server and authorization "
+"key."
+msgstr ""
+"Skontrolujte, či je integrácia povolená. Miestny prístup vyžaduje dostupnú "
+"adresu zariadenia; cloudový prístup vyžaduje správny server účtu a "
+"autorizačný kľúč."
+
+#: ospy/wizard.py:142 ospy/wizard.py:208 ospy/wizard.py:210
+msgid "Manage plug-ins"
+msgstr "Spravujte doplnky"
+
+#: ospy/wizard.py:143
+msgid "Add Shelly devices"
+msgstr "Pridajte Shelly zariadení"
+
+#: ospy/wizard.py:144
+msgid ""
+"In Shelly integration add your device type and local address or cloud device"
+" ID. For cloud access obtain the server and authorization key from your "
+"Shelly account; keep the key private."
+msgstr ""
+"V integrácii Shelly pridajte typ svojho zariadenia a miestnu adresu alebo ID"
+" cloudového zariadenia. Pre cloudový prístup získajte server a autorizačný "
+"kľúč zo svojho účtu Shelly; uchovávajte kľúč v súkromí."
+
+#: ospy/wizard.py:145
+msgid ""
+"Check device type and measurement channels. Use existing devices instead of "
+"adding duplicates."
+msgstr ""
+"Skontrolujte typ zariadenia a meracie kanály. Namiesto pridávania duplikátov"
+" použite existujúce zariadenia."
+
+#: ospy/wizard.py:146
+msgid "Shelly device settings"
+msgstr "Shelly nastavenia zariadenia"
+
+#: ospy/wizard.py:147
+msgid "Check Shelly readings"
+msgstr "Skontrolujte hodnoty Shelly"
+
+#: ospy/wizard.py:148
+msgid ""
+"Open the Shelly status page and compare fresh readings with the device. "
+"Check units, channel names and availability before using values in "
+"automation."
+msgstr ""
+"Otvorte stavovú stránku Shelly a porovnajte čerstvé namerané hodnoty so "
+"zariadením. Pred použitím hodnôt v automatizácii skontrolujte jednotky, "
+"názvy kanálov a dostupnosť."
+
+#: ospy/wizard.py:149
+msgid ""
+"A saved device is not proof of connectivity. An offline device must not be "
+"treated as a current measurement."
+msgstr ""
+"Uložené zariadenie ešte nepotvrdzuje funkčné pripojenie. Údaje z offline "
+"zariadenia sa nesmú považovať za aktuálne meranie."
+
+#: ospy/wizard.py:150
+msgid "Shelly status"
+msgstr "Stav Shelly"
+
+#: ospy/templates/wizard.html:3 ospy/templates/wizard.html:9
+#: ospy/templates/base.html:386
+msgid "Wizard"
+msgstr "Wizard"
+
+#: ospy/templates/wizard.html:8
+msgid "Step by step"
+msgstr "Krok za krokom"
+
+#: ospy/templates/wizard.html:10
+msgid ""
+"Choose a guide. Review your current configuration, follow the steps and "
+"confirm what you have checked."
+msgstr ""
+"Vyberte si sprievodcu. Skontrolujte aktuálnu konfiguráciu, postupujte podľa "
+"krokov a potvrďte, čo ste skontrolovali."
+
+#: ospy/templates/wizard.html:11
+msgid ""
+"Progress is saved in this browser session. Confirmations record your review,"
+" not an automatic connection test."
+msgstr ""
+"Pokrok sa ukladá v tejto relácii prehliadača. Potvrdenia zaznamenávajú vašu "
+"recenziu, nie automatický test pripojenia."
+
+#: ospy/templates/wizard.html:21
+msgid "Reviewed steps"
+msgstr "Skontrolované kroky"
+
+#: ospy/templates/wizard.html:22
+msgid "Open guide"
+msgstr "Otvorte sprievodcu"
+
+#: ospy/templates/wizard.html:26
+msgid "All guides"
+msgstr "Všetci sprievodcovia"
+
+#: ospy/templates/wizard.html:29
+msgid ""
+"You have reviewed every step in this guide. You can return to any step to "
+"check its current state."
+msgstr ""
+"Skontrolovali ste každý krok v tejto príručke. Môžete sa vrátiť na "
+"ktorýkoľvek krok a skontrolovať jeho aktuálny stav."
+
+#: ospy/templates/wizard.html:31
+msgid "Guide steps"
+msgstr "Kroky sprievodcu"
+
+#: ospy/templates/wizard.html:44
+msgid "Step"
+msgstr "Krok"
+
+#: ospy/templates/wizard.html:47
+msgid "Current OSPy state"
+msgstr "Aktuálny stav OSPy"
+
+#: ospy/templates/wizard.html:50
+msgid "Password protection"
+msgstr "Ochrana heslom"
+
+#: ospy/templates/wizard.html:50
+msgid "Configured"
+msgstr "Nakonfigurované"
+
+#: ospy/templates/wizard.html:50 ospy/templates/wizard.html:51
+#: ospy/templates/wizard.html:57 ospy/templates/wizard.html:62
+msgid "Not detected"
+msgstr "Nezistené"
+
+#: ospy/templates/wizard.html:53
+msgid "Public address"
+msgstr "Verejná adresa"
+
+#: ospy/templates/wizard.html:55
+msgid "Connection type"
+msgstr "Typ pripojenia"
+
+#: ospy/templates/wizard.html:55
+msgid "Temporary Quick Tunnel"
+msgstr "Dočasne Quick Tunnel"
+
+#: ospy/templates/wizard.html:57
+msgid "MCP listener"
+msgstr "MCP poslucháč"
+
+#: ospy/templates/wizard.html:60
+msgid "MCP address"
+msgstr "MCP adresa"
+
+#: ospy/templates/wizard.html:62
+msgid "Shelly integration"
+msgstr "Shelly integrácia"
+
+#: ospy/templates/wizard.html:63
+msgid "Saved devices"
+msgstr "Uložené zariadenia"
+
+#: ospy/templates/wizard.html:65
+msgid ""
+"Only locally available configuration is detected. External accounts, DNS, "
+"proxy rules and live device connectivity require your check."
+msgstr ""
+"Zistí sa iba lokálne dostupná konfigurácia. Externé účty, DNS, pravidlá "
+"proxy a živé pripojenie zariadenia vyžadujú vašu kontrolu."
+
+#: ospy/templates/wizard.html:70
+msgid "Confirmed by you"
+msgstr "Vami potvrdené"
+
+#: ospy/templates/wizard.html:70
+msgid "Existing configuration found"
+msgstr "Našla sa existujúca konfigurácia"
+
+#: ospy/templates/wizard.html:71
+msgid ""
+"Review the current state and the check below. Continue using the existing "
+"configuration."
+msgstr ""
+"Skontrolujte aktuálny stav a kontrolu nižšie. Pokračujte v používaní "
+"existujúcej konfigurácie."
+
+#: ospy/templates/wizard.html:83
+msgid "What to check"
+msgstr "Čo skontrolovať"
+
+#: ospy/templates/wizard.html:90
+msgid "This is already configured"
+msgstr "Toto je už nakonfigurované"
+
+#: ospy/templates/wizard.html:94
+msgid "Previous step"
+msgstr "Predchádzajúci krok"
+
+#: ospy/templates/wizard.html:99
+msgid "Reviewed, continue"
+msgstr "Skontrolované, pokračovať"
+
+#: ospy/templates/wizard.html:99
+msgid "Finish review"
+msgstr "Dokončiť kontrolu"
+
+#: ospy/templates/base.html:386
+msgid "Step-by-step setup guides"
+msgstr "Sprievodcovia nastavením krok za krokom"

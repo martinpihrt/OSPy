@@ -6,6 +6,9 @@ OSPy mobile application for remote monitoring and control of OSPy irrigation sys
 
 December 25 2026
 ----------------
+(Martin Pihrt) - Guided setup Wizard (beta)<br/>
+Add the administrator Wizard button before Feedback, using a distinct color in all three themes. Four session-based guides connect security, domain/DNS and Cloudflare Tunnel, ChatGPT OAuth, Codex tokens and Shelly configuration with review steps. Detect existing local settings without loading disabled plugins, reading credentials or changing controller settings; user confirmations of external setup remain distinct from automatic detection. Add all seven language catalogs, responsive navigation and locale-specific slots for real screenshots to be captured with the user later.
+
 (Martin Pihrt) - OSPy 3.0.378 stable release<br/>
 Promote the validated OSPy and official plugin beta branches to stable. The optional MCP Server 1.1.6 connects AI clients such as Codex and ChatGPT to authenticated OSPy diagnostics, cached readings from all 66 plugins and explicitly permitted scheduler-aware irrigation operations. ChatGPT uses administrator-approved OAuth and Codex can retain individual Bearer tokens. Independent read, control and configure permissions, token revocation and verified credential backups remain enforced. The generic snapshot also supplies cached readings to clients with an older tool list, including individually validated DS18B20 channels. This release includes installer-owned Python environments, corrected MCP help/PDF rendering, refreshed language catalogs and the mobile-session recovery improvements since 3.0.376. Linux System Updater provides scheduled or manual operating-system package updates and now exposes its cached state through MCP. The setup Wizard remains planned for a later version and is not included.
 
